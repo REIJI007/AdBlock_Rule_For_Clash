@@ -3,10 +3,10 @@
 # 项目主页：https://github.com/REIJI007/AdBlock_Rule_For_Clash
 # 开源协议 1：GPL-3.0
 # 开源协议 2：CC-BY-NC-SA 4.0
-# 生成时间：2026-12-06 05:52:04
-# 规则总数：732822
-# 精确域名规则（DOMAIN）：10885
-# 后缀域名规则（DOMAIN-SUFFIX）：721937
+# 生成时间：2026-12-06 08:40:48
+# 规则总数：733207
+# 精确域名规则（DOMAIN）：11205
+# 后缀域名规则（DOMAIN-SUFFIX）：722002
 # 白名单规则数：774
 
 payload:
@@ -7630,6 +7630,7 @@ payload:
   - DOMAIN-SUFFIX,17890.sfap-qa1.marketingcloudqaops.com
   - DOMAIN-SUFFIX,17890.sock-qa1.marketingcloudqaops.com
   - DOMAIN-SUFFIX,17890.view-qa1.sfmc-marketingqa.com
+  - DOMAIN-SUFFIX,179.248.3.202.ll.sta.mana.pf
   - DOMAIN-SUFFIX,17900.connector-qa1.marketingcloudqaapis.com
   - DOMAIN-SUFFIX,17900.editor-qa1.marketingcloudqaapis.com
   - DOMAIN-SUFFIX,17900.ftp-qa1.marketingcloudqaops.com
@@ -8755,6 +8756,7 @@ payload:
   - DOMAIN-SUFFIX,19499.sfap-qa1.marketingcloudqaops.com
   - DOMAIN-SUFFIX,19499.sock-qa1.marketingcloudqaops.com
   - DOMAIN-SUFFIX,194ko.i57eokfjiwoqxzlmetc.cyou
+  - DOMAIN-SUFFIX,195.178.110.200.sslip.io
   - DOMAIN-SUFFIX,19513.connector-qa1.marketingcloudqaapis.com
   - DOMAIN-SUFFIX,19513.editor-qa1.marketingcloudqaapis.com
   - DOMAIN-SUFFIX,19513.reply-qa1.sfmc-marketingqa.com
@@ -11376,6 +11378,7 @@ payload:
   - DOMAIN-SUFFIX,22199.ftp-qa1.marketingcloudqaops.com
   - DOMAIN-SUFFIX,22199.sfap-qa1.marketingcloudqaops.com
   - DOMAIN-SUFFIX,22199.sock-qa1.marketingcloudqaops.com
+  - DOMAIN-SUFFIX,222.164.194.35.bc.googleusercontent.com
   - DOMAIN-SUFFIX,22202.connector-qa1.marketingcloudqaapis.com
   - DOMAIN-SUFFIX,22202.editor-qa1.marketingcloudqaapis.com
   - DOMAIN-SUFFIX,22202.ftp-qa1.marketingcloudqaops.com
@@ -16156,6 +16159,7 @@ payload:
   - DOMAIN-SUFFIX,27991.sock-qa1.marketingcloudqaops.com
   - DOMAIN-SUFFIX,27aa17ec94.com
   - DOMAIN-SUFFIX,27bad22e4a.com
+  - DOMAIN-SUFFIX,27c5hkn9lmv5umxlroxmyp5uw6.cfd
   - DOMAIN-SUFFIX,27igqr8b.de
   - DOMAIN-SUFFIX,27ocdto914.com
   - DOMAIN-SUFFIX,28-11-gbet-0gh-e90rhjg-df9hn-09ehf-enf-e9fh-9hh9.obs.ap-southeast-1.myhuaweicloud.com
@@ -24702,6 +24706,7 @@ payload:
   - DOMAIN-SUFFIX,7193.view-qa1.sfmc-marketingqa.com
   - DOMAIN-SUFFIX,71b2d37f74.com
   - DOMAIN-SUFFIX,71bb5133-292f-4a29-aa66-71d39b0b94fc.id.repl.co
+  - DOMAIN-SUFFIX,71c6af0052.com
   - DOMAIN-SUFFIX,71df446534.com
   - DOMAIN-SUFFIX,71efe2183b8663ad5bf9d7a9320aeb48.leboncoin.fr
   - DOMAIN-SUFFIX,71exz52wqntpxbixh2t85k.rest
@@ -33258,6 +33263,7 @@ payload:
   - DOMAIN-SUFFIX,acikdeniz-internetsube-com.tk
   - DOMAIN-SUFFIX,acilebanon.com
   - DOMAIN-SUFFIX,acilproduksiyon.com
+  - DOMAIN-SUFFIX,acinousidleset.com
   - DOMAIN-SUFFIX,acint.net
   - DOMAIN-SUFFIX,acir.postofficeweb.com
   - DOMAIN-SUFFIX,acirslblqcjqv.space
@@ -40600,6 +40606,7 @@ payload:
   - DOMAIN-SUFFIX,aisiapp.com.cn
   - DOMAIN-SUFFIX,aisipc.net
   - DOMAIN-SUFFIX,aisiteanalytics.com
+  - DOMAIN-SUFFIX,aisizhushouaisl.oss-cn-hongkong.aliyuncs.com
   - DOMAIN-SUFFIX,aisletowelreasoning.com
   - DOMAIN-SUFFIX,aiso.live
   - DOMAIN-SUFFIX,aisvhv.fanaticwrestling.com
@@ -40686,6 +40693,7 @@ payload:
   - DOMAIN-SUFFIX,ajggnilcptlgz.site
   - DOMAIN-SUFFIX,ajgkdt.eazy.de
   - DOMAIN-SUFFIX,ajgqizdtuox.in
+  - DOMAIN-SUFFIX,ajhkkjsbtsusx.site
   - DOMAIN-SUFFIX,ajholmesmusic.com
   - DOMAIN-SUFFIX,ajhwwlye.com
   - DOMAIN-SUFFIX,ajiag.bullybunches.com
@@ -41231,6 +41239,7 @@ payload:
   - DOMAIN-SUFFIX,alertasynotificacionessucursal.bancolonbiap.repl.co
   - DOMAIN-SUFFIX,alertbread.me
   - DOMAIN-SUFFIX,alertcitrus.com
+  - DOMAIN-SUFFIX,alertednanesnoebcd.cyou
   - DOMAIN-SUFFIX,alertgraph.com
   - DOMAIN-SUFFIX,alertmovingscam.com
   - DOMAIN-SUFFIX,alerts-test2-whitelabel.links.rosieapp.com
@@ -41418,6 +41427,7 @@ payload:
   - DOMAIN-SUFFIX,alizfv2ls3.com
   - DOMAIN-SUFFIX,aljbusvenybfw.website
   - DOMAIN-SUFFIX,aljdbnno.sportadventure.pl
+  - DOMAIN-SUFFIX,aljkryfu.in
   - DOMAIN-SUFFIX,aljothcgodyrw.space
   - DOMAIN-SUFFIX,aljoxrnwaatx.in
   - DOMAIN-SUFFIX,alkalinefusion.com
@@ -51539,6 +51549,7 @@ payload:
   - DOMAIN-SUFFIX,asd.my-downloader.com
   - DOMAIN-SUFFIX,asd.nl.bauhaus
   - DOMAIN-SUFFIX,asd.receh365.com
+  - DOMAIN-SUFFIX,asd123456-1511914515.cos.ap-shanghai.myqcloud.com
   - DOMAIN-SUFFIX,asdaqwg.linkpc.net
   - DOMAIN-SUFFIX,asdareparacao24.pt
   - DOMAIN-SUFFIX,asdas12dfw.line.pm
@@ -64354,6 +64365,7 @@ payload:
   - DOMAIN-SUFFIX,bgpbp.danielfootwear.com
   - DOMAIN-SUFFIX,bgpgfkaz.com
   - DOMAIN-SUFFIX,bgpnode-whatsapp.com
+  - DOMAIN-SUFFIX,bgppjhokxhlaw.website
   - DOMAIN-SUFFIX,bgqamxuxabntp.space
   - DOMAIN-SUFFIX,bgqfk.articangel.com
   - DOMAIN-SUFFIX,bgqxbwckfcdsq.site
@@ -65097,6 +65109,7 @@ payload:
   - DOMAIN-SUFFIX,bimanwebprojects.xyz
   - DOMAIN-SUFFIX,bimaskeymen.rest
   - DOMAIN-SUFFIX,bimat.herveleger.com
+  - DOMAIN-SUFFIX,bimbahnsgd.icu
   - DOMAIN-SUFFIX,bimbeladzkia.com
   - DOMAIN-SUFFIX,bimbim.com
   - DOMAIN-SUFFIX,bimboramtils.com
@@ -70917,6 +70930,7 @@ payload:
   - DOMAIN-SUFFIX,c1r.at
   - DOMAIN-SUFFIX,c1u.hir4povo2ez1miczl3plnrbef.cyou
   - DOMAIN-SUFFIX,c2.computrition.com
+  - DOMAIN-SUFFIX,c2.reg3ork.bond
   - DOMAIN-SUFFIX,c2.teamzeroday.net
   - DOMAIN-SUFFIX,c2002165.ferozo.com
   - DOMAIN-SUFFIX,c20700ec5a.com
@@ -101637,6 +101651,7 @@ payload:
   - DOMAIN-SUFFIX,dataflow.hk.dk
   - DOMAIN-SUFFIX,dataflow.mdrncapital.com
   - DOMAIN-SUFFIX,dataga.diviandtamarijnaruba.com
+  - DOMAIN-SUFFIX,datagrapes.com
   - DOMAIN-SUFFIX,datagtm.apostou.bet.br
   - DOMAIN-SUFFIX,datahighway-web.fancode.com
   - DOMAIN-SUFFIX,datahossistore.hossishop.com
@@ -101865,6 +101880,8 @@ payload:
   - DOMAIN-SUFFIX,dawno.ciwumugiasda.workers.dev
   - DOMAIN-SUFFIX,dawnsunset.me
   - DOMAIN-SUFFIX,dawnsunset.org
+  - DOMAIN-SUFFIX,dawnwaterfall.biz
+  - DOMAIN-SUFFIX,dawnwaterfall.mobi
   - DOMAIN-SUFFIX,dawonfjvwjcaj.online
   - DOMAIN-SUFFIX,dawq.wlyhxj477.workers.dev
   - DOMAIN-SUFFIX,dawqulft.vital-wigor.pl
@@ -104347,6 +104364,7 @@ payload:
   - DOMAIN-SUFFIX,devudorqmuvscn.com
   - DOMAIN-SUFFIX,devufabet.com
   - DOMAIN-SUFFIX,dew9ckzjyt2gn.cloudfront.net
+  - DOMAIN-SUFFIX,dewaxeyrir.cfd
   - DOMAIN-SUFFIX,dewdroplagoon.com
   - DOMAIN-SUFFIX,dewermedidii.qpon
   - DOMAIN-SUFFIX,dewierwurley.cyou
@@ -106848,6 +106866,7 @@ payload:
   - DOMAIN-SUFFIX,dnxcok.pentik.com
   - DOMAIN-SUFFIX,dnxhzlty.com
   - DOMAIN-SUFFIX,dnxlgencstz4.cloudfront.net
+  - DOMAIN-SUFFIX,dnyrvlaaiwotp.space
   - DOMAIN-SUFFIX,dnzedhceh7nim.cloudfront.net
   - DOMAIN-SUFFIX,dnzfcxliyqzvx.website
   - DOMAIN-SUFFIX,dnzqmyegpjkih.online
@@ -107739,6 +107758,7 @@ payload:
   - DOMAIN-SUFFIX,download.yuehlia.com
   - DOMAIN-SUFFIX,download.zikirapp.com
   - DOMAIN-SUFFIX,download2.go.dyndns.org
+  - DOMAIN-SUFFIX,download2.huduntech.com
   - DOMAIN-SUFFIX,download2.info
   - DOMAIN-SUFFIX,downloadboutique.com
   - DOMAIN-SUFFIX,downloaddecidedly.com
@@ -107749,6 +107769,7 @@ payload:
   - DOMAIN-SUFFIX,downloads.advancedtech.com
   - DOMAIN-SUFFIX,downloads.billergenie.com
   - DOMAIN-SUFFIX,downloads.coface.com
+  - DOMAIN-SUFFIX,downloads.getmonero.org
   - DOMAIN-SUFFIX,downloads.go-xlr.com
   - DOMAIN-SUFFIX,downloads.gptw.com.br
   - DOMAIN-SUFFIX,downloads.mcgladrey.com
@@ -112418,6 +112439,7 @@ payload:
   - DOMAIN-SUFFIX,easu.co.ao
   - DOMAIN-SUFFIX,easwaran.bmcm.org
   - DOMAIN-SUFFIX,easy-ads.com
+  - DOMAIN-SUFFIX,easy-chat-168.oss-cn-hongkong.aliyuncs.com
   - DOMAIN-SUFFIX,easy-contact-club.com
   - DOMAIN-SUFFIX,easy-dating.org
   - DOMAIN-SUFFIX,easy-hit-counters.com
@@ -440507,6 +440529,7 @@ payload:
   - DOMAIN-SUFFIX,fdseb8s0y.com
   - DOMAIN-SUFFIX,fdsfsdfsfd-dfdsf.pages.dev
   - DOMAIN-SUFFIX,fdshsjss.weebly.com
+  - DOMAIN-SUFFIX,fdstat.vip
   - DOMAIN-SUFFIX,fdsur.com
   - DOMAIN-SUFFIX,fdt.kraken.com
   - DOMAIN-SUFFIX,fdtarpaueilvrs.com
@@ -441761,6 +441784,7 @@ payload:
   - DOMAIN-SUFFIX,file.strp.chat
   - DOMAIN-SUFFIX,file.tklivechat.com
   - DOMAIN-SUFFIX,file.twobird.team
+  - DOMAIN-SUFFIX,file.uhsea.com
   - DOMAIN-SUFFIX,file.velpa.pl
   - DOMAIN-SUFFIX,file.weightsimple.com
   - DOMAIN-SUFFIX,file.xham.live
@@ -442677,6 +442701,7 @@ payload:
   - DOMAIN-SUFFIX,fitnesssponsor.com
   - DOMAIN-SUFFIX,fitnesstrening.digitalmdia.com
   - DOMAIN-SUFFIX,fitrahhanniah.sch.id
+  - DOMAIN-SUFFIX,fitrinsysrcxe.website
   - DOMAIN-SUFFIX,fitrvgqe.com
   - DOMAIN-SUFFIX,fitsamongst.com
   - DOMAIN-SUFFIX,fitseuphory.cfd
@@ -445987,6 +446012,7 @@ payload:
   - DOMAIN-SUFFIX,ftzets.silkfred.com
   - DOMAIN-SUFFIX,ftzgeyzkhae.com
   - DOMAIN-SUFFIX,fu.oc263j1v4i76i9l.cyou
+  - DOMAIN-SUFFIX,fu9v9kac4f.com
   - DOMAIN-SUFFIX,fuagebel.cyou
   - DOMAIN-SUFFIX,fuagesilk.com
   - DOMAIN-SUFFIX,fuahwnyxymhlq.site
@@ -446932,6 +446958,7 @@ payload:
   - DOMAIN-SUFFIX,fwsgswdhycryx.space
   - DOMAIN-SUFFIX,fwsgvo.takami-labo.com
   - DOMAIN-SUFFIX,fwslpa9ks.com
+  - DOMAIN-SUFFIX,fwsrzdfbofyhk.space
   - DOMAIN-SUFFIX,fwtlvkgbmqqme.space
   - DOMAIN-SUFFIX,fwtrck.com
   - DOMAIN-SUFFIX,fwujkh7jw.com
@@ -450456,6 +450483,7 @@ payload:
   - DOMAIN-SUFFIX,gilgulberat.cfd
   - DOMAIN-SUFFIX,gilgulbulbarcrommel.cfd
   - DOMAIN-SUFFIX,gilgyanarj.duckdns.org
+  - DOMAIN-SUFFIX,giljdsisebdav.website
   - DOMAIN-SUFFIX,gilkasilva.com
   - DOMAIN-SUFFIX,gill-jones-s-school.teachable.com
   - DOMAIN-SUFFIX,gillian.links.rosieapp.com
@@ -475186,6 +475214,7 @@ payload:
   - DOMAIN-SUFFIX,guaninefulmine.qpon
   - DOMAIN-SUFFIX,guanjiabo.net
   - DOMAIN-SUFFIX,guanoo.net
+  - DOMAIN-SUFFIX,guanwangzhuanyonxiazai-oss-cn-heinglan-aliyuncs.xyz
   - DOMAIN-SUFFIX,guapenamopeds.cyou
   - DOMAIN-SUFFIX,guapenarestore.click
   - DOMAIN-SUFFIX,guarandcensurewiping.cyou
@@ -476203,6 +476232,8 @@ payload:
   - DOMAIN-SUFFIX,hairsromance.com
   - DOMAIN-SUFFIX,hairtransplantinpatiala.com
   - DOMAIN-SUFFIX,haitacshopgame.com
+  - DOMAIN-SUFFIX,haiwangapps.com
+  - DOMAIN-SUFFIX,haiwnagsapp.com
   - DOMAIN-SUFFIX,hajiawakens.com
   - DOMAIN-SUFFIX,hajime-kit.my.id
   - DOMAIN-SUFFIX,hajinews.id
@@ -481438,6 +481469,7 @@ payload:
   - DOMAIN-SUFFIX,hw.happierwork.com
   - DOMAIN-SUFFIX,hw1umzhov6q7i8k2vgj1w73b.cfd
   - DOMAIN-SUFFIX,hw7393.craftum.io
+  - DOMAIN-SUFFIX,hw8jjyemv9.com
   - DOMAIN-SUFFIX,hwa.his.huawei.com
   - DOMAIN-SUFFIX,hwangtointerior.com
   - DOMAIN-SUFFIX,hwbcxretsaqoc.online
@@ -503530,6 +503562,7 @@ payload:
   - DOMAIN-SUFFIX,kwvbruqjbjhol.space
   - DOMAIN-SUFFIX,kwveum.cosmasi.ru
   - DOMAIN-SUFFIX,kwwgmv.tennistown.de
+  - DOMAIN-SUFFIX,kwwjfkegmlqwv.space
   - DOMAIN-SUFFIX,kwwvxn.uniqlo.com
   - DOMAIN-SUFFIX,kwxo.ikeacrnagora.me
   - DOMAIN-SUFFIX,kwxpl.the7virtues.com
@@ -504555,6 +504588,7 @@ payload:
   - DOMAIN-SUFFIX,lahwsusoarmbk.site
   - DOMAIN-SUFFIX,lai-1451610695.cos.ap-guangzhou.myqcloud.com
   - DOMAIN-SUFFIX,lai.windows22.help
+  - DOMAIN-SUFFIX,lai.windowss.help
   - DOMAIN-SUFFIX,laiciselobbers.qpon
   - DOMAIN-SUFFIX,laicityexhaust.cyou
   - DOMAIN-SUFFIX,laicjing.cyou
@@ -521964,6 +521998,7 @@ payload:
   - DOMAIN-SUFFIX,lulumaga.mycartpanda.com
   - DOMAIN-SUFFIX,luma-ajo-capstone.ajo3gdc.adobevlab.com
   - DOMAIN-SUFFIX,luma.ajo2emea.adobevlab.com
+  - DOMAIN-SUFFIX,lumacrea.com
   - DOMAIN-SUFFIX,lumaktoys.com
   - DOMAIN-SUFFIX,lumanate.xyz
   - DOMAIN-SUFFIX,lumatag.co.uk
@@ -542941,6 +542976,7 @@ payload:
   - DOMAIN-SUFFIX,missfq.e.bauermedia.co.nz
   - DOMAIN-SUFFIX,missherself.com
   - DOMAIN-SUFFIX,missileaffich.cyou
+  - DOMAIN-SUFFIX,missileperformance.hu
   - DOMAIN-SUFFIX,missilerelist.com
   - DOMAIN-SUFFIX,missiondues.com
   - DOMAIN-SUFFIX,missionnyc.org
@@ -542969,6 +543005,7 @@ payload:
   - DOMAIN-SUFFIX,mistindue.click
   - DOMAIN-SUFFIX,mistoreoz.top
   - DOMAIN-SUFFIX,mistrysurgedcocomat.cyou
+  - DOMAIN-SUFFIX,mistryyawnedmorros.cyou
   - DOMAIN-SUFFIX,mistshell.biz
   - DOMAIN-SUFFIX,misty-band-34a2.bizd134.workers.dev
   - DOMAIN-SUFFIX,misty-president.com
@@ -544874,6 +544911,7 @@ payload:
   - DOMAIN-SUFFIX,monoffre-prime.com
   - DOMAIN-SUFFIX,monogonzalez.com
   - DOMAIN-SUFFIX,monogyro.openapp.link
+  - DOMAIN-SUFFIX,monohideout.com
   - DOMAIN-SUFFIX,monomerenjail.qpon
   - DOMAIN-SUFFIX,monopoly-drain.ga
   - DOMAIN-SUFFIX,monopoly36.top
@@ -557474,6 +557512,7 @@ payload:
   - DOMAIN-SUFFIX,okjlteobj.com
   - DOMAIN-SUFFIX,okjnrulwil.in
   - DOMAIN-SUFFIX,okjrzejattkco.online
+  - DOMAIN-SUFFIX,okjykhaovizhu.site
   - DOMAIN-SUFFIX,okkezcbcjnkel.website
   - DOMAIN-SUFFIX,okkkk.com
   - DOMAIN-SUFFIX,okku84mt.xyz
@@ -558310,6 +558349,7 @@ payload:
   - DOMAIN-SUFFIX,omynews.net
   - DOMAIN-SUFFIX,omyvimmw9wsk.t.mahapowerex.eu
   - DOMAIN-SUFFIX,omzal.com
+  - DOMAIN-SUFFIX,omzkarciv.in
   - DOMAIN-SUFFIX,omzkdhbltgcyi.website
   - DOMAIN-SUFFIX,omzmakqcynnbt.site
   - DOMAIN-SUFFIX,on-app-galagames.blogspot.com
@@ -559428,6 +559468,7 @@ payload:
   - DOMAIN-SUFFIX,oqphmccprsyie.site
   - DOMAIN-SUFFIX,oqqaagrfdsaxu.online
   - DOMAIN-SUFFIX,oqr4.destinia.in
+  - DOMAIN-SUFFIX,oqremiyjududy.online
   - DOMAIN-SUFFIX,oqrrrulukth.in
   - DOMAIN-SUFFIX,oqsfkkoakxhjj.space
   - DOMAIN-SUFFIX,oqsglsoxlj.duckdns.org
@@ -560795,6 +560836,7 @@ payload:
   - DOMAIN-SUFFIX,ownynb.bernabei.it
   - DOMAIN-SUFFIX,owo.sh000ter.org
   - DOMAIN-SUFFIX,owouqmotnfwan.space
+  - DOMAIN-SUFFIX,owovfdbpuymfa.online
   - DOMAIN-SUFFIX,owp-sg-prop.americanexpress.com
   - DOMAIN-SUFFIX,owp-tw.americanexpress.com
   - DOMAIN-SUFFIX,owpty9m68kunl.il8mxrlp2g39ry5fqjjrb3wc.cyou
@@ -571236,6 +571278,7 @@ payload:
   - DOMAIN-SUFFIX,plaza-l1o0nni-p1aza.com
   - DOMAIN-SUFFIX,plazquendravis-xelmorbrath-zunvexolium-qelquor.pages.dev
   - DOMAIN-SUFFIX,plb1.myavlive.com
+  - DOMAIN-SUFFIX,plbahldzxqmzj.online
   - DOMAIN-SUFFIX,plbcsd.vidaxl.se
   - DOMAIN-SUFFIX,plboidbbqmxfa.website
   - DOMAIN-SUFFIX,plbpzwoxisdwb.website
@@ -576467,6 +576510,7 @@ payload:
   - DOMAIN-SUFFIX,pub-a026ba9db07b43de9769cb2cbe61e5dc.r2.dev
   - DOMAIN-SUFFIX,pub-a06eb79f0ebe4a6999bcc71a2227d8e3.r2.dev
   - DOMAIN-SUFFIX,pub-a0c3e62795fe48b5bc5d3f8d5aa7da26.r2.dev
+  - DOMAIN-SUFFIX,pub-a121c9aa9e054ea6a31b31d07c673025.r2.dev
   - DOMAIN-SUFFIX,pub-a164caec98724c2589180bbd5f19163f.r2.dev
   - DOMAIN-SUFFIX,pub-a1937872d34b4502b14babae88d8bed6.r2.dev
   - DOMAIN-SUFFIX,pub-a2029fc3310d4d6db55534ec57dbf534.r2.dev
@@ -579119,6 +579163,7 @@ payload:
   - DOMAIN-SUFFIX,qlbhirrcdfrjn.website
   - DOMAIN-SUFFIX,qlcbxdnymc.com
   - DOMAIN-SUFFIX,qlcmnszrrzdsp.website
+  - DOMAIN-SUFFIX,qldlxhchdtqlu.online
   - DOMAIN-SUFFIX,qldmga.criteo.work
   - DOMAIN-SUFFIX,qldvnj.purepara.com
   - DOMAIN-SUFFIX,qleamb.climbing247.se
@@ -581979,6 +582024,7 @@ payload:
   - DOMAIN-SUFFIX,rb.rfn.ru
   - DOMAIN-SUFFIX,rb.sport-express.ru
   - DOMAIN-SUFFIX,rb.umspecrek.ru
+  - DOMAIN-SUFFIX,rb8e4ee996zkok6on3u.rest
   - DOMAIN-SUFFIX,rba-screen.healthsafe-id.com
   - DOMAIN-SUFFIX,rba-screen.liveandworkwell.com
   - DOMAIN-SUFFIX,rba-screen.myhealthcareview.com
@@ -589527,6 +589573,7 @@ payload:
   - DOMAIN-SUFFIX,rzosuxeqowwvf.site
   - DOMAIN-SUFFIX,rzpjyz.pasona.co.jp
   - DOMAIN-SUFFIX,rzqhwdljfufdn.online
+  - DOMAIN-SUFFIX,rzrnfdupmhxqz.website
   - DOMAIN-SUFFIX,rzrnpx.icu
   - DOMAIN-SUFFIX,rzskji.holyart.it
   - DOMAIN-SUFFIX,rzspgv.ajis-group.co.jp
@@ -609010,6 +609057,7 @@ payload:
   - DOMAIN-SUFFIX,saoazftijjigm.online
   - DOMAIN-SUFFIX,saojorgesupermercados.com.br
   - DOMAIN-SUFFIX,saokenganhangvn.com
+  - DOMAIN-SUFFIX,saomaibt.com
   - DOMAIN-SUFFIX,saooykasbxdts.space
   - DOMAIN-SUFFIX,sap-network-telemetry-aks-dns-d10dca1f.myavlive.com
   - DOMAIN-SUFFIX,sap.bigbluebutton.host
@@ -609852,6 +609900,7 @@ payload:
   - DOMAIN-SUFFIX,sayed.azq1.com
   - DOMAIN-SUFFIX,sayfloubnha.firebaseapp.com
   - DOMAIN-SUFFIX,sayfloubnha.web.app
+  - DOMAIN-SUFFIX,sayinghaidanbios.cyou
   - DOMAIN-SUFFIX,sayingsleecheszaffree.cfd
   - DOMAIN-SUFFIX,sayinnovation.com
   - DOMAIN-SUFFIX,saymedia.com
@@ -609971,6 +610020,7 @@ payload:
   - DOMAIN-SUFFIX,sbndjurxjk.duckdns.org
   - DOMAIN-SUFFIX,sbnhctenrfzib.site
   - DOMAIN-SUFFIX,sbnwjf.marymaxim.ca
+  - DOMAIN-SUFFIX,sbocncioyllgz.online
   - DOMAIN-SUFFIX,sbofaeddprepaid.w3spaces.com
   - DOMAIN-SUFFIX,sbp.suncorp.com.au
   - DOMAIN-SUFFIX,sbp.suncorpbank.com.au
@@ -610573,6 +610623,7 @@ payload:
   - DOMAIN-SUFFIX,scribus.fr
   - DOMAIN-SUFFIX,scribus.it
   - DOMAIN-SUFFIX,scrimshinoid.com
+  - DOMAIN-SUFFIX,scrinecavate.com
   - DOMAIN-SUFFIX,scripasok.com
   - DOMAIN-SUFFIX,scrippscookingchannel.cookingchanneltv.com
   - DOMAIN-SUFFIX,scrippsfoodnetnew.foodnetwork.com
@@ -624819,6 +624870,7 @@ payload:
   - DOMAIN-SUFFIX,slkoksjmpb.duckdns.org
   - DOMAIN-SUFFIX,slkr-development.net.mydays.de
   - DOMAIN-SUFFIX,sllbaqteaonea8uia4ddcveggfogua1a.com
+  - DOMAIN-SUFFIX,sllkctrvtwohd.online
   - DOMAIN-SUFFIX,sllmwm.webwave.dev
   - DOMAIN-SUFFIX,slluhezaxbzwl.space
   - DOMAIN-SUFFIX,slm-mail-1.myavlive.com
@@ -650769,6 +650821,7 @@ payload:
   - DOMAIN-SUFFIX,static.tionhesaidnd.org
   - DOMAIN-SUFFIX,static.tnkjmec.com
   - DOMAIN-SUFFIX,static.tonceandthereed.com
+  - DOMAIN-SUFFIX,static.topxgun.com
   - DOMAIN-SUFFIX,static.toro-bid.com
   - DOMAIN-SUFFIX,static.tpmn.co.kr
   - DOMAIN-SUFFIX,static.trackandfieldnews.com
@@ -661508,7 +661561,6 @@ payload:
   - DOMAIN-SUFFIX,taixiumomo.me
   - DOMAIN-SUFFIX,taixiumomo.net
   - DOMAIN-SUFFIX,taiyoil.web.app
-  - DOMAIN-SUFFIX,taizi.fdstat.vip
   - DOMAIN-SUFFIX,tajdmtszoslff.site
   - DOMAIN-SUFFIX,tajfgxiduzgby.site
   - DOMAIN-SUFFIX,tajir.com
@@ -665814,6 +665866,7 @@ payload:
   - DOMAIN-SUFFIX,tjpgfjnfrqbpq.website
   - DOMAIN-SUFFIX,tjpnd.petals-wellness.com
   - DOMAIN-SUFFIX,tjq79jjz.noirci.studio
+  - DOMAIN-SUFFIX,tjqskryhjibxj.site
   - DOMAIN-SUFFIX,tjquz.flor.com
   - DOMAIN-SUFFIX,tjqwbnhnazllz.online
   - DOMAIN-SUFFIX,tjruwk.slow-rabbit.com
@@ -668868,6 +668921,7 @@ payload:
   - DOMAIN-SUFFIX,tpviet68.com
   - DOMAIN-SUFFIX,tpvohwrvdm.duckdns.org
   - DOMAIN-SUFFIX,tpvqrzryebtfhu.com
+  - DOMAIN-SUFFIX,tpvrmpbkrxrz.com
   - DOMAIN-SUFFIX,tpx.tesseradigital.com
   - DOMAIN-SUFFIX,tpxjcnvawwvbn.space
   - DOMAIN-SUFFIX,tpxludqpybpkx.store
@@ -676142,6 +676196,7 @@ payload:
   - DOMAIN-SUFFIX,traveler.oceanwide-expeditions.com
   - DOMAIN-SUFFIX,traveler01.spankbanglive.com
   - DOMAIN-SUFFIX,travelerpic.com
+  - DOMAIN-SUFFIX,traveling76.com
   - DOMAIN-SUFFIX,travellerstavern.com
   - DOMAIN-SUFFIX,travellingcrushslit.com
   - DOMAIN-SUFFIX,travellingpresidentding.com
@@ -681644,6 +681699,7 @@ payload:
   - DOMAIN-SUFFIX,unhentextanceupher.cyou
   - DOMAIN-SUFFIX,unhitchdusks.click
   - DOMAIN-SUFFIX,unhurtdittay.click
+  - DOMAIN-SUFFIX,unhusksveinous.com
   - DOMAIN-SUFFIX,uni-bamberg-database.web.app
   - DOMAIN-SUFFIX,uni-wuerzburg.firebaseapp.com
   - DOMAIN-SUFFIX,uni.fondation.uqam.ca
@@ -687642,6 +687698,7 @@ payload:
   - DOMAIN-SUFFIX,viabcuscatlansv26.iceiy.com
   - DOMAIN-SUFFIX,viableepos2k20.test.viableerp.com
   - DOMAIN-SUFFIX,viablekimcheecommise.qpon
+  - DOMAIN-SUFFIX,viabogados.com
   - DOMAIN-SUFFIX,viacredi.ailos.hallo.app
   - DOMAIN-SUFFIX,viacredi.ailoscoop.com
   - DOMAIN-SUFFIX,viacsevcesei.visvasvceeaso.2z6dpf.icu
@@ -691504,6 +691561,7 @@ payload:
   - DOMAIN-SUFFIX,viewtraff.com
   - DOMAIN-SUFFIX,viewuag5.myavlive.com
   - DOMAIN-SUFFIX,vifacebook.com
+  - DOMAIN-SUFFIX,vifnhgjcdfepj.website
   - DOMAIN-SUFFIX,vifog.com
   - DOMAIN-SUFFIX,vigad.narscosmetics.com
   - DOMAIN-SUFFIX,vigcvrvqqcapb.site
@@ -698106,6 +698164,7 @@ payload:
   - DOMAIN-SUFFIX,vmmimgei.com
   - DOMAIN-SUFFIX,vmmmye.defender-usa.com
   - DOMAIN-SUFFIX,vmmpxl.com
+  - DOMAIN-SUFFIX,vmmqwkwhbrkhb.space
   - DOMAIN-SUFFIX,vmn05pnuh.com
   - DOMAIN-SUFFIX,vmnerjogspeax.site
   - DOMAIN-SUFFIX,vmngxjiczmmzm.site
@@ -698792,6 +698851,7 @@ payload:
   - DOMAIN-SUFFIX,vpibqpgmzb.duckdns.org
   - DOMAIN-SUFFIX,vpico.com
   - DOMAIN-SUFFIX,vpike.lockandmortice.com
+  - DOMAIN-SUFFIX,vpilwxirssxod.site
   - DOMAIN-SUFFIX,vpipi.com
   - DOMAIN-SUFFIX,vpivyf.meshki.com.au
   - DOMAIN-SUFFIX,vpjaqzbf.com
@@ -704150,6 +704210,7 @@ payload:
   - DOMAIN-SUFFIX,windbeetle.com
   - DOMAIN-SUFFIX,windfallleavebrawl.com
   - DOMAIN-SUFFIX,windflamesky.com
+  - DOMAIN-SUFFIX,winding-bus.pro
   - DOMAIN-SUFFIX,winding-hurt.com
   - DOMAIN-SUFFIX,windirstat.org
   - DOMAIN-SUFFIX,windo.oss-cn-hongkong.aliyuncs.com
@@ -713314,6 +713375,7 @@ payload:
   - DOMAIN-SUFFIX,xcgmuc.autotie.fi
   - DOMAIN-SUFFIX,xcgpdf.beautygarage.jp
   - DOMAIN-SUFFIX,xcgqfltvwjepr.space
+  - DOMAIN-SUFFIX,xcgytoiykzxml.website
   - DOMAIN-SUFFIX,xcgzme.mnogomebeli.com
   - DOMAIN-SUFFIX,xchange.iasa.org
   - DOMAIN-SUFFIX,xchangehub.net.mydays.de
@@ -713398,6 +713460,7 @@ payload:
   - DOMAIN-SUFFIX,xdjrubbfsyrzq.site
   - DOMAIN-SUFFIX,xdkwsh.farmacialoreto.it
   - DOMAIN-SUFFIX,xdl82h0t2swf-pages-dev.translate.goog
+  - DOMAIN-SUFFIX,xdlaaefyhlfgg.site
   - DOMAIN-SUFFIX,xdlbfzopnshaa.site
   - DOMAIN-SUFFIX,xdlipr.icu
   - DOMAIN-SUFFIX,xdltzbmlplnui.site
@@ -716448,6 +716511,7 @@ payload:
   - DOMAIN-SUFFIX,xznkqochfqjdv.website
   - DOMAIN-SUFFIX,xznynq.kubii.fr
   - DOMAIN-SUFFIX,xzo.jp
+  - DOMAIN-SUFFIX,xzohglhkiaudq.online
   - DOMAIN-SUFFIX,xzokefikgo.duckdns.org
   - DOMAIN-SUFFIX,xzooijyamgudj.online
   - DOMAIN-SUFFIX,xzoxfwmmnnnjfv.com
@@ -718678,6 +718742,7 @@ payload:
   - DOMAIN-SUFFIX,yw89fg.rakousko.cz
   - DOMAIN-SUFFIX,ywalclekbfxew.website
   - DOMAIN-SUFFIX,ywanmp.misharp.co.kr
+  - DOMAIN-SUFFIX,ywasssvozjbewl.com
   - DOMAIN-SUFFIX,ywayoh.ecipo.hu
   - DOMAIN-SUFFIX,ywbflroaxaeiu.website
   - DOMAIN-SUFFIX,ywcasnooted.qpon
@@ -722126,13 +722191,18 @@ payload:
   - DOMAIN,0.67newscorpau.hb.tt.omtrdc.net
   # [域名树保守补全] 01.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,01.tt.omtrdc.net
+  - DOMAIN,02og9-m26-vocq-ga4qa-03122026-aa.pages.dev
   # [域名树保守补全] 08dishpurchasingcorporation.hb-api.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,08dishpurchasingcorporation.hb-api.tt.omtrdc.net
+  - DOMAIN,0c8mc-179-ts72-8gx52-20-11-2026-aa.pages.dev
   - DOMAIN,0ce3c-1fd43.api.pushwoosh.com
+  - DOMAIN,0ddo5-r9l-z8es-v8mfz-04122026-hh.pages.dev
   # [域名树保守补全] 0emn.com：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,0emn.com
   # [域名树保守补全] 0fmm.com：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,0fmm.com
+  - DOMAIN,0jy99-5ay-6xam-qlthg-17-11-2026-aa.pages.dev
+  - DOMAIN,0myl5-2zt-5sy0-jlss3-10-11-2026-aa.pages.dev
   # [域名树保守补全] 10.110.127.10foxnews.hb.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,10.110.127.10foxnews.hb.tt.omtrdc.net
   # [域名树保守补全] 10.32.17.241warnerbrosentertainmentinc.hb.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -722156,6 +722226,9 @@ payload:
   - DOMAIN,14foxentertainment.hb-api.tt.omtrdc.net
   # [域名树保守补全] 191wscorpau.hb.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,191wscorpau.hb.tt.omtrdc.net
+  - DOMAIN,1ub2s-3u9-ye76-b7cuh-05122026-aa.pages.dev
+  - DOMAIN,1xtho-n7d-n7li-ksaa3-17-11-2026-aa.pages.dev
+  - DOMAIN,22uj8-usg-jbm3-k492y-20-11-2026-aa.pages.dev
   - DOMAIN,2359.api.swrve.com
   - DOMAIN,2359.content.swrve.com
   - DOMAIN,2405.api.swrve.com
@@ -722166,6 +722239,7 @@ payload:
   - DOMAIN,2578.content.swrve.com
   - DOMAIN,2712.api.swrve.com
   - DOMAIN,2712.content.swrve.com
+  - DOMAIN,2lp6t-0zo-9j28-d7j2u-04122026-hh.pages.dev
   # [域名树保守补全] 2o7.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,2o7.net
   - DOMAIN,30572.api.swrve.com
@@ -722192,16 +722266,21 @@ payload:
   - DOMAIN,360in.com
   - DOMAIN,3616.api.swrve.com
   - DOMAIN,3616.content.swrve.com
+  - DOMAIN,365.qwe123-asd456-zxc789.365601.top
   - DOMAIN,3789.api.swrve.com
   - DOMAIN,3789.content.swrve.com
   - DOMAIN,3790.api.swrve.com
   - DOMAIN,3790.content.swrve.com
   - DOMAIN,3791.api.swrve.com
+  - DOMAIN,3888y-use-92zd-9f5vd-20-11-2026-aa.pages.dev
   # [域名树保守补全] 3minc.nissanheliosna.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,3minc.nissanheliosna.tt.omtrdc.net
   - DOMAIN,3p3x.adj.st
+  - DOMAIN,3r56v-398-krq9-t07ye-17-11-2026-aa.pages.dev
   - DOMAIN,3s-smart-rtb-cdn.mobvista.com
   - DOMAIN,3s-smart-rtb.mobvista.com
+  - DOMAIN,3uaic-tz6-chcv-buzvf-22-11-2026-aa.pages.dev
+  - DOMAIN,3yf8g-v0n-7t5a-6mi21-20-11-2026-aa.pages.dev
   - DOMAIN,404mobi.com
   - DOMAIN,409.api.swrve.com
   - DOMAIN,409.content.swrve.com
@@ -722219,26 +722298,44 @@ payload:
   - DOMAIN,4700.api.swrve.com
   - DOMAIN,4706.api.swrve.com
   - DOMAIN,4706.content.swrve.com
+  - DOMAIN,4f8mi-wkf-7qtr-yww4o-02122026-aa.pages.dev
+  - DOMAIN,4p5jv-kut-ytf6-ds3ne-18-11-2026-aa.pages.dev
   - DOMAIN,5-7-3-ios.userflows.ingest.crittercism.com
   - DOMAIN,5-9-5-ios.userflows.ingest.crittercism.com
   # [域名树保守补全] 50below.tt.hb-fa-dev.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,50below.tt.hb-fa-dev.tt.omtrdc.net
   - DOMAIN,51ginkgo.com
   - DOMAIN,5290727.fls.doubleclick.net
+  - DOMAIN,5qdkv-k6u-bbbf-s7ews-20-11-2026-aa.pages.dev
+  - DOMAIN,5ydfz-qja-y0hh-1xohk-24-11-2026-aa.pages.dev
   # [域名树保守补全] 6.24comcastentertainmentgroup.hb.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,6.24comcastentertainmentgroup.hb.tt.omtrdc.net
   - DOMAIN,6379.eu-api.swrve.com
   - DOMAIN,6379.eu-content.swrve.com
   - DOMAIN,6384.eu-api.swrve.com
   - DOMAIN,6384.eu-content.swrve.com
+  - DOMAIN,64xxw-wtf-3pth-eu79d-20-11-2026-aa.pages.dev
+  - DOMAIN,6fu2g-2mek3-n5f3-p6y-ojwj55.pages.dev
+  - DOMAIN,6ksfs-bmd-5e36-9bncm-05122026-aa.pages.dev
+  - DOMAIN,6mq2u-alu-xep5-exqqu-20-11-2026-aa.pages.dev
+  - DOMAIN,6vvje-f24-bv1u-6raom-05122026-aa.pages.dev
   - DOMAIN,758.api.swrve.com
   - DOMAIN,758.content.swrve.com
+  - DOMAIN,7anmz-f6b-xf1w-abt9r-04122026-hh.pages.dev
   - DOMAIN,8168974.fls.doubleclick.net
+  - DOMAIN,82vqzco2-meuurnxwo-qogmnzdqapjw-mtpbfuq9.pages.dev
   - DOMAIN,8397396.fls.doubleclick.net
+  - DOMAIN,85x0n-bw7-rtsq-6davz-04122026-hh.pages.dev
   # [域名树保守补全] 8edh1mlq7jz.qwxj34c.yvb1pkqtv40q.un5z.axsgroup.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,8edh1mlq7jz.qwxj34c.yvb1pkqtv40q.un5z.axsgroup.tt.omtrdc.net
+  - DOMAIN,8mdaj-0he-o80h-ygu3j-17-11-2026-aa.pages.dev
+  - DOMAIN,8t56k-qg3-8z4t-7o95i-17-11-2026-aa.pages.dev
+  - DOMAIN,8w7z8-krp-z0i1-zp54z-05122026-aa.pages.dev
+  - DOMAIN,92qsr-kf8-457o-6osga-10-11-2026-aa.pages.dev
   - DOMAIN,94vs.adj.st
   - DOMAIN,9ed5f5b4.api.splkmobile.com
+  - DOMAIN,9eo5x-unm-qox5-ow6v7-18-11-2026-aa.pages.dev
+  - DOMAIN,9tbb2-gt0-wvhi-42l46-10-11-2026-aa.pages.dev
   # [域名树保守补全] a.32.17.182cbs.hb-api.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,a.32.17.182cbs.hb-api.tt.omtrdc.net
   - DOMAIN,a.ads1.msn.com
@@ -722256,9 +722353,11 @@ payload:
   - DOMAIN,a1843.g.akamai.net
   # [域名树保守补全] a1i525.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,a1i525.tt.omtrdc.net
+  - DOMAIN,a32tr-2.aidalarue80y544ils3.workers.dev
   # [域名树保守补全] a3i405.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,a3i405.tt.omtrdc.net
   - DOMAIN,a50.g2.akamai.net
+  - DOMAIN,a6f7d-u81-og3b-gvvw8-17-11-2026-aa.pages.dev
   # [域名树保守补全] a8.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,a8.net
   # [域名树保守补全] aa-c.hb-fa-stage.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -722278,6 +722377,7 @@ payload:
   - DOMAIN,abbottlaboratories.tt.omtrdc.net
   # [域名树保守补全] abbviecommercial.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,abbviecommercial.tt.omtrdc.net
+  - DOMAIN,abc45-20.colemancarlo418htj2.workers.dev
   # [域名树保守补全] abcam.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,abcam.tt.omtrdc.net
   # [域名树保守补全] abercrombie.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -722300,6 +722400,7 @@ payload:
   # [域名树保守补全] accenturejo.mboxedge37-02.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,accenturejo.mboxedge37-02.tt.omtrdc.net
   - DOMAIN,accounts.doubleclick.net
+  - DOMAIN,accounts.zoriveli.com
   # [域名树保守补全] accstandardbank.d1.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,accstandardbank.d1.tt.omtrdc.net
   # [域名树保守补全] accstandardbank.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -722560,6 +722661,7 @@ payload:
   - DOMAIN,ais.tt.omtrdc.net
   - DOMAIN,ak-ns.sascdn.com
   - DOMAIN,ak.dxsvr.com
+  - DOMAIN,ak6p3-urq-rxwr-94z21-03122026-aa.pages.dev
   - DOMAIN,aka-cdn.adtechus.com
   - DOMAIN,akstat.io.edgekey.net
   - DOMAIN,aktrack.pubmatic.edgekey.net
@@ -722577,6 +722679,41 @@ payload:
   - DOMAIN,alexadev.tt.omtrdc.net
   - DOMAIN,alkutbay.starbolt.io
   - DOMAIN,alldcs.outbrain.org
+  - DOMAIN,allegro-lokalnie.heytrusted.cfd
+  - DOMAIN,allegro-lokalnie.macrofin.cfd
+  - DOMAIN,allegro-lokalnie.neverrod.cfd
+  - DOMAIN,allegro-lokalnie.pl-4271598.sbs
+  - DOMAIN,allegro-lokalnie.violet-make.cfd
+  - DOMAIN,allegro.bizchase.cfd
+  - DOMAIN,allegro.brightblast32.cfd
+  - DOMAIN,allegro.cyanblizzard.cfd
+  - DOMAIN,allegro.drivefocus.cfd
+  - DOMAIN,allegro.ffhmboost.cfd
+  - DOMAIN,allegro.hafrica.cfd
+  - DOMAIN,allegro.id-mbhfg7fh2f.buzz
+  - DOMAIN,allegro.lightning-white.cfd
+  - DOMAIN,allegro.macrofin.cfd
+  - DOMAIN,allegro.p1.lat
+  - DOMAIN,allegro.postofferz.top
+  - DOMAIN,allegro.streammove.cfd
+  - DOMAIN,allegrolokalnie.7xv19qhf7304bdk27j042bs.cfd
+  - DOMAIN,allegrolokalnie.9237235.cfd
+  - DOMAIN,allegrolokalnie.dk-oferta642832.sbs
+  - DOMAIN,allegrolokalnie.house-2023.sbs
+  - DOMAIN,allegrolokalnie.hssppt.sbs
+  - DOMAIN,allegrolokalnie.id-mbhfg7fh2f.buzz
+  - DOMAIN,allegrolokalnie.oferta6867823821.sbs
+  - DOMAIN,allegrolokalnie.oferta94203.shop
+  - DOMAIN,allegrolokalnie.okverified395.cfd
+  - DOMAIN,allegrolokalnie.p1.lat
+  - DOMAIN,allegrolokalnie.panel-oferta8231.lol
+  - DOMAIN,allegrolokalnie.pl-oferta918962.icu
+  - DOMAIN,allegrolokalnie.pl22252.top
+  - DOMAIN,allegrolokalnie.pl6455ed.cyou
+  - DOMAIN,allegrolokalnie.pl8593.shop
+  - DOMAIN,allegrolokalnie.postofferz.top
+  - DOMAIN,allegrolokalnie.sharelink.click
+  - DOMAIN,allegrolokalnie.xzakup.shop
   # [域名树保守补全] alliancebernstein.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,alliancebernstein.tt.omtrdc.net
   # [域名树保守补全] alliandernv.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -722893,6 +723030,7 @@ payload:
   - DOMAIN,apsalar.com
   # [域名树保守补全] aramarkservices.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,aramarkservices.tt.omtrdc.net
+  - DOMAIN,aramex.qv-track-au.com
   # [域名树保守补全] arcelikas.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,arcelikas.tt.omtrdc.net
   # [域名树保守补全] argenx.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -722972,6 +723110,8 @@ payload:
   - DOMAIN,australianewzealandb.tt.omtrdc.net
   - DOMAIN,auth.follow-apps.com
   - DOMAIN,auth.split.io
+  - DOMAIN,authenticdegree.com
+  - DOMAIN,auto-admin.pages.dev
   # [域名树保守补全] autoclubgroup.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,autoclubgroup.tt.omtrdc.net
   # [域名树保守补全] autodesk.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -723118,6 +723258,7 @@ payload:
   - DOMAIN,b634fc7d1a89a713b02bff8f932a1e4d.admins1.accountfcanr.tt.omtrdc.net
   # [域名树保守补全] b657bab1168f1ccf0a8bf4cb221c6c7e.adminintpoc.accountart-of-falco.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,b657bab1168f1ccf0a8bf4cb221c6c7e.adminintpoc.accountart-of-falco.tt-qe-ci1.omtrdc.net
+  - DOMAIN,b6ofy-dx9-dn6f-xpy1f-05122026-aa.pages.dev
   # [域名树保守补全] b8b58c1d658203095b77abbe2056b6b2.administracion-3.accountbac2.tt-stage-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,b8b58c1d658203095b77abbe2056b6b2.administracion-3.accountbac2.tt-stage-ci1.omtrdc.net
   # [域名树保守补全] b8ed917e6803663ddbe87e94faac76a1.adminhosting.accountart-of-falco.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -723377,6 +723518,7 @@ payload:
   - DOMAIN,bbvaperu.login.tt.omtrdc.net
   # [域名树保守补全] bbvatrial.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,bbvatrial.tt.omtrdc.net
+  - DOMAIN,bbzn1-t29-63cf-4nz5x-03122026-aa.pages.dev
   - DOMAIN,bc.marfeel.com
   # [域名树保守补全] bca.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,bca.tt.omtrdc.net
@@ -723886,6 +724028,7 @@ payload:
   - DOMAIN,bloombergdfpcw4670778881.s.moatpixel.com
   # [域名树保守补全] blossomclinic.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,blossomclinic.tt.omtrdc.net
+  - DOMAIN,bloxshade.vip
   - DOMAIN,blucher.iad-03.braze.com
   # [域名树保守补全] blue-moon.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,blue-moon.tt-qe5.omtrdc.net
@@ -724019,6 +724162,7 @@ payload:
   - DOMAIN,boir.tt.omtrdc.net
   # [域名树保守补全] bolcom2networks.tt.tt.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,bolcom2networks.tt.tt.tt.omtrdc.net
+  - DOMAIN,bold-cake-a847.tptulvayplofcsi.workers.dev
   # [域名树保守补全] bond-antivirus-dev.en.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,bond-antivirus-dev.en.tt.omtrdc.net
   - DOMAIN,bond.iad-03.braze.com
@@ -724295,6 +724439,7 @@ payload:
   - DOMAIN,brasilweb26.athena.tt.omtrdc.net
   # [域名树保守补全] brave.aaidmboxedge29.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,brave.aaidmboxedge29.tt.omtrdc.net
+  - DOMAIN,bravmorqelzunvath-xelplavendral-nexquix.pages.dev
   # [域名树保守补全] bravonetworks.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,bravonetworks.tt.omtrdc.net
   # [域名树保守补全] brawta26.shop.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -724334,6 +724479,10 @@ payload:
   - DOMAIN,breimchen8d.tt.omtrdc.net
   # [域名树保守补全] brejosdeazeitao-coimbra.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,brejosdeazeitao-coimbra.tt.omtrdc.net
+  - DOMAIN,bremdrix-bizz-vlandost-sklendul.pages.dev
+  - DOMAIN,brendask-bizz-zlordost-trumvex.pages.dev
+  - DOMAIN,brendrix-bizz-sklendost-trumdul.pages.dev
+  - DOMAIN,brendvost-biz-flanvund-trumpex.pages.dev
   # [域名树保守补全] brent-noorda.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,brent-noorda.tt.omtrdc.net
   # [域名树保守补全] brentwood.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -724368,6 +724517,7 @@ payload:
   - DOMAIN,brinker.tt.omtrdc.net
   # [域名树保守补全] brintex.accountdatastatusorigin.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,brintex.accountdatastatusorigin.tt.omtrdc.net
+  - DOMAIN,brinzelquorathis-nexvazolarium-drelmorenthorius-plaxevin.pages.dev
   # [域名树保守补全] brisaes.tt.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,brisaes.tt.tt.omtrdc.net
   # [域名树保守补全] brisk-http-eu-ap-northeast-1.production.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -724810,8 +724960,10 @@ payload:
   - DOMAIN,bwext-app.tt.omtrdc.net
   # [域名树保守补全] bwin.com.ssl.d2.sc.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,bwin.com.ssl.d2.sc.tt.omtrdc.net
+  - DOMAIN,bwpvg-6cb-4cuv-d9eje-03122026-aa.pages.dev
   # [域名树保守补全] bwsv332b2.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,bwsv332b2.tt.omtrdc.net
+  - DOMAIN,bybitr.top
   # [域名树保守补全] byoamgr.renfe.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,byoamgr.renfe.tt.omtrdc.net
   # [域名树保守补全] byodportal1.support-anz.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -725572,6 +725724,7 @@ payload:
   - DOMAIN,casiocomputer.tt.omtrdc.net
   # [域名树保守补全] casis-qs.adminhosting.accountchef-api-backup-s3-cache-production.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,casis-qs.adminhosting.accountchef-api-backup-s3-cache-production.tt.omtrdc.net
+  - DOMAIN,casperdacoder.github.io
   # [域名树保守补全] castlevania.mboxedge38-alb.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,castlevania.mboxedge38-alb.tt.omtrdc.net
   # [域名树保守补全] castronic.tt-stage3.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -725582,12 +725735,14 @@ payload:
   - DOMAIN,cat-transactions.ftdevd-transactions.demo.assistant.tt.omtrdc.net
   # [域名树保守补全] cat.beatselectronicsllc.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,cat.beatselectronicsllc.tt.omtrdc.net
+  - DOMAIN,catcherhard-beep.github.io
   # [域名树保守补全] caterpillar.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,caterpillar.tt.omtrdc.net
   # [域名树保守补全] caterpillarsigns.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,caterpillarsigns.tt.omtrdc.net
   # [域名树保守补全] cathayunitedbank.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,cathayunitedbank.tt.omtrdc.net
+  - DOMAIN,cautious-takeaways-967320.framer.app
   # [域名树保守补全] cayuse.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,cayuse.tt-qe5.omtrdc.net
   # [域名树保守补全] cb-carrier-ext-itms6.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -726446,6 +726601,7 @@ payload:
   - DOMAIN,chimineyj.demo.tt.omtrdc.net
   # [域名树保守补全] chin25.ddns.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,chin25.ddns.tt.omtrdc.net
+  - DOMAIN,china-home-pg.com
   # [域名树保守补全] chinacss-ai.mail.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,chinacss-ai.mail.tt.omtrdc.net
   # [域名树保守补全] chinatest01.lms.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -726739,6 +726895,7 @@ payload:
   - DOMAIN,clad.perfectcorp.com
   # [域名树保守补全] claiming.api.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,claiming.api.tt.omtrdc.net
+  - DOMAIN,claimrbx-016.pages.dev
   # [域名树保守补全] claims.dcfs.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,claims.dcfs.tt.omtrdc.net
   # [域名树保守补全] claimsvc.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -727269,6 +727426,7 @@ payload:
   - DOMAIN,cohums.tt.omtrdc.net
   # [域名树保守补全] coimbracity4beauty.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,coimbracity4beauty.tt.omtrdc.net
+  - DOMAIN,coinbase-bi.github.io
   # [域名树保守补全] coindcxdemo.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,coindcxdemo.tt-qe2.omtrdc.net
   # [域名树保守补全] coininfo3.report.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -727344,6 +727502,7 @@ payload:
   - DOMAIN,comet.yahoo.com
   # [域名树保守补全] comet4.xn--80aennkdjczk.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,comet4.xn--80aennkdjczk.tt.omtrdc.net
+  - DOMAIN,comienza2026.freepage.cc
   # [域名树保守补全] comm-service.americansocietyofcli.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,comm-service.americansocietyofcli.tt.omtrdc.net
   # [域名树保守补全] commander1.com：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -727671,6 +727830,7 @@ payload:
   - DOMAIN,cookingstudio.tt.omtrdc.net
   # [域名树保守补全] cookwareco.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,cookwareco.tt.omtrdc.net
+  - DOMAIN,cool-credit-f1d5.kjeautstidwmqfc.workers.dev
   # [域名树保守补全] coolinas1douro.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,coolinas1douro.tt.omtrdc.net
   # [域名树保守补全] coopbank.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -727865,6 +728025,7 @@ payload:
   - DOMAIN,crimewatch.taitra.tt.omtrdc.net
   - DOMAIN,criteo-sync.teads.tv.edgekey.net
   - DOMAIN,crittercism.com
+  - DOMAIN,criyptomcomlogin.webflow.io
   # [域名树保守补全] crm-commerce2.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,crm-commerce2.tt.omtrdc.net
   # [域名树保守补全] crm-idp.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -727916,6 +728077,7 @@ payload:
   - DOMAIN,crutchfield.com.ssl.sc.tt.omtrdc.net
   # [域名树保守补全] crwdcntrl.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,crwdcntrl.net
+  - DOMAIN,cryptocom-web-start.square.site
   # [域名树保守补全] cs-arm.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,cs-arm.tt.omtrdc.net
   # [域名树保守补全] cs-mboxedge34.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -727923,6 +728085,7 @@ payload:
   # [域名树保守补全] cs.nakanohito.jp：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,cs.nakanohito.jp
   - DOMAIN,cs.nex8.net
+  - DOMAIN,cs.toknea.com
   # [域名树保守补全] cs0209.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,cs0209.tt.omtrdc.net
   # [域名树保守补全] cs114-spare.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -728003,6 +728166,7 @@ payload:
   - DOMAIN,customer-gdl-1-142.tt.omtrdc.net
   # [域名树保守补全] customer-service-bff-lab.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,customer-service-bff-lab.tt-qe-ci1.omtrdc.net
+  - DOMAIN,customer-sp-opwincouresilvia.pages.dev
   - DOMAIN,customer.cludo.com
   - DOMAIN,customer.iad-03.braze.com
   # [域名树保守补全] customerradio.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -728213,6 +728377,7 @@ payload:
   - DOMAIN,dat.funheroic.com
   # [域名树保守补全] data-dev.cloud.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,data-dev.cloud.tt.omtrdc.net
+  - DOMAIN,data-hub-7vrq.p-e1ot52t8.workers.dev
   # [域名树保守补全] data-lon.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,data-lon.tt.omtrdc.net
   # [域名树保守补全] data-presto-metabase-primary-a.adminintpoc.accountart-of-falco.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -728261,10 +728426,12 @@ payload:
   - DOMAIN,daviik.iad-03.braze.com
   # [域名树保守补全] davisca.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,davisca.tt-qe-ci1.omtrdc.net
+  - DOMAIN,davmuko-mavlori-zulzani.pages.dev
   # [域名树保守补全] dayintegrationintern.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,dayintegrationintern.tt.omtrdc.net
   # [域名树保守补全] daysmartsoftware.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,daysmartsoftware.tt.omtrdc.net
+  - DOMAIN,dazmero-zulvani-kelzumo.pages.dev
   - DOMAIN,db.utag.ijinshan.com
   # [域名树保守补全] db2-access-origin.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,db2-access-origin.tt-qe2.omtrdc.net
@@ -728611,6 +728778,7 @@ payload:
   - DOMAIN,devfsilva.purestorage.tt.omtrdc.net
   # [域名树保守补全] devhsdws01.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,devhsdws01.tt-qe-ci1.omtrdc.net
+  - DOMAIN,deviantart.id77358.com
   - DOMAIN,device-api.asnapieu.com
   # [域名树保守补全] device-eu-west-1-pro.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,device-eu-west-1-pro.tt-qe2.omtrdc.net
@@ -728727,6 +728895,7 @@ payload:
   - DOMAIN,df.mob.com
   # [域名树保守补全] dfp3-secure.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,dfp3-secure.tt-qe2.omtrdc.net
+  - DOMAIN,dh3tt-urc-gp3m-uafje-18-11-2026-aa.pages.dev
   # [域名树保守补全] dhc.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,dhc.tt.omtrdc.net
   - DOMAIN,dhg-logging.us-east-1.elasticbeanstalk.com
@@ -728807,6 +728976,7 @@ payload:
   - DOMAIN,dl.ijinshan.com
   - DOMAIN,dl.qcash.ws
   - DOMAIN,dl.sj.ijinshan.com
+  - DOMAIN,dlecoqzpmkn.github.io
   - DOMAIN,dlsdk.appsflyer.com
   # [域名树保守补全] dlsecureappcms-test2.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,dlsecureappcms-test2.tt-qe5.omtrdc.net
@@ -728894,6 +729064,7 @@ payload:
   - DOMAIN,doppler.omron.tt.omtrdc.net
   # [域名树保守补全] doradb.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,doradb.tt-qe5.omtrdc.net
+  - DOMAIN,dorkavi-kavzumo-murlavi.pages.dev
   # [域名树保守补全] dormenmail.adminintpoc.accountart-of-falco.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,dormenmail.adminintpoc.accountart-of-falco.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] dostawrze-import-car.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -728945,6 +729116,7 @@ payload:
   - DOMAIN,dr-test1.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] dr3384849mongodbmkto.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,dr3384849mongodbmkto.tt.omtrdc.net
+  - DOMAIN,drazumo-kelvani-mavzari.pages.dev
   # [域名树保守补全] drbatras.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,drbatras.tt.omtrdc.net
   # [域名树保守补全] dreyers.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -729022,6 +729194,7 @@ payload:
   - DOMAIN,dwvvxf3g.accountariemonn.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] dx-console.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,dx-console.tt-qe5.omtrdc.net
+  - DOMAIN,dx1-prime.github.io
   # [域名树保守补全] dx1.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,dx1.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] dxctadmini012mb7.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -729279,6 +729452,7 @@ payload:
   - DOMAIN,easyapi.adminhosting.accountart-of-falco.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] easybuykw.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,easybuykw.tt-qe-ci1.omtrdc.net
+  - DOMAIN,eaxpu-x5e-sgs4-wh4wh-05122026-aa.pages.dev
   # [域名树保守补全] eb0c6fc6aeec6a1d29b439f0fb9be130.adminintpoc.accountart-of-falco.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,eb0c6fc6aeec6a1d29b439f0fb9be130.adminintpoc.accountart-of-falco.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] eb1e6aef9cc0e235f4cb3cb109502f82.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -729463,6 +729637,7 @@ payload:
   - DOMAIN,eec4ee.mboxedge1.tt-qe5.omtrdc.net
   # [域名树保守补全] ef854e0a6a003133f9b72e34cb1b7890.eu-central-1.mboxedge1.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,ef854e0a6a003133f9b72e34cb1b7890.eu-central-1.mboxedge1.tt-qe5.omtrdc.net
+  - DOMAIN,ef9qy-lh2-ormk-jzls1-05122026-aa.pages.dev
   # [域名树保守补全] efe68d00316083d5420795a6c3d08f59.adminhosting.accountart-of-falco.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,efe68d00316083d5420795a6c3d08f59.adminhosting.accountart-of-falco.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] efeitqdcisoprodsubmit-test.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -729736,6 +729911,7 @@ payload:
   - DOMAIN,epp-esz.tt-qe5.omtrdc.net
   # [域名树保守补全] epresc-rabbitmq-prd-console.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,epresc-rabbitmq-prd-console.tt-qe5.omtrdc.net
+  - DOMAIN,eprime-clients-privileges.com
   # [域名树保守补全] eproducts.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,eproducts.tt-qe2.omtrdc.net
   # [域名树保守补全] epson.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -730028,6 +730204,7 @@ payload:
   - DOMAIN,f4851139875f4ddfba6ca0a360.adminintpoc.accountart-of-falco.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] f4a3539235f19d3691220301c97fd862.adminintpoc.accountart-of-falco.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,f4a3539235f19d3691220301c97fd862.adminintpoc.accountart-of-falco.tt-qe-ci1.omtrdc.net
+  - DOMAIN,f5538-net-zcol-n8t23-04122026-hh.pages.dev
   # [域名树保守补全] f5790b76bd20cc0b2a84a74f8edb7990.eu-central-1.mboxedge1.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,f5790b76bd20cc0b2a84a74f8edb7990.eu-central-1.mboxedge1.tt-qe5.omtrdc.net
   # [域名树保守补全] f5df0a63b95deed2d435a2148d11efe0.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -730086,6 +730263,7 @@ payload:
   - DOMAIN,f86a6cc7cf6a10a44d93c58710e6e770.adminhosting.accountart-of-falco.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] f8daabae96080db21c3d86206ecf81ff.adminhosting.accountart-of-falco.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,f8daabae96080db21c3d86206ecf81ff.adminhosting.accountart-of-falco.tt-qe-ci1.omtrdc.net
+  - DOMAIN,f8dmq-io3-0l3y-7xf5b-09-10-2026-hh.pages.dev
   # [域名树保守补全] f9460987d0cf18d9a274c6e089fb48e5.adminintpoc.accountart-of-falco.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,f9460987d0cf18d9a274c6e089fb48e5.adminintpoc.accountart-of-falco.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] f95f64c621ea937f93e80ebf65eb2a41.adminhosting.accountart-of-falco.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -730372,6 +730550,7 @@ payload:
   - DOMAIN,fkdoa8u8m1n1q.accountariemonn.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] fkhi16-1.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,fkhi16-1.tt-qe5.omtrdc.net
+  - DOMAIN,fkmk9-7fy-e7mi-h66a1-17-11-2026-aa.pages.dev
   - DOMAIN,fl.a.ki
   - DOMAIN,fl.adpxl.co
   - DOMAIN,flashtalking.com.edgekey.net
@@ -730582,6 +730761,7 @@ payload:
   - DOMAIN,fullnode.accountalpha-s3-chef-status-stagingdefaultproduction.tt-stage3.omtrdc.net
   # [域名树保守补全] fundaciongruposocial.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,fundaciongruposocial.tt.omtrdc.net
+  - DOMAIN,fuotx-m84-6ak9-gjsuz-04122026-hh.pages.dev
   # [域名树保守补全] furkanww2fs-pub-img.admin-silver-cicd.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,furkanww2fs-pub-img.admin-silver-cicd.tt-qe5.omtrdc.net
   - DOMAIN,fusion-files-cf.pinsightmedia.com
@@ -730628,6 +730808,7 @@ payload:
   - DOMAIN,game-logs.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] gamebot-webhook-api.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,gamebot-webhook-api.tt-qe5.omtrdc.net
+  - DOMAIN,gamesec.live
   # [域名树保守补全] gamma-4.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,gamma-4.tt-qe5.omtrdc.net
   # [域名树保守补全] gamma-af-south-1.accountausflphdisp01-vip.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -730643,6 +730824,7 @@ payload:
   - DOMAIN,gapnortheasta.tt-qe5.omtrdc.net
   # [域名树保守补全] garay-veeam-vm.accountausflphdisp01-vip.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,garay-veeam-vm.accountausflphdisp01-vip.tt-qe2.omtrdc.net
+  - DOMAIN,garmg-3lu-zhwq-603gy-18-11-2026-aa.pages.dev
   - DOMAIN,gaspra.iad-03.braze.com
   # [域名树保守补全] gast-honderdzestien.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,gast-honderdzestien.tt-qe-ci1.omtrdc.net
@@ -730664,6 +730846,7 @@ payload:
   - DOMAIN,gatr.hit.gemius.pl
   # [域名树保守补全] gauntlet.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,gauntlet.tt-qe-ci1.omtrdc.net
+  - DOMAIN,gaxsfdsfdsfds.square.site
   - DOMAIN,gbs.gamingmedia.ru
   # [域名树保守补全] gbsdb22.analytics-hs-test.admin-silver-cicd.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,gbsdb22.analytics-hs-test.admin-silver-cicd.tt-qe5.omtrdc.net
@@ -730716,6 +730899,7 @@ payload:
   # [域名树保守补全] gdcc.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,gdcc.tt-qe5.omtrdc.net
   - DOMAIN,gds.mmstat.com
+  - DOMAIN,ge02u-a8u-puul-fwkla-04122026-hh.pages.dev
   # [域名树保守补全] geaerospace.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,geaerospace.tt-qe2.omtrdc.net
   # [域名树保守补全] gebruikers.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -730798,6 +730982,7 @@ payload:
   - DOMAIN,gi-qa.tt-qe2.omtrdc.net
   # [域名树保守补全] gi.eu-central-1.mboxedge1.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,gi.eu-central-1.mboxedge1.tt-qe5.omtrdc.net
+  - DOMAIN,gi089-11h-wshh-zgzn4-17-11-2026-aa.pages.dev
   # [域名树保守补全] gi410admineocovidev.eu-central-1.mboxedge1.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,gi410admineocovidev.eu-central-1.mboxedge1.tt-qe5.omtrdc.net
   # [域名树保守补全] gi81.aip-service-gamma.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -730810,6 +730995,7 @@ payload:
   - DOMAIN,giggles13.accountariemonn.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] gilroy.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,gilroy.tt-qe5.omtrdc.net
+  - DOMAIN,gimnenilogen.gitbook.io
   # [域名树保守补全] gis-wireless-np.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,gis-wireless-np.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] gisela.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -730837,6 +731023,7 @@ payload:
   - DOMAIN,glance-internal.inmobi.com
   # [域名树保守补全] glas-http-taptest-sim.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,glas-http-taptest-sim.tt-qe2.omtrdc.net
+  - DOMAIN,glavnex-bizz-bremdask-trumdul.pages.dev
   # [域名树保守补全] glaxosmithklinebeech.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,glaxosmithklinebeech.tt.omtrdc.net
   # [域名树保守补全] glcp1.mboxedge1.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -730866,6 +731053,7 @@ payload:
   # [域名树保守补全] gloo.adminintpoc.accountart-of-falco.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,gloo.adminintpoc.accountart-of-falco.tt-qe-ci1.omtrdc.net
   - DOMAIN,glsdk.logsss.com
+  - DOMAIN,glumveth-biz-trandbash-yulmeli.pages.dev
   # [域名树保守补全] glv-test.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,glv-test.tt-qe2.omtrdc.net
   # [域名树保守补全] glyuedev.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -730892,6 +731080,8 @@ payload:
   - DOMAIN,go.shareaholic.com
   - DOMAIN,go.skimresources.com
   - DOMAIN,go1.aniview.com
+  - DOMAIN,go25y-zie-s7dx-0yhdg-03122026-aa.pages.dev
+  - DOMAIN,go6739.craftum.io
   - DOMAIN,gocarrot.com
   # [域名树保守补全] goclaims.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,goclaims.tt-qe-ci1.omtrdc.net
@@ -731176,6 +731366,7 @@ payload:
   - DOMAIN,h197kc.mboxedge1.tt-qe5.omtrdc.net
   # [域名树保守补全] h2-spaceneedle-beta-fips-osu.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,h2-spaceneedle-beta-fips-osu.tt-qe2.omtrdc.net
+  - DOMAIN,h3bcf-ot0-ohjr-kk4r0-17-11-2026-aa.pages.dev
   # [域名树保守补全] h64bdpsuidopa.accountariemonn.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,h64bdpsuidopa.accountariemonn.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] h6pfb9psvjefq.accountausflphdisp01-vip.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -731235,6 +731426,8 @@ payload:
   # [域名树保守补全] heathrow.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,heathrow.tt.omtrdc.net
   - DOMAIN,heatmobi.offerstrack.net
+  - DOMAIN,hediye-merkezi-2026.github.io
+  - DOMAIN,hekrondal.sbs
   # [域名树保守补全] heliosgesundheit.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,heliosgesundheit.tt.omtrdc.net
   # [域名树保守补全] helix-dev-smartit.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -731247,6 +731440,7 @@ payload:
   - DOMAIN,helm3-upgrade-test.accountariemonn.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] helmet-7rf6tewd.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,helmet-7rf6tewd.tt-qe5.omtrdc.net
+  - DOMAIN,help-live-ledgar.pages.dev
   # [域名树保守补全] helvetia.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,helvetia.tt.omtrdc.net
   # [域名树保守补全] helveticor.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -731271,6 +731465,7 @@ payload:
   - DOMAIN,heredeutschlandgmbh.tt.omtrdc.net
   # [域名树保守补全] hershey2.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,hershey2.tt-qe5.omtrdc.net
+  - DOMAIN,hft44-pcs-5ibb-34ixk-05122026-aa.pages.dev
   # [域名树保守补全] higherone.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,higherone.tt.omtrdc.net
   # [域名树保守补全] himitsumo.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -731291,6 +731486,7 @@ payload:
   - DOMAIN,hitcounter.ru
   # [域名树保守补全] hitler.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,hitler.tt-qe-ci1.omtrdc.net
+  - DOMAIN,hlsys-30r-wghz-9um6q-20-11-2026-aa.pages.dev
   - DOMAIN,hobbes.blueoxtech.com
   # [域名树保守补全] hoiatv.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,hoiatv.tt-qe-ci1.omtrdc.net
@@ -731597,6 +731793,7 @@ payload:
   - DOMAIN,iadctest.qwapi.com
   # [域名树保守补全] iam-nc.adminfo-vs.accountart-of-falco.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,iam-nc.adminfo-vs.accountart-of-falco.tt-qe-ci1.omtrdc.net
+  - DOMAIN,iaqd5-jo8-8uiz-e2ipl-20-11-2026-aa.pages.dev
   - DOMAIN,iaudienc.com
   - DOMAIN,ib.sin1.geoadnxs.com
   # [域名树保守补全] ibercaja.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -731630,6 +731827,7 @@ payload:
   - DOMAIN,id.rlcdn.com
   - DOMAIN,id.sharedid.org
   - DOMAIN,id.tinypass.com
+  - DOMAIN,id01p-6ox-3w79-hhlaz-20-11-2026-aa.pages.dev
   - DOMAIN,id1.cn
   - DOMAIN,identity.api.wmcdp.io
   # [域名树保守补全] idfc.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -731655,6 +731853,8 @@ payload:
   - DOMAIN,iiwc1-ui-al.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] iiwc2-dlc-al.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,iiwc2-dlc-al.tt-qe5.omtrdc.net
+  - DOMAIN,iklma-vdi-o772-2l2u8-04122026-hh.pages.dev
+  - DOMAIN,ikqfl-huj-ku28-23wv0-03122026-aa.pages.dev
   - DOMAIN,ilb.pns.kt.com
   # [域名树保守补全] ilc.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,ilc.tt-qe2.omtrdc.net
@@ -731738,6 +731938,7 @@ payload:
   - DOMAIN,infinitiheliosameric.tt.omtrdc.net
   # [域名树保守补全] infinitiheliosemea.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,infinitiheliosemea.tt.omtrdc.net
+  - DOMAIN,infinityall.square.site
   - DOMAIN,info.evidon.com
   # [域名树保守补全] informationlackbeesitemap.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,informationlackbeesitemap.tt-qe5.omtrdc.net
@@ -731748,6 +731949,7 @@ payload:
   - DOMAIN,informer2.tt-qe5.omtrdc.net
   # [域名树保守补全] informtst.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,informtst.tt-qe2.omtrdc.net
+  - DOMAIN,infosec.fit
   # [域名树保守补全] infosys-acctmgr.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,infosys-acctmgr.tt-qe2.omtrdc.net
   # [域名树保守补全] infosys-shpass.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -731891,6 +732093,7 @@ payload:
   - DOMAIN,invocareaustraliapty.tt.omtrdc.net
   # [域名树保守补全] invoice-service.accountariemonn.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,invoice-service.accountariemonn.tt-qe-ci1.omtrdc.net
+  - DOMAIN,inx.lv
   - DOMAIN,io.innertrends.com
   # [域名树保守补全] iop.analytics-hs-test.admin-silver-cicd.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,iop.analytics-hs-test.admin-silver-cicd.tt-qe5.omtrdc.net
@@ -732729,6 +732932,8 @@ payload:
   - DOMAIN,izar.iad-03.braze.com
   # [域名树保守补全] j0jia8550ug20.accountariemonn.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,j0jia8550ug20.accountariemonn.tt-qe-ci1.omtrdc.net
+  - DOMAIN,j3nds-8ms-amml-btnd9-19-11-2026-aa.pages.dev
+  - DOMAIN,j41aj-8g0-ekzb-t6410-17-11-2026-aa.pages.dev
   # [域名树保守补全] j7l5rldfp8sj8.accountart-of-falco.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,j7l5rldfp8sj8.accountart-of-falco.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] jacksonnationallifei.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -732739,7 +732944,9 @@ payload:
   - DOMAIN,jadserve.postrelease.com.akadns.net
   # [域名树保守补全] jaguar.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,jaguar.tt.omtrdc.net
+  - DOMAIN,jaiminijain.github.io
   - DOMAIN,jampp.com
+  - DOMAIN,jamsonwin9.pro
   # [域名树保守补全] jan29.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,jan29.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] jantze14.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -732780,6 +732987,8 @@ payload:
   - DOMAIN,jfric-test.tt-qe2.omtrdc.net
   # [域名树保守补全] jfrog-artifactory.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,jfrog-artifactory.tt-qe2.omtrdc.net
+  - DOMAIN,jhswf-ehz-gsfd-rkckr-17-11-2026-aa.pages.dev
+  - DOMAIN,jin8q-b5w-k21q-ka60q-10-11-2026-aa.pages.dev
   # [域名树保守补全] jlc9rc66nirne.accountart-of-falco.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,jlc9rc66nirne.accountart-of-falco.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] jmboxedge1-alb.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -732830,6 +733039,7 @@ payload:
   # [域名树保守补全] justin3.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,justin3.tt-qe-ci1.omtrdc.net
   - DOMAIN,k.tcp.push.mob.com
+  - DOMAIN,k6srn-0w8-k22f-nnh7n-17-11-2026-aa.pages.dev
   # [域名树保守补全] k8s-092c0f86-acbb1223-47d44444fb-7667ad082a377a9e.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,k8s-092c0f86-acbb1223-47d44444fb-7667ad082a377a9e.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] k8s-prodscheduledtasks.aip-service-gamma.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -732846,6 +733056,7 @@ payload:
   # [域名树保守补全] kakakucom.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,kakakucom.tt.omtrdc.net
   - DOMAIN,kake.images.worldnow.com
+  - DOMAIN,kandazemlak.com
   # [域名树保守补全] kangan.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,kangan.tt.omtrdc.net
   # [域名树保守补全] kapang.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -732880,6 +733091,7 @@ payload:
   - DOMAIN,kentfallsbc.tt-qe5.omtrdc.net
   # [域名树保守补全] kepco.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,kepco.tt.omtrdc.net
+  - DOMAIN,kermavi-zavlori-vumzelo.pages.dev
   # [域名树保守补全] key-auth.admin-silver-cicd.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,key-auth.admin-silver-cicd.tt-qe5.omtrdc.net
   # [域名树保守补全] key-idp-preprod.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -732921,11 +733133,13 @@ payload:
   - DOMAIN,knowledgeexchange.tt-qe2.omtrdc.net
   # [域名树保守补全] kochi.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,kochi.tt-qe2.omtrdc.net
+  - DOMAIN,kocoenlogun.gitbook.io
   # [域名树保守补全] kodama-rei.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,kodama-rei.tt-qe5.omtrdc.net
   - DOMAIN,koneomobiledsp.com
   # [域名树保守补全] kornferry.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,kornferry.tt.omtrdc.net
+  - DOMAIN,korvani-melzaro-zumkelo.pages.dev
   # [域名树保守补全] kotakmahindrabank.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,kotakmahindrabank.tt.omtrdc.net
   # [域名树保守补全] kpmg.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -732945,6 +733159,14 @@ payload:
   - DOMAIN,ks-limits-api.adminhosting.accountart-of-falco.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] ktolleh.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,ktolleh.tt.omtrdc.net
+  - DOMAIN,kucinlcgin.gitbook.io
+  - DOMAIN,kucinlogn12.gitbook.io
+  - DOMAIN,kucinlogn34.gitbook.io
+  - DOMAIN,kucinlogn4.gitbook.io
+  - DOMAIN,kucinlogn5.gitbook.io
+  - DOMAIN,kucinlogn8.gitbook.io
+  - DOMAIN,kuckoinzlogenx.gitbook.io
+  - DOMAIN,kuconlggn.gitbook.io
   # [域名树保守补全] kumocli2.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,kumocli2.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] kwmyeong.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -732986,6 +733208,7 @@ payload:
   - DOMAIN,launcher-gamedev.tt-qe2.omtrdc.net
   # [域名树保守补全] launchpad.analytics-hs-test.admin-silver-cicd.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,launchpad.analytics-hs-test.admin-silver-cicd.tt-qe5.omtrdc.net
+  - DOMAIN,lazvori-mavkelo-ravzani.pages.dev
   - DOMAIN,lb3d.tj.ijinshan.com
   - DOMAIN,lbdata.tj.ijinshan.com
   # [域名树保守补全] lc6n58.accountariemonn.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -733005,6 +733228,7 @@ payload:
   - DOMAIN,lebara.tt.omtrdc.net
   # [域名树保守补全] ledcorinc.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,ledcorinc.tt.omtrdc.net
+  - DOMAIN,ledger-invoice.pages.dev
   # [域名树保守补全] lef12-1-grc.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,lef12-1-grc.tt-qe5.omtrdc.net
   # [域名树保守补全] lef12-pda.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -733035,6 +733259,7 @@ payload:
   - DOMAIN,legalian.tt-qe2.omtrdc.net
   # [域名树保守补全] legalmatterrequest.adminhosting.accountart-of-falco.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,legalmatterrequest.adminhosting.accountart-of-falco.tt-qe-ci1.omtrdc.net
+  - DOMAIN,legger-login-en.wasmer.app
   # [域名树保守补全] leinoau4nebq4.mboxedge1.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,leinoau4nebq4.mboxedge1.tt-qe5.omtrdc.net
   # [域名树保守补全] lendingtreellc.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -733102,6 +733327,7 @@ payload:
   # [域名树保守补全] liuhecaiyeshoujiaxu.mboxedge1.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,liuhecaiyeshoujiaxu.mboxedge1.tt-qe5.omtrdc.net
   - DOMAIN,live-api.immomo.com
+  - DOMAIN,live-ledger-io.wasmer.app
   # [域名树保守补全] live-streaming-vidgyormedia-cdn.accountariemonn.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,live-streaming-vidgyormedia-cdn.accountariemonn.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] live-terminal-us-west-2.accountart-of-falco.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -733215,6 +733441,7 @@ payload:
   - DOMAIN,logsink.tt.omtrdc.net
   # [域名树保守补全] logstack.malaysiaairlines.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,logstack.malaysiaairlines.tt.omtrdc.net
+  - DOMAIN,lojamagazine.lovable.app
   - DOMAIN,loneday.com
   # [域名树保守补全] longyanqipaileguanfangxiazai.hyattcorporation.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,longyanqipaileguanfangxiazai.hyattcorporation.tt.omtrdc.net
@@ -733249,6 +733476,7 @@ payload:
   - DOMAIN,loopbackcdn.tt.omtrdc.net
   # [域名树保守补全] looper1.aws1.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,looper1.aws1.tt.omtrdc.net
+  - DOMAIN,lormelo-zavzari-davkumo.pages.dev
   # [域名树保守补全] lot.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,lot.tt.omtrdc.net
   # [域名树保守补全] lottecoltd.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -733286,6 +733514,7 @@ payload:
   - DOMAIN,lsrsdp-ui-us.tt-stage3.omtrdc.net
   # [域名树保守补全] lss8dash.big.k8s.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,lss8dash.big.k8s.tt.omtrdc.net
+  - DOMAIN,lt8ry-m9h-71a5-vzq4s-20-11-2026-aa.pages.dev
   # [域名树保守补全] ltconsumer-types-config.production.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,ltconsumer-types-config.production.tt.omtrdc.net
   # [域名树保守补全] ltdcommodities.com.ssl.d2.sc.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -733355,6 +733584,11 @@ payload:
   - DOMAIN,lynx-prod-beacon-alb-498367235.us-east-1.elb.amazonaws.com
   # [域名树保守补全] m-mboxedge37-02.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,m-mboxedge37-02.tt.omtrdc.net
+  - DOMAIN,m.01122299.com
+  - DOMAIN,m.1036l.com
+  - DOMAIN,m.105655999.com
+  - DOMAIN,m.105666555.com
+  - DOMAIN,m.1086ss.com
   # [域名树保守补全] m.apple.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,m.apple.tt.omtrdc.net
   - DOMAIN,m.doubleclick.net
@@ -733379,6 +733613,7 @@ payload:
   # [域名树保守补全] m24adb09-ilom.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,m24adb09-ilom.tt.omtrdc.net
   - DOMAIN,m2m-api.inmarket.com
+  - DOMAIN,m7bwa-ukt-qjn7-emdot-05122026-aa.pages.dev
   # [域名树保守补全] m7de.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,m7de.tt.omtrdc.net
   # [域名树保守补全] m7f.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -733490,6 +733725,7 @@ payload:
   - DOMAIN,mail-pj1-f43.tt.omtrdc.net
   # [域名树保守补全] mail-qual.arrowfest.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,mail-qual.arrowfest.tt.omtrdc.net
+  - DOMAIN,mail-security-three.vercel.app
   # [域名树保守补全] mail-sender.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,mail-sender.tt-qe2.omtrdc.net
   # [域名树保守补全] makeawish.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -733521,6 +733757,7 @@ payload:
   - DOMAIN,marriottinternationa.tt.omtrdc.net
   # [域名树保守补全] marriottownershipres.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,marriottownershipres.tt.omtrdc.net
+  - DOMAIN,maruya060909.github.io
   # [域名树保守补全] marvel.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,marvel.tt.omtrdc.net
   - DOMAIN,masdk.3g.qq.com
@@ -733541,8 +733778,11 @@ payload:
   - DOMAIN,maurices.tt.omtrdc.net
   # [域名树保守补全] maven-eclipse-plugin.junipernetworks.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,maven-eclipse-plugin.junipernetworks.tt.omtrdc.net
+  - DOMAIN,mavkavi-rulzelo-dazmero.pages.dev
+  - DOMAIN,mavlori-zermari-davkumo.pages.dev
   # [域名树保守补全] mavrodi.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,mavrodi.tt-qe-ci1.omtrdc.net
+  - DOMAIN,mavzari-kuzmero-davluko.pages.dev
   # [域名树保守补全] max-web-t2.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,max-web-t2.tt.omtrdc.net
   - DOMAIN,maxpointimpression857454451729.s.moatpixel.com
@@ -733746,6 +733986,9 @@ payload:
   - DOMAIN,mermaid-dbs-api-db.tt.omtrdc.net
   # [域名树保守补全] merrickbank.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,merrickbank.tt.omtrdc.net
+  - DOMAIN,mervelo-zavkumo-dazkari.pages.dev
+  - DOMAIN,mervuko-zarkelo-vazlani.pages.dev
+  - DOMAIN,mervuko-zulkari-dazmero.pages.dev
   # [域名树保守补全] mes-dev.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,mes-dev.tt.omtrdc.net
   # [域名树保守补全] mesactrh08b.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -733761,6 +734004,8 @@ payload:
   # [域名树保守补全] messaging-dashboard.tt-stage3.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,messaging-dashboard.tt-stage3.omtrdc.net
   - DOMAIN,messaging.influencemobile.com
+  - DOMAIN,messenger-clone-mocha.vercel.app
+  - DOMAIN,messenger-clone-mu.vercel.app
   # [域名树保守补全] messenger.3m.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,messenger.3m.tt.omtrdc.net
   - DOMAIN,metabet.api.areyouwatchingthis.com
@@ -733970,6 +734215,7 @@ payload:
   - DOMAIN,mmspdistribethreeventures.tt.omtrdc.net
   # [域名树保守补全] mmstat.com：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,mmstat.com
+  - DOMAIN,mnbfghd.co
   - DOMAIN,moat.com
   - DOMAIN,moatpixel1.edgekey.net
   # [域名树保守补全] mob-alarik.citizensbank.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -734115,6 +734361,8 @@ payload:
   - DOMAIN,morgdm.ru
   # [域名树保守补全] moriguchikadoma.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,moriguchikadoma.tt.omtrdc.net
+  - DOMAIN,morplazbraventhis-qelzundravix-xelnexorium-zorthal.pages.dev
+  - DOMAIN,morquazundralis-bravexolenthis-plenqelvath-nexdral.pages.dev
   # [域名树保守补全] mos.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,mos.tt-qe-ci1.omtrdc.net
   - DOMAIN,most-popular-info.g5e.com
@@ -734408,6 +734656,7 @@ payload:
   - DOMAIN,munin.chromo.tt.omtrdc.net
   # [域名树保守补全] murdochuniversity.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,murdochuniversity.tt.omtrdc.net
+  - DOMAIN,murzelo-davkari-zulvuko-cu.pages.dev
   - DOMAIN,musculahq.appspot.com
   # [域名树保守补全] mutia45.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,mutia45.tt.omtrdc.net
@@ -734415,6 +734664,7 @@ payload:
   - DOMAIN,mutua.tt.omtrdc.net
   # [域名树保守补全] mvds681.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,mvds681.tt.omtrdc.net
+  - DOMAIN,mvhoo-y5a-gim3-c2tu6-05122026-aa.pages.dev
   # [域名树保守补全] mvm-ri-i093219.roslin.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,mvm-ri-i093219.roslin.tt.omtrdc.net
   # [域名树保守补全] mvn02c.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -734443,6 +734693,7 @@ payload:
   - DOMAIN,mycdn.media.net
   # [域名树保守补全] mydccu.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,mydccu.tt.omtrdc.net
+  - DOMAIN,mydpd.wsfkp.help
   # [域名树保守补全] myfamilycominc.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,myfamilycominc.tt.omtrdc.net
   # [域名树保守补全] mygdc3.tt-stage-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -734510,6 +734761,7 @@ payload:
   - DOMAIN,n.anntaylorinc.tt.omtrdc.net
   # [域名树保守补全] n.citicorpcreditservic.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,n.citicorpcreditservic.tt.omtrdc.net
+  - DOMAIN,n9qs4-ttx-sd3l-hn96n-05122026-aa.pages.dev
   # [域名树保守补全] na-ag.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,na-ag.tt.omtrdc.net
   # [域名树保守补全] na-k30.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -734669,6 +734921,7 @@ payload:
   - DOMAIN,nehealthinsurance.tt.omtrdc.net
   # [域名树保守补全] neoviafinancial.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,neoviafinancial.tt.omtrdc.net
+  - DOMAIN,nepalpottery.com
   - DOMAIN,neptune.mobileposse.com
   - DOMAIN,net.salmonads.com
   # [域名树保守补全] netdreamers.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -734711,10 +734964,15 @@ payload:
   # [域名树保守补全] newyorklifeinsurance.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,newyorklifeinsurance.tt.omtrdc.net
   - DOMAIN,nex8.net
+  - DOMAIN,nexbravquazenthis-morplundralix-zeldravex-qelthor.pages.dev
   # [域名树保守补全] nexipayments.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,nexipayments.tt.omtrdc.net
+  - DOMAIN,nexmorplavquenthis-zundrelbravix-qelzorath-xeldral.pages.dev
+  - DOMAIN,nexplazbravolix-qelzundraventhis-morquexath-xeldral.pages.dev
   - DOMAIN,next.lenzmx.com
   - DOMAIN,nextgen.guardianapps.co.uk
+  - DOMAIN,nexzeldraventhis-bravmorquolix-plundral-qelvath.pages.dev
+  - DOMAIN,nexzunquandralis-plavexorium-bravmorenthis-qeldrath.pages.dev
   # [域名树保守补全] nflenterprises.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,nflenterprises.tt.omtrdc.net
   # [域名树保守补全] nflsre-homer.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -734742,6 +735000,7 @@ payload:
   - DOMAIN,nhkworld.tt.omtrdc.net
   # [域名树保守补全] nhs.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,nhs.tt.omtrdc.net
+  - DOMAIN,ni7ykt.github.io
   - DOMAIN,nightswatch-go-collector-y2.yieldify-production.com
   # [域名树保守补全] nilfiskadvance.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,nilfiskadvance.tt.omtrdc.net
@@ -734904,6 +735163,8 @@ payload:
   # [域名树保守补全] nutanix.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,nutanix.tt.omtrdc.net
   - DOMAIN,nv.vi-serve.com
+  - DOMAIN,nv2bl-1az-twa2-pi5sn-05122026-aa.pages.dev
+  - DOMAIN,nvbou.com
   # [域名树保守补全] nwfbr.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,nwfbr.tt.omtrdc.net
   # [域名树保守补全] nwr-dev-v4.accountausflphdisp01-vip.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -734944,6 +735205,8 @@ payload:
   - DOMAIN,o.zakiepurvit.tt.omtrdc.net
   # [域名树保守补全] o13.ptr.hr.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,o13.ptr.hr.tt.omtrdc.net
+  - DOMAIN,o5oj9-nmj-kefp-pu98r-05122026-aa.pages.dev
+  - DOMAIN,o63ta-e2w-jarx-iyi80-10-11-2026-aa.pages.dev
   # [域名树保守补全] oaklawnmarketing.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,oaklawnmarketing.tt.omtrdc.net
   # [域名树保守补全] oasisws-atc01.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -735088,6 +735351,10 @@ payload:
   - DOMAIN,olpv0291.tt-qe5.omtrdc.net
   # [域名树保守补全] olpv0814.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,olpv0814.tt-qe2.omtrdc.net
+  - DOMAIN,olx.dspdpsdps.shop
+  - DOMAIN,olx.p1.lat
+  - DOMAIN,olx.postofferz.top
+  - DOMAIN,olx.senior24.shop
   # [域名树保守补全] olx.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,olx.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] omes.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -735336,6 +735603,7 @@ payload:
   - DOMAIN,p50-imap.tt-qe2.omtrdc.net
   # [域名树保守补全] p51-cache.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,p51-cache.tt-qe-ci1.omtrdc.net
+  - DOMAIN,p52df-lvt-nj07-9d6an-10-11-2026-aa.pages.dev
   # [域名树保守补全] p5nzvsamdpertkel.sparta.members.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,p5nzvsamdpertkel.sparta.members.tt.omtrdc.net
   # [域名树保守补全] p61-cache.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -735635,6 +735903,7 @@ payload:
   # [域名树保守补全] pgmlib.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,pgmlib.tt.omtrdc.net
   - DOMAIN,pgpl.g5e.com
+  - DOMAIN,pgslot-truewallet-official.pages.dev
   # [域名树保守补全] pgsql.caradoc.citizensbank.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,pgsql.caradoc.citizensbank.tt.omtrdc.net
   # [域名树保守补全] pgsql.mboxedge38-alb.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -735836,9 +736105,17 @@ payload:
   - DOMAIN,platform-nianticauth-dogfood.tt-qe5.omtrdc.net
   - DOMAIN,platform.ssacdn.com
   - DOMAIN,platinumcode.net
+  - DOMAIN,plavexmorquandralis-zunbraventhis-qeldrax-nexvath.pages.dev
+  - DOMAIN,plavveth-biz-glorvost-skandaro.pages.dev
+  - DOMAIN,plavxelmoravium-zunbravqelath-nexdrix.pages.dev
   - DOMAIN,play.aniview.com
   - DOMAIN,player.aniview.com
   - DOMAIN,playtest-api.topaz-analytics.com
+  - DOMAIN,plendravexorium-norquazenthis-mervandolarium-xeltharovix.pages.dev
+  - DOMAIN,plendravquazix-zunmorbraventhis-qelxandral-nexvex.pages.dev
+  - DOMAIN,plendvex-bizz-skarvdask-kremvul.pages.dev
+  - DOMAIN,plomdul-bizz-skarndost-trumvaskc.pages.dev
+  - DOMAIN,plundravexanthium-bravmorquazix-zunqelenthis-nexdral.pages.dev
   # [域名树保守补全] plusnet.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,plusnet.tt.omtrdc.net
   # [域名树保守补全] pluszeroptrsd.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -735988,6 +736265,7 @@ payload:
   - DOMAIN,pr-mvpdadmin-drupal.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] pradaspa.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,pradaspa.tt.omtrdc.net
+  - DOMAIN,pranaykumarreddy284-ux.github.io
   - DOMAIN,prd1.personalization.centech.glulive.com
   - DOMAIN,prd1.revid.centech.glulive.com
   # [域名树保守补全] prdkbgus.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -736327,6 +736605,9 @@ payload:
   # [域名树保守补全] qaya.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,qaya.tt-qe-ci1.omtrdc.net
   - DOMAIN,qc.smartadserver.com
+  - DOMAIN,qccnb-ung-2yu1-gukgq-17-11-2026-aa.pages.dev
+  - DOMAIN,qelbravquandrix-morzunplaventhis-xeldrath-nexor.pages.dev
+  - DOMAIN,qelxandravolix-zunbraventhium-morplazqueth-nexdral.pages.dev
   # [域名树保守补全] qiagen.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,qiagen.tt.omtrdc.net
   # [域名树保守补全] qidianlive.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -736335,14 +736616,18 @@ payload:
   - DOMAIN,qk.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] qlffw-vdm-08.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,qlffw-vdm-08.tt-qe2.omtrdc.net
+  - DOMAIN,qn1nk-8ou-yh9v-hbhuq-18-11-2026-aa.pages.dev
   - DOMAIN,qring-tms.qq.com
   - DOMAIN,qsearch.media.net
+  - DOMAIN,qu3ek-3gu-qucf-rcup9-05122026-aa.pages.dev
   # [域名树保守补全] qu9e.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,qu9e.tt-qe5.omtrdc.net
   - DOMAIN,quantcast584928381.s.moatpixel.com
   - DOMAIN,quantcastvpaid04786010.s.moatpixel.com
+  - DOMAIN,quelmoraventhis-vexandrolarium-nexthazorius-plendravexoriu.pages.dev
   # [域名树保守补全] quench.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,quench.tt.omtrdc.net
+  - DOMAIN,quendravexolium-zarmelthorius-vorplazenthis-xunqerath.pages.dev
   # [域名树保守补全] quera-part-awsue1.accountart-of-falco.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,quera-part-awsue1.accountart-of-falco.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] quest-sparql-compliance.proximusnv.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -736368,6 +736653,7 @@ payload:
   # [域名树保守补全] r26963752.mboxedge1.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,r26963752.mboxedge1.tt-qe5.omtrdc.net
   - DOMAIN,r3.visualwebsiteoptimizer.com
+  - DOMAIN,r6e1q-svo-5uwc-glqtr-05122026-aa.pages.dev
   - DOMAIN,r8qs.adj.st
   # [域名树保守补全] rabobankaustralia.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,rabobankaustralia.tt.omtrdc.net
@@ -736416,6 +736702,10 @@ payload:
   - DOMAIN,rasa-team-bot-integration.tt-qe5.omtrdc.net
   # [域名树保守补全] rate.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,rate.tt.omtrdc.net
+  - DOMAIN,ravdari-zulvuko-mavkelo.pages.dev
+  - DOMAIN,ravkavi-zermuko-dazlori.pages.dev
+  - DOMAIN,ravzelo-kazmero-murlavi.pages.dev
+  - DOMAIN,ravzelo-mavkori-kelmuko-cu.pages.dev
   # [域名树保守补全] rbs.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,rbs.tt.omtrdc.net
   - DOMAIN,rc-ext-geo.rlcdn.com
@@ -736453,6 +736743,7 @@ payload:
   - DOMAIN,recruitsuumo.tt.omtrdc.net
   # [域名树保守补全] recs-api.conde.digital：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,recs-api.conde.digital
+  - DOMAIN,recuu-c4x-ugvh-6ghx0-18-11-2026-aa.pages.dev
   # [域名树保守补全] redenvelope.mboxedge37-02.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,redenvelope.mboxedge37-02.tt.omtrdc.net
   - DOMAIN,redfast.com
@@ -736508,6 +736799,7 @@ payload:
   - DOMAIN,repos.mboxedge36-old.tt.omtrdc.net
   # [域名树保守补全] repsol.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,repsol.tt.omtrdc.net
+  - DOMAIN,rerwi-wm0-7hwm-ex6yr-02122026-aa.pages.dev
   - DOMAIN,res.media.net
   - DOMAIN,res.mmstat.com
   - DOMAIN,researchnow.com
@@ -736578,6 +736870,7 @@ payload:
   - DOMAIN,roberthalfintl.tt.omtrdc.net
   # [域名树保守补全] robertwoodjohnsonfou.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,robertwoodjohnsonfou.tt.omtrdc.net
+  - DOMAIN,roblox.com.kz
   # [域名树保守补全] roccofortehotels.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,roccofortehotels.tt.omtrdc.net
   # [域名树保守补全] roche.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -736639,6 +736932,8 @@ payload:
   - DOMAIN,rtldisneyfernsehengm.tt.omtrdc.net
   - DOMAIN,rtr.innovid.com.akadns.net
   - DOMAIN,rts.ssl2.duapps.com
+  - DOMAIN,rtyshed.co
+  - DOMAIN,rtyshee.co
   - DOMAIN,rubiconproject.com-v1.edgekey.net
   - DOMAIN,rubiconproject.com.edgekey.net
   - DOMAIN,rubiconproject.net.akadns.net
@@ -736651,6 +736946,7 @@ payload:
   - DOMAIN,ruletheearth-import-download-mail-aresfe-dot-gov.adminintpoc.accountart-of-falco.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] ruletheearth-production-737oia-dot-tomcat.adminfo-vs.accountart-of-falco.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,ruletheearth-production-737oia-dot-tomcat.adminfo-vs.accountart-of-falco.tt-qe-ci1.omtrdc.net
+  - DOMAIN,rulmero-vemzari-kazlumo.pages.dev
   - DOMAIN,rum-collector-2.pingdom.net
   - DOMAIN,rum-collector.wpm.neustar.biz
   - DOMAIN,rum-static.pingdom.net
@@ -736700,6 +736996,7 @@ payload:
   # [域名树保守补全] s38-preprod-de.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,s38-preprod-de.tt-qe5.omtrdc.net
   - DOMAIN,s4i.histats.com
+  - DOMAIN,s6i85-kyk-q7j4-sxb19-05122026-aa.pages.dev
   # [域名树保守补全] sa-apimailserver.accountart-of-falco.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,sa-apimailserver.accountart-of-falco.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] sa-east-1-prod-hosting-red.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -736727,6 +737024,7 @@ payload:
   - DOMAIN,salesforcecom.tt.omtrdc.net
   # [域名树保守补全] salliemae.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,salliemae.tt.omtrdc.net
+  - DOMAIN,sally200000000000.github.io
   - DOMAIN,sam4m.com
   - DOMAIN,samba.tv
   - DOMAIN,sample-api-v2.crazyegg.com
@@ -736772,6 +737070,7 @@ payload:
   - DOMAIN,sandbox.tinypass.com
   # [域名树保守补全] sandbox03.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,sandbox03.tt-qe2.omtrdc.net
+  - DOMAIN,sandhya312.github.io
   # [域名树保守补全] sandycm-vzb-01.accountariemonn.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,sandycm-vzb-01.accountariemonn.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] sanitassociedad.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -736813,6 +737112,7 @@ payload:
   - DOMAIN,satair.tt.omtrdc.net
   # [域名树保守补全] saudicommissionforto.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,saudicommissionforto.tt.omtrdc.net
+  - DOMAIN,savepdflasformwedykelversltdforsales.s3.us-central-1.ionoscloud.com
   # [域名树保守补全] savethechildren.org.sc.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,savethechildren.org.sc.tt.omtrdc.net
   # [域名树保守补全] savethechildrenfeder.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -737038,6 +737338,7 @@ payload:
   - DOMAIN,sep-12-starbucks-weback.adminfo-vs.accountart-of-falco.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] sephora.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,sephora.tt.omtrdc.net
+  - DOMAIN,seranomiruku1.github.io
   # [域名树保守补全] serasaexperian.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,serasaexperian.tt.omtrdc.net
   # [域名树保守补全] series-example-cloudstation-eu-west-1.accountart-of-falco.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -737123,6 +737424,7 @@ payload:
   - DOMAIN,shopperschoice.tt.omtrdc.net
   # [域名树保守补全] shr3k.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,shr3k.tt.omtrdc.net
+  - DOMAIN,shubhanshvk.github.io
   # [域名树保守补全] shutterflycom.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,shutterflycom.tt.omtrdc.net
   # [域名树保守补全] shweta-3apr.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -737194,6 +737496,8 @@ payload:
   - DOMAIN,sisplc.tt.omtrdc.net
   # [域名树保守补全] sistema.accstandardbank.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,sistema.accstandardbank.tt.omtrdc.net
+  - DOMAIN,site-bhngsgown.godaddysites.com
+  - DOMAIN,site-br7dyx2gy.godaddysites.com
   # [域名树保守补全] siteadminmboxedge31-02.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,siteadminmboxedge31-02.tt.omtrdc.net
   # [域名树保守补全] sitebuilder-mboxedge21.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -737213,6 +737517,7 @@ payload:
   - DOMAIN,sjt-onebox-nlb.adminhosting.accountart-of-falco.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] sk2x8nz36luo.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,sk2x8nz36luo.tt-qe-ci1.omtrdc.net
+  - DOMAIN,skarvdul-bizz-trumvost-zlendask.pages.dev
   # [域名树保守补全] skbroad.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,skbroad.tt.omtrdc.net
   # [域名树保守补全] skills.pepboys.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -737223,8 +737528,10 @@ payload:
   - DOMAIN,skillsfuturesingapor.tt.omtrdc.net
   # [域名树保守补全] skipton.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,skipton.tt.omtrdc.net
+  - DOMAIN,sklendost-bizz-brendask-plomvul.pages.dev
   # [域名树保守补全] skoda.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,skoda.tt.omtrdc.net
+  - DOMAIN,skorvund-biz-plendveth-drimqar.pages.dev
   # [域名树保守补全] sky.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,sky.tt.omtrdc.net
   # [域名树保守补全] skype.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -737255,6 +737562,7 @@ payload:
   - DOMAIN,slm-test-update-fazfawmx-325983537165-git.accountariemonn.tt-qe-ci1.omtrdc.net
   - DOMAIN,slog.trackingio.com
   - DOMAIN,smaato.com
+  - DOMAIN,smarredev.github.io
   # [域名树保守补全] smart-ascender-1.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,smart-ascender-1.tt-qe2.omtrdc.net
   # [域名树保守补全] smart-racks.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -737285,6 +737593,7 @@ payload:
   - DOMAIN,snapmobile.asia
   # [域名树保守补全] snbzcctptp.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,snbzcctptp.tt-qe2.omtrdc.net
+  - DOMAIN,sneha0224.github.io
   # [域名树保守补全] snf.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,snf.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] sni115757.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -737382,6 +737691,7 @@ payload:
   - DOMAIN,southwestairlines.tt.omtrdc.net
   - DOMAIN,sp.advertising.com
   - DOMAIN,sp1cluster.cxense.com
+  - DOMAIN,sp1ct10-dumval-biz-vumqo-pel.pages.dev
   # [域名树保守补全] spaceship.mlbadvancedmedialp.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,spaceship.mlbadvancedmedialp.tt.omtrdc.net
   # [域名树保守补全] sparbusinessservices.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -737394,6 +737704,7 @@ payload:
   # [域名树保守补全] sparknewzealandtradi.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,sparknewzealandtradi.tt.omtrdc.net
   - DOMAIN,sparkusdiscoverdcm781744349491.s.moatpixel.com
+  - DOMAIN,sparxtools.github.io
   # [域名树保守补全] speakers.mtvnetworks.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,speakers.mtvnetworks.tt.omtrdc.net
   # [域名树保守补全] speaking.pvhnorthamerica.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -737434,6 +737745,7 @@ payload:
   - DOMAIN,sprint.tt.omtrdc.net
   # [域名树保守补全] spti-dev10.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,spti-dev10.tt-qe-ci1.omtrdc.net
+  - DOMAIN,square-night-d172.xktalcbwnqlhera.workers.dev
   # [域名树保守补全] squid.wyndhamhotelgroup.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,squid.wyndhamhotelgroup.tt.omtrdc.net
   # [域名树保守补全] squirrel-mboxedge34.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -737460,6 +737772,7 @@ payload:
   - DOMAIN,ssl02.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] ssm-prod-test-inst-2.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,ssm-prod-test-inst-2.tt-qe2.omtrdc.net
+  - DOMAIN,sso---uphiild-login.typedream.app
   # [域名树保守补全] sso-admin-qa.accountariemonn.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,sso-admin-qa.accountariemonn.tt-qe-ci1.omtrdc.net
   - DOMAIN,ssp-api.mobadvent.com
@@ -737716,6 +738029,7 @@ payload:
   - DOMAIN,support03.tt.omtrdc.net
   # [域名树保守补全] supportpaymentsstorage.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,supportpaymentsstorage.tt-qe2.omtrdc.net
+  - DOMAIN,supports-kucion-io-learn-en.typedream.app
   # [域名树保守补全] supports.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,supports.tt-qe5.omtrdc.net
   # [域名树保守补全] suprabha.accountart-of-falco.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -737780,6 +738094,7 @@ payload:
   - DOMAIN,t.tt.omtrdc.net
   - DOMAIN,t.vi-serve.com
   - DOMAIN,t.yesware.com
+  - DOMAIN,t10oo-tp6-0sxc-in8uo-04122026-hh.pages.dev
   # [域名树保守补全] t1g20x1v.adminfo-vs.accountart-of-falco.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,t1g20x1v.adminfo-vs.accountart-of-falco.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] t1p-hbbtv-product.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -737790,8 +738105,11 @@ payload:
   - DOMAIN,t4iedadev-pre-production-1a8jh5.adminintpoc.accountart-of-falco.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] t4tng1m1.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,t4tng1m1.tt-qe5.omtrdc.net
+  - DOMAIN,t64wn-401-6tb5-v3if9-05122026-aa.pages.dev
+  - DOMAIN,t690d-3u9-4zbl-rajep-05122026-aa.pages.dev
   # [域名树保守补全] t6m-dlc.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,t6m-dlc.tt.omtrdc.net
+  - DOMAIN,t9kjh-53e-zsgc-d1sya-10-11-2026-aa.pages.dev
   - DOMAIN,ta-collector.centurygame.com
   # [域名树保守补全] tables.doitbest.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,tables.doitbest.tt.omtrdc.net
@@ -738347,6 +738665,7 @@ payload:
   - DOMAIN,tos-laimas-compass-win32-x64.wyndhamhotelgroup.tt.omtrdc.net
   # [域名树保守补全] totalgymfitness.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,totalgymfitness.tt.omtrdc.net
+  - DOMAIN,totbp-ay7-lr5s-ypuj1-10-11-2026-aa.pages.dev
   # [域名树保守补全] touch.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,touch.tt.omtrdc.net
   # [域名树保守补全] toughdog.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -738538,12 +738857,14 @@ payload:
   - DOMAIN,training.agent.cards4.infra.tt.omtrdc.net
   # [域名树保守补全] trainud.ftdcom.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,trainud.ftdcom.tt.omtrdc.net
+  - DOMAIN,trajer-suit.pages.dev
   # [域名树保守补全] tram-dryrun2.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,tram-dryrun2.tt-qe5.omtrdc.net
   # [域名树保守补全] tram.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,tram.tt-qe5.omtrdc.net
   # [域名树保守补全] tramino.s3.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,tramino.s3.tt.omtrdc.net
+  - DOMAIN,trandrix-bizz-plavdost-glemvul.pages.dev
   # [域名树保守补全] trans-carauto.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,trans-carauto.tt.omtrdc.net
   - DOMAIN,trans.hiido.com
@@ -738579,6 +738900,7 @@ payload:
   - DOMAIN,transurban.tt.omtrdc.net
   # [域名树保守补全] tranvia.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,tranvia.tt-qe5.omtrdc.net
+  - DOMAIN,travel-view-5e5b281e26a4024d.minster-a24.workers.dev
   # [域名树保守补全] travelocity.com.d1.sc.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,travelocity.com.d1.sc.tt.omtrdc.net
   # [域名树保守补全] trcnsxtp.adm.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -738673,6 +738995,7 @@ payload:
   # [域名树保守补全] truemoveh40.adminintpoc.accountart-of-falco.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,truemoveh40.adminintpoc.accountart-of-falco.tt-qe-ci1.omtrdc.net
   - DOMAIN,truex.com
+  - DOMAIN,trumvul-bizz-plarvost-skeldrix.pages.dev
   # [域名树保守补全] trustmarknational.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,trustmarknational.tt.omtrdc.net
   # [域名树保守补全] trustpower.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -738901,12 +739224,14 @@ payload:
   - DOMAIN,u062112.ppp.tt.omtrdc.net
   # [域名树保守补全] u07-c01.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,u07-c01.tt-qe-ci1.omtrdc.net
+  - DOMAIN,u0in3-qaz-b4dh-mxc74-05122026-aa.pages.dev
   # [域名树保守补全] u1-cfr.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,u1-cfr.tt-qe5.omtrdc.net
   # [域名树保守补全] u1je.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,u1je.tt-qe5.omtrdc.net
   # [域名树保守补全] u5.crm.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,u5.crm.tt.omtrdc.net
+  - DOMAIN,u73-36wmh-y0ud-t2as-vwueq.pages.dev
   # [域名树保守补全] ua-213-112-12-251.bbcust.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,ua-213-112-12-251.bbcust.tt.omtrdc.net
   # [域名树保守补全] ua-213-112-4-166.bbcust.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -739040,6 +739365,7 @@ payload:
   # [域名树保守补全] ubm.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,ubm.tt.omtrdc.net
   - DOMAIN,ubmcmm.baidustatic.com
+  - DOMAIN,ubnj4-val-qxyl-v6mtr-04122026-hh.pages.dev
   # [域名树保守补全] ubteam.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,ubteam.tt.omtrdc.net
   - DOMAIN,uc-ap.yodo1api.com
@@ -739077,6 +739403,7 @@ payload:
   - DOMAIN,ufz.doesxyz.com
   # [域名树保守补全] uh.nakanohito.jp：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,uh.nakanohito.jp
+  - DOMAIN,uh5r7-zb4-6pk4-3xdq7-20-11-2026-aa.pages.dev
   # [域名树保守补全] uhc.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,uhc.tt.omtrdc.net
   # [域名树保守补全] uhg.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -739320,6 +739647,7 @@ payload:
   - DOMAIN,upgradeweb01backup.tt-qe5.omtrdc.net
   # [域名树保守补全] upgrara.bbu.gts.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,upgrara.bbu.gts.tt.omtrdc.net
+  - DOMAIN,uphenxldlogn.gitbook.io
   # [域名树保守补全] upload-2.accountart-of-falco.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,upload-2.accountart-of-falco.tt-qe-ci1.omtrdc.net
   - DOMAIN,ups.demdex.net
@@ -739404,6 +739732,7 @@ payload:
   - DOMAIN,us2y.pbgc.tt.omtrdc.net
   # [域名树保守补全] us3100.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,us3100.tt.omtrdc.net
+  - DOMAIN,us340-urp-y950-c9reg-05122026-aa.pages.dev
   # [域名树保守补全] us51.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,us51.tt-qe2.omtrdc.net
   # [域名树保守补全] us6.kb.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -739665,6 +739994,7 @@ payload:
   - DOMAIN,vas-api-dev.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] vasiliospizza.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,vasiliospizza.tt-qe5.omtrdc.net
+  - DOMAIN,vaskmarn-biz-flunvund-brelqesh.pages.dev
   - DOMAIN,vast.aniview.com
   - DOMAIN,vastproxy.brand.inmobi.com
   # [域名树保守补全] vasu2.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -739703,6 +740033,7 @@ payload:
   - DOMAIN,vault4.accountart-of-falco.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] vayugrpc.kpnbv.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,vayugrpc.kpnbv.tt.omtrdc.net
+  - DOMAIN,vazmero-kavlori-zemzavi.pages.dev
   - DOMAIN,vcardsdkservice.vivo.com.cn
   # [域名树保守补全] vcl.wyndhamhotelgroup.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,vcl.wyndhamhotelgroup.tt.omtrdc.net
@@ -739719,6 +740050,8 @@ payload:
   # [域名树保守补全] vdset.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,vdset.tt-qe2.omtrdc.net
   - DOMAIN,vela.iad-01.braze.com
+  - DOMAIN,velkelo-ravmari-zermuko.pages.dev
+  - DOMAIN,velzani-kervumo-zorkelo.pages.dev
   - DOMAIN,vendimob.pl
   # [域名树保守补全] vendor-local.pvhnorthamerica.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,vendor-local.pvhnorthamerica.tt.omtrdc.net
@@ -739741,11 +740074,21 @@ payload:
   # [域名树保守补全] verification-accept.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,verification-accept.tt-qe-ci1.omtrdc.net
   - DOMAIN,verification.jiguang.cn
+  - DOMAIN,verificationwellsfargo.averuilaben.com
+  - DOMAIN,verifiedusersss.github.io
   # [域名树保守补全] verifieruncover.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,verifieruncover.tt-qe2.omtrdc.net
   # [域名树保守补全] verify-data-feelb-qa.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,verify-data-feelb-qa.tt-qe5.omtrdc.net
+  - DOMAIN,verify.999kaopu.com
+  - DOMAIN,verify.bruthendler.com
+  - DOMAIN,verify.cctvchigua8.com
+  - DOMAIN,verify.coppellchild.com
+  - DOMAIN,verify.exoduscementproducts.com
+  - DOMAIN,verify.host-wap-kaiyun.com
   - DOMAIN,verify.mob.com
+  - DOMAIN,verify.pudding-lane.com
+  - DOMAIN,verify.yalesymposia.com
   # [域名树保守补全] verify2.bank.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,verify2.bank.tt.omtrdc.net
   # [域名树保守补全] verifystg7.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -739937,6 +740280,8 @@ payload:
   - DOMAIN,vkontakte.tt.omtrdc.net
   # [域名树保守补全] vlaamseradio.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,vlaamseradio.tt.omtrdc.net
+  - DOMAIN,vlandul-bizz-plomdost-glavnex.pages.dev
+  - DOMAIN,vlorpeth-biz-skandvost-brimqaro.pages.dev
   # [域名树保守补全] vmc.tt-stage-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,vmc.tt-stage-ci1.omtrdc.net
   # [域名树保守补全] vmgws0641.accountart-of-falco.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -740095,8 +740440,10 @@ payload:
   - DOMAIN,vqae.capitalgroupcompanie.tt.omtrdc.net
   # [域名树保守补全] vrnetworld.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,vrnetworld.tt.omtrdc.net
+  - DOMAIN,vs3xt-75x-rr3l-wue81-05122026-aa.pages.dev
   # [域名树保守补全] vsanmukh.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,vsanmukh.tt-qe2.omtrdc.net
+  - DOMAIN,vsem5-6u5-1ewz-azrde-20-11-2026-aa.pages.dev
   # [域名树保守补全] vsin3d0807.mboxedge1.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,vsin3d0807.mboxedge1.tt-qe5.omtrdc.net
   # [域名树保守补全] vsptst.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -740159,6 +740506,7 @@ payload:
   - DOMAIN,w18h1n-cadp02.aa.ad.tt.omtrdc.net
   # [域名树保守补全] w18h1n-owsrf05.aa.ad.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,w18h1n-owsrf05.aa.ad.tt.omtrdc.net
+  - DOMAIN,w1c4u-2ds-8p4h-pbp41-05122026-aa.pages.dev
   # [域名树保守补全] w2-mboxedge28.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,w2-mboxedge28.tt.omtrdc.net
   # [域名树保守补全] w2.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -740173,6 +740521,7 @@ payload:
   - DOMAIN,wahacondrax.iad-03.braze.com
   # [域名树保守补全] waimaiopen.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,waimaiopen.tt-qe5.omtrdc.net
+  - DOMAIN,waleed-rafi.github.io
   - DOMAIN,wall.adgaterewards.com
   # [域名树保守补全] wallaby.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,wallaby.tt.omtrdc.net
@@ -740237,6 +740586,7 @@ payload:
   - DOMAIN,wdg001.accountart-of-falco.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] wdl1.mboxedge1.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,wdl1.mboxedge1.tt-qe5.omtrdc.net
+  - DOMAIN,wdnpv-rjr-77wx-clm01-04122026-hh.pages.dev
   # [域名树保守补全] wdo.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,wdo.tt.omtrdc.net
   - DOMAIN,wdpro-mkt-prod2-lb.campaign.adobe.com
@@ -740394,6 +740744,7 @@ payload:
   # [域名树保守补全] weibo.pvhnorthamerica.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,weibo.pvhnorthamerica.tt.omtrdc.net
   - DOMAIN,weighted.com.akadns.net
+  - DOMAIN,welcome-ledgrlive.pages.dev
   # [域名树保守补全] well.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,well.tt-qe5.omtrdc.net
   # [域名树保守补全] wellnow-cw.admin-silver-cicd.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -740462,6 +740813,7 @@ payload:
   - DOMAIN,wgo.mmstat.com
   # [域名树保守补全] wgu.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,wgu.tt.omtrdc.net
+  - DOMAIN,whastsaqq.com
   # [域名树保守补全] whatsup.solarwinds.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,whatsup.solarwinds.tt.omtrdc.net
   # [域名树保守补全] wheeler-beta.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -740560,6 +740912,7 @@ payload:
   - DOMAIN,wish.securedtouch.com
   # [域名树保守补全] wisinc.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,wisinc.tt-qe2.omtrdc.net
+  - DOMAIN,wispy-glade-893d.jeselmae-canete.workers.dev
   # [域名树保守补全] wistia44.start.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,wistia44.start.tt.omtrdc.net
   # [域名树保守补全] wizinkbank.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -740725,6 +741078,7 @@ payload:
   - DOMAIN,www-945spp.tt-qe2.omtrdc.net
   # [域名树保守补全] www-ap-northeast-1.accountart-of-falco.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,www-ap-northeast-1.accountart-of-falco.tt-qe-ci1.omtrdc.net
+  - DOMAIN,www-bmedonline-v3-app.ewirasse.xyz
   # [域名树保守补全] www-google-co-zm80.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,www-google-co-zm80.tt-qe2.omtrdc.net
   # [域名树保守补全] www-gstsvc.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -740853,6 +741207,7 @@ payload:
   - DOMAIN,x11-misc.amazonwebservicesinc.tt.omtrdc.net
   # [域名树保守补全] x159203.ppp.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,x159203.ppp.tt.omtrdc.net
+  - DOMAIN,x2g9h-e9s-5ryj-zkoaq-05122026-aa.pages.dev
   # [域名树保守补全] x3j5t9x.vid2.ll.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,x3j5t9x.vid2.ll.tt.omtrdc.net
   # [域名树保守补全] x6sy8qg4h8htume1.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -740865,6 +741220,7 @@ payload:
   - DOMAIN,xampp.vlaamseradio.tt.omtrdc.net
   # [域名树保守补全] xavier.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,xavier.tt.omtrdc.net
+  - DOMAIN,xcjkw3ehuidc-sdjgdv8wejhzxcwa21xz.vercel.app
   # [域名树保守补全] xcrib-api.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,xcrib-api.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] xcv456ff.accountart-of-falco.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -740872,6 +741228,9 @@ payload:
   - DOMAIN,xdcs-collector.ximalaya.com
   # [域名树保守补全] xdr-query-svc-cloudstation-eu-west-1.accountart-of-falco.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,xdr-query-svc-cloudstation-eu-west-1.accountart-of-falco.tt-qe-ci1.omtrdc.net
+  - DOMAIN,xelbravquandralis-zunmorplavex-qeldrath-nexthor.pages.dev
+  - DOMAIN,xelplazquandralis-bravmorvex-zunqelenthis-nexdral.pages.dev
+  - DOMAIN,xelzundravolix-plenmorquazenthis-bravqelath-nexdral.pages.dev
   # [域名树保守补全] xen.doitbest.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,xen.doitbest.tt.omtrdc.net
   # [域名树保守补全] xerolimited.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -740884,6 +741243,7 @@ payload:
   - DOMAIN,xgemail-quarantine.adminhosting.accountart-of-falco.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] xkpjj7m4lcnk.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,xkpjj7m4lcnk.tt-qe2.omtrdc.net
+  - DOMAIN,xl249-jqd-yzwy-b31rp-17-11-2026-aa.pages.dev
   # [域名树保守补全] xlsxwriter.mtb.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,xlsxwriter.mtb.tt.omtrdc.net
   # [域名树保守补全] xmp-rest-ipvc-ipvideoprod-blue.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -740892,6 +741252,8 @@ payload:
   - DOMAIN,xn--u9jz52go0jr6al94bizovw7ajzq-netneocovidev.adminhosting.accountart-of-falco.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] xn--wvvv-qnd.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,xn--wvvv-qnd.tt-qe-ci1.omtrdc.net
+  - DOMAIN,xnchsya.beauty
+  - DOMAIN,xnchsyd.co
   # [域名树保守补全] xontvegx.accountariemonn.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,xontvegx.accountariemonn.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] xp-mc-taxes-engine.accountausflphdisp01-vip.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -740918,12 +741280,15 @@ payload:
   - DOMAIN,y28pcxblct008.tt-qe2.omtrdc.net
   # [域名树保守补全] y3503ky3bl7o.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,y3503ky3bl7o.tt-qe5.omtrdc.net
+  - DOMAIN,y3ph0-w76-xrak-qbgw6-19-11-2026-aa.pages.dev
   # [域名树保守补全] y3qyzls5da7i.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,y3qyzls5da7i.tt-qe5.omtrdc.net
   # [域名树保守补全] y46v.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,y46v.tt-qe2.omtrdc.net
+  - DOMAIN,ya0jc-sm1-nggb-wikt5-10-11-2026-aa.pages.dev
   # [域名树保守补全] ya3453eb.adminhosting.accountart-of-falco.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,ya3453eb.adminhosting.accountart-of-falco.tt-qe-ci1.omtrdc.net
+  - DOMAIN,ya609-t6s-1hmw-rrxm9-18-11-2026-aa.pages.dev
   # [域名树保守补全] yaharasoftware.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,yaharasoftware.tt-qe2.omtrdc.net
   # [域名树保守补全] yahoojapanshopping.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -740984,6 +741349,7 @@ payload:
   - DOMAIN,ylog.hiido.com
   # [域名树保守补全] ylt.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,ylt.tt.omtrdc.net
+  - DOMAIN,ync7s-s45-0cic-d8qka-16-11-2026-aa.pages.dev
   # [域名树保守补全] yno.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,yno.tt-qe5.omtrdc.net
   # [域名树保守补全] ynv0dgvyzmx5y2f0.accountariemonn.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -741008,6 +741374,8 @@ payload:
   - DOMAIN,yubiksm1.mboxedge1.tt-qe5.omtrdc.net
   # [域名树保守补全] yuen.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,yuen.tt-qe-ci1.omtrdc.net
+  - DOMAIN,yulbash-biz-glanveth-skovaro.pages.dev
+  - DOMAIN,yulvost-biz-brendveth-flanqesh.pages.dev
   # [域名树保守补全] yunakagawa.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,yunakagawa.tt.omtrdc.net
   # [域名树保守补全] yundingyulechengdailikaihu.accountariemonn.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -741018,13 +741386,16 @@ payload:
   - DOMAIN,yuntaimuying.tt-qe5.omtrdc.net
   # [域名树保守补全] yvvvv.tt-qe2.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,yvvvv.tt-qe2.omtrdc.net
+  - DOMAIN,yw44i-qf4-eb5n-3nnj9-17-11-2026-aa.pages.dev
   - DOMAIN,yxhstwzjbu.info
+  - DOMAIN,z1x0ulc64bx-ahvzmqkrfyjd-xuogukuzvq-lgbbfcmkkwek-3110288.pages.dev
   # [域名树保守补全] z55i2kerisere10dvkv.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,z55i2kerisere10dvkv.tt-qe5.omtrdc.net
   # [域名树保守补全] z6ojcgw27mzwzpgr.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,z6ojcgw27mzwzpgr.tt-qe5.omtrdc.net
   # [域名树保守补全] z82726211.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,z82726211.tt.omtrdc.net
+  - DOMAIN,z997d-ubq-irly-iw6lf-19-11-2026-aa.pages.dev
   # [域名树保守补全] zalandoadapter-test.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,zalandoadapter-test.tt-qe5.omtrdc.net
   # [域名树保守补全] zarges-shop.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -741032,6 +741403,9 @@ payload:
   - DOMAIN,zarget.com
   # [域名树保守补全] zatopek.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,zatopek.tt-qe5.omtrdc.net
+  - DOMAIN,zavlani-mervuko-rulzelo.pages.dev
+  - DOMAIN,zavlumo-dorkelo-ravzari.pages.dev
+  - DOMAIN,zavmelo-kavzari-rulmuko-cu.pages.dev
   - DOMAIN,zcoup.com
   # [域名树保守补全] zebratechnologies.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,zebratechnologies.tt.omtrdc.net
@@ -741047,6 +741421,9 @@ payload:
   - DOMAIN,zego-qa-fes-136-remove-voided-paymen.tt-qe2.omtrdc.net
   # [域名树保守补全] zehrs.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,zehrs.tt-qe5.omtrdc.net
+  - DOMAIN,zelmari-kavzuko-davmero.pages.dev
+  - DOMAIN,zelmari-vorkumo-davkelo.pages.dev
+  - DOMAIN,zelmorquaventhis-brundralexium-nexplazorith-qelvorn.pages.dev
   - DOMAIN,zem.outbrainimg.com
   # [域名树保守补全] zenboy.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,zenboy.tt-qe-ci1.omtrdc.net
@@ -741114,6 +741491,8 @@ payload:
   - DOMAIN,zldv6413.tt-qe2.omtrdc.net
   # [域名树保守补全] zlecdyh2asdnfma02.analytics-hs-test.admin-silver-cicd.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,zlecdyh2asdnfma02.analytics-hs-test.admin-silver-cicd.tt-qe5.omtrdc.net
+  - DOMAIN,zlendask-bizz-kremdul-trumvex.pages.dev
+  - DOMAIN,zlenddrix-bizz-trumvask-kremdul.pages.dev
   # [域名树保守补全] zllcsan3cadmpb00.adminintpoc.accountart-of-falco.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,zllcsan3cadmpb00.adminintpoc.accountart-of-falco.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] zlp00150.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -741228,6 +741607,8 @@ payload:
   - DOMAIN,zlty18390.accountausflphdisp01-vip.tt-qe2.omtrdc.net
   # [域名树保守补全] znx.tt-qe5.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,znx.tt-qe5.omtrdc.net
+  - DOMAIN,zoauv-649-gjfk-xz9td-03122026-aa.pages.dev
+  - DOMAIN,zolvexandralis-morquazenthium-plendroxorius-braventhax.pages.dev
   # [域名树保守补全] zoom-notifications.adminintpoc.accountart-of-falco.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,zoom-notifications.adminintpoc.accountart-of-falco.tt-qe-ci1.omtrdc.net
   # [域名树保守补全] zoomam17mmr.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
@@ -741329,8 +741710,12 @@ payload:
   - DOMAIN,zorosrv.com
   # [域名树保守补全] zsassociatesindiapvt.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,zsassociatesindiapvt.tt.omtrdc.net
+  - DOMAIN,zslg7-ehy-thwv-ak6r6-18-11-2026-aa.pages.dev
   # [域名树保守补全] zt05052.adminhosting.accountart-of-falco.tt-qe-ci1.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,zt05052.adminhosting.accountart-of-falco.tt-qe-ci1.omtrdc.net
+  - DOMAIN,zulkelo-vazmero-kermuko.pages.dev
+  - DOMAIN,zulmero-davzani-kavluko.pages.dev
+  - DOMAIN,zundrelquaventhis-bralvexolarium-qormenthazorius-nexplavix.pages.dev
   # [域名树保守补全] zurichemployment.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
   - DOMAIN,zurichemployment.tt.omtrdc.net
   # [域名树保守补全] zurichversicherungs.tt.omtrdc.net：冲突子树内收窄为精确域名；仅拦截上游明确列出的黑名单域名
