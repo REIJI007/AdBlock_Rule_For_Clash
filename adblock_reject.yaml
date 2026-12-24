@@ -3,10 +3,10 @@
 # 项目主页：https://github.com/REIJI007/AdBlock_Rule_For_Clash
 # 开源协议 1：GPL-3.0
 # 开源协议 2：CC-BY-NC-SA 4.0
-# 生成时间：2026-12-24 15:49:16
-# 规则总数：784655
+# 生成时间：2026-12-24 16:17:41
+# 规则总数：784657
 # 精确域名规则（DOMAIN）：11435
-# 后缀域名规则（DOMAIN-SUFFIX）：773220
+# 后缀域名规则（DOMAIN-SUFFIX）：773222
 # 白名单规则数：775
 
 payload:
@@ -678609,6 +678609,7 @@ payload:
   - DOMAIN-SUFFIX,sn91892939.byethost15.com
   - DOMAIN-SUFFIX,snack-media.com
   - DOMAIN-SUFFIX,snack.foodboom.ua
+  - DOMAIN-SUFFIX,snackmittens.com
   - DOMAIN-SUFFIX,snacksalive.com
   - DOMAIN-SUFFIX,snacktoken.com
   - DOMAIN-SUFFIX,snaeyjnavvojo.online
@@ -711919,6 +711920,7 @@ payload:
   - DOMAIN-SUFFIX,taxwin2.larcier-intersentia.com
   - DOMAIN-SUFFIX,taxx-lux.firebaseapp.com
   - DOMAIN-SUFFIX,taxx-lux.web.app
+  - DOMAIN-SUFFIX,taxytjotqvtlf.website
   - DOMAIN-SUFFIX,tayassucrusily.rest
   - DOMAIN-SUFFIX,tayiraglaosoose.cyou
   - DOMAIN-SUFFIX,tayjdbgoarzoh.website
