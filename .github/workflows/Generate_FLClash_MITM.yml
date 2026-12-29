@@ -100,6 +100,8 @@ jobs:
                   f"- Document-level exceptions ignored: {data.get('document_exception_rules_ignored', 0):,}",
                   f"- Untranslatable exceptions ignored: {data.get('exceptions_ignored_untranslatable', 0):,}",
                   f"- Rules skipped for context modifiers: {data.get('context_modifier_rules_skipped', 0):,}",
+                  f"- Hostless blocking filters skipped due to large exception sets: {data.get('skipped_due_to_unbounded_block_with_exceptions', 0):,}",
+                  f"- Blocking filters skipped due to large overlapping exception sets: {data.get('skipped_due_to_exception_overlap', 0):,}",
                   f"- Unsupported patterns skipped: {data.get('unsupported', 0):,}",
                   f"- Output size: {data.get('output_bytes', 0):,} bytes",
                   f"- Source SHA-256: {data.get('source_sha256', 'n/a')}",
