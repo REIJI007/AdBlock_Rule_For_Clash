@@ -111,14 +111,14 @@ class FilterParserTests(unittest.TestCase):
                 self.assertEqual(result[0], "request_head")
                 self.assertIn("Sec-Fetch-Dest", result[1])
                 self.assertIn(expected, result[1])
-                self.assertEqual(stats["resource_type_conditioned_rules"], 1)
+                self.assertEqual(stats["resource_type_conditioned_rules_seen"], 1)
 
     def test_method_and_resource_type_are_combined_in_one_request_head_predicate(self):
         result, stats = self.classify("||ads.example.com^$script,method=post")
         self.assertEqual(result[0], "request_head")
         self.assertIn("POST", result[1])
         self.assertIn("Sec-Fetch-Dest", result[1])
-        self.assertEqual(stats["method_and_type_conditioned_rules"], 1)
+        self.assertEqual(stats["method_and_type_conditioned_rules_seen"], 1)
 
     def test_unidentifiable_resource_types_are_skipped(self):
         for modifier in ("xmlhttprequest", "websocket", "webrtc", "ping", "popup", "other"):
