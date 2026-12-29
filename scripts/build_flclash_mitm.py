@@ -56,10 +56,146 @@ OPTION_ATOM_RE = re.compile(r"^~?[A-Za-z0-9][A-Za-z0-9_-]*(?:=[^,$]*)?$")
 # Bound generated logical-rule size when exceptions overlap a blocking filter.
 MAX_EXCEPTION_CONDITIONS_PER_BLOCK = 64
 
+# Resource types whose HTTPS request context has a direct Fetch Metadata equivalent.
+# Requests without these headers are deliberately not widened into unconditional blocks.
+REQUEST_TYPE_OPTIONS = {
+    "document", "font", "image", "media", "object", "object-subrequest",
+    "other", "ping", "popup", "script", "stylesheet", "subdocument",
+    "webbundle", "websocket", "webrtc", "xmlhttprequest", "mp4",
+}
+FETCH_DEST_VALUES = {
+    "document": frozenset({"document"}),
+    "font": frozenset({"font"}),
+    "image": frozenset({"image"}),
+    "media": frozenset({"audio", "video"}),
+    "object": frozenset({"object", "embed"}),
+    "script": frozenset({"script"}),
+    "stylesheet": frozenset({"style"}),
+    "subdocument": frozenset({"frame", "iframe"}),
+}
+
 
 def option_key(option: str) -> str:
     key = option.split("=", 1)[0].strip().lower()
     return key[1:] if key.startswith("~") else key
+
+
+def request_scope_predicates(
+    options: list[str],
+    *,
+    exception: bool = False,
+) -> tuple[tuple[frozenset[str] | None, frozenset[str]], tuple[frozenset[str] | None, frozenset[str]]]:
+    """Return exact finite/inverted predicates for resource type and HTTP method.
+
+    An absent or unrecognized predicate is represented as unrestricted. For
+    $document exceptions this is intentional: ABP treats them as page-wide
+    allowlists, not merely as requests with Sec-Fetch-Dest: document.
+    """
+    type_options = [option for option in options if option_key(option) in REQUEST_TYPE_OPTIONS]
+    type_allow: set[str] = set()
+    type_exclude: set[str] = set()
+    has_positive_type = False
+    type_unknown = False
+
+    if exception and any(option_key(option) == "document" for option in options):
+        type_options = []
+        type_unknown = True
+
+    for option in type_options:
+        key = option_key(option)
+        values = FETCH_DEST_VALUES.get(key)
+        if values is None:
+            type_unknown = True
+            continue
+        if option.strip().startswith("~"):
+            type_exclude.update(values)
+        else:
+            has_positive_type = True
+            type_allow.update(values)
+
+    if type_unknown:
+        type_predicate = (None, frozenset())
+    elif has_positive_type:
+        type_predicate = (frozenset(type_allow - type_exclude), frozenset())
+    else:
+        type_predicate = (None, frozenset(type_exclude))
+
+    method_options = [option for option in options if option_key(option) == "method"]
+    method_allow: set[str] = set()
+    method_exclude: set[str] = set()
+    method_unknown = len(method_options) > 1
+
+    if len(method_options) == 1:
+        option = method_options[0]
+        if "=" not in option:
+            method_unknown = True
+        else:
+            raw_value = option.split("=", 1)[1].strip()
+            tokens = raw_value.split("|")
+            value_negated = bool(tokens) and all(token.startswith("~") for token in tokens)
+            mixed_negation = any(token.startswith("~") for token in tokens) and not value_negated
+            negated = option.strip().startswith("~") or value_negated
+            if (
+                not raw_value
+                or mixed_negation
+                or (option.strip().startswith("~") and value_negated)
+            ):
+                method_unknown = True
+            else:
+                normalized = [token[1:] if value_negated else token for token in tokens]
+                if any(not re.fullmatch(r"[!#$%&'*+.^_`~0-9A-Za-z-]+", token) for token in normalized):
+                    method_unknown = True
+                elif negated:
+                    method_exclude.update(token.upper() for token in normalized)
+                else:
+                    method_allow.update(token.upper() for token in normalized)
+
+    if method_unknown:
+        method_predicate = (None, frozenset())
+    elif method_allow:
+        method_predicate = (frozenset(method_allow), frozenset())
+    else:
+        method_predicate = (None, frozenset(method_exclude))
+
+    return type_predicate, method_predicate
+
+
+def predicates_are_disjoint(
+    left: tuple[frozenset[str] | None, frozenset[str]],
+    right: tuple[frozenset[str] | None, frozenset[str]],
+) -> bool:
+    """Prove two finite/cofinite predicates cannot both match."""
+    left_allow, left_exclude = left
+    right_allow, right_exclude = right
+    if left_allow is not None and right_allow is not None:
+        return left_allow.isdisjoint(right_allow)
+    if left_allow is not None:
+        return left_allow.issubset(right_exclude)
+    if right_allow is not None:
+        return right_allow.issubset(left_exclude)
+    return False
+
+
+def request_head_pattern(
+    methods: frozenset[str] | None,
+    destinations: frozenset[str] | None,
+) -> str:
+    """Build a Concord request-head regex for exact method/destination predicates."""
+    method_prefix = ""
+    if methods is not None:
+        alternatives = "|".join(re.escape(item) for item in sorted(methods))
+        method_prefix = "^(?:" + alternatives + r")\\s"
+
+    destination_condition = ""
+    if destinations is not None:
+        alternatives = "|".join(re.escape(item) for item in sorted(destinations))
+        destination_condition = r"Sec-Fetch-Dest:[ \\t]*(?:" + alternatives + r")\\r?$"
+
+    if method_prefix and destination_condition:
+        return "(?is)" + method_prefix + r"[\\s\\S]*?\\r\\n" + destination_condition
+    if method_prefix:
+        return "(?i)" + method_prefix
+    return "(?im)^" + destination_condition
 
 
 def parse_options(suffix: str) -> list[str] | None:
@@ -136,6 +272,10 @@ def literal_host_anchor(pattern: str) -> str | None:
     match = re.match(r"^([A-Za-z0-9.-]+)(?::[0-9]+)?(?=$|[\\/^*])", target)
     if not match:
         return None
+    # A wildcard immediately after the apparent hostname may consume more
+    # hostname labels (e.g. example.com*.evil), so it is not a safe DNS anchor.
+    if target[match.end():].startswith("*"):
+        return None
     return normalize_domain(match.group(1))
 
 
@@ -174,43 +314,68 @@ def collect_exceptions(
 
 
 def build_exception_host_index(
-    exception_hosts: list[str | None],
-) -> tuple[set[tuple[str, ...]], set[tuple[str, ...]], bool]:
-    """Index reversed DNS-label paths for near-constant-time overlap checks."""
-    exact_hosts: set[tuple[str, ...]] = set()
-    prefixes: set[tuple[str, ...]] = set()
-    has_unbounded = False
-    for host in exception_hosts:
+    entries: list[tuple[
+        str | None,
+        tuple[frozenset[str] | None, frozenset[str]],
+        tuple[frozenset[str] | None, frozenset[str]],
+    ]],
+) -> tuple[dict, list[tuple]]:
+    """Index exception scopes by reversed DNS labels and retain request predicates."""
+    root = {"children": {}, "entries": [], "subtree": []}
+    global_entries: list[tuple] = []
+    for host, type_predicate, method_predicate in entries:
+        entry = (type_predicate, method_predicate)
         if host is None:
-            has_unbounded = True
+            global_entries.append(entry)
             continue
-        reversed_labels = tuple(reversed(host.split(".")))
-        exact_hosts.add(reversed_labels)
-        for length in range(1, len(reversed_labels) + 1):
-            prefixes.add(reversed_labels[:length])
-    return exact_hosts, prefixes, has_unbounded
+        root["subtree"].append(entry)
+        node = root
+        for label in reversed(host.split(".")):
+            node = node["children"].setdefault(
+                label, {"children": {}, "entries": [], "subtree": []}
+            )
+            node["subtree"].append(entry)
+        node["entries"].append(entry)
+    return root, global_entries
 
 
 def exception_may_overlap(
     blocking_pattern: str,
-    exception_index: tuple[set[tuple[str, ...]], set[tuple[str, ...]], bool],
+    blocking_scope: tuple[
+        tuple[frozenset[str] | None, frozenset[str]],
+        tuple[frozenset[str] | None, frozenset[str]],
+    ],
+    exception_index: tuple[dict, list[tuple]],
 ) -> bool:
-    """Whether overlap cannot be disproved by disjoint literal host anchors."""
-    exact_hosts, prefixes, has_unbounded = exception_index
-    if not exact_hosts and not has_unbounded:
-        return False
-    if has_unbounded:
-        return True
+    """Return true only when host, resource type and method scopes may intersect."""
+    root, global_entries = exception_index
+    candidates = list(global_entries)
     block_host = literal_host_anchor(blocking_pattern)
     if block_host is None:
-        return True
+        candidates.extend(root["subtree"])
+    else:
+        node = root
+        labels = list(reversed(block_host.split(".")))
+        for position, label in enumerate(labels):
+            child = node["children"].get(label)
+            if child is None:
+                break
+            node = child
+            if position < len(labels) - 1:
+                # Exceptions on parent hosts also cover this blocking host.
+                candidates.extend(node["entries"])
+        else:
+            # Exact-host and descendant-host exceptions can overlap a suffix rule.
+            candidates.extend(node["subtree"])
 
-    reversed_labels = tuple(reversed(block_host.split(".")))
-    # An exception host may be this host or one of its parents.
-    if any(reversed_labels[:length] in exact_hosts for length in range(1, len(reversed_labels) + 1)):
+    block_type, block_method = blocking_scope
+    for exception_type, exception_method in candidates:
+        if predicates_are_disjoint(block_type, exception_type):
+            continue
+        if predicates_are_disjoint(block_method, exception_method):
+            continue
         return True
-    # Or it may be a subdomain of this blocking host.
-    return reversed_labels in prefixes
+    return False
 
 
 def pattern_to_condition(pattern: str, match_case: bool) -> str | None:
