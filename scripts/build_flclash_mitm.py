@@ -23,12 +23,12 @@ SOURCES = {
     "full": (
         "https://raw.githubusercontent.com/REIJI007/Adblock-Rule-Collection/main/ADBLOCK_RULE_COLLECTION.txt",
         "adblock_mitm_full.txt",
-        "AdBlock Rule Collection Full",
+        "广告拦截规则集（完整版）",
     ),
     "lite": (
         "https://raw.githubusercontent.com/REIJI007/Adblock-Rule-Collection/main/ADBLOCK_RULE_COLLECTION_Lite.txt",
         "adblock_mitm_lite.txt",
-        "AdBlock Rule Collection Lite",
+        "广告拦截规则集（精简版）",
     ),
 }
 
@@ -1051,48 +1051,103 @@ def write_module(
     report: dict[str, int | str],
 ) -> None:
     output.parent.mkdir(parents=True, exist_ok=True)
+    generated_at = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+    blocker_keys = (
+        "important_domain", "important_url", "important_method",
+        "important_request_head", "domain", "url", "method", "request_head",
+    )
+    blocker_count = int(
+        report.get(
+            "strict_rule_count",
+            sum(len(rules.get(key, set())) for key in blocker_keys),
+        )
+    )
+    exception_count = int(
+        report.get(
+            "exception_rewrites_unique",
+            len(rules.get("important_exception", set()))
+            + len(rules.get("exception", set())),
+        )
+    )
+    total_rule_count = int(
+        report.get("supported_unique", blocker_count + exception_count)
+    )
+
     with output.open("w", encoding="utf-8", newline="\n") as stream:
         stream.write(f"#!name={title}\n")
-        stream.write("#!desc=ABP network filters executed after HTTPS MITM decryption in FlClash.\n")
+        stream.write("#!desc=用于在 HTTPS MITM 解密后拦截广告、跟踪与恶意请求。\n")
         stream.write("#!author=REIJI007\n")
         stream.write("#!homepage=https://github.com/REIJI007/AdBlock_Rule_For_Clash\n")
-        stream.write("#!category=AdBlock\n")
-        stream.write(f"# Source: {source_url}\n")
-        stream.write("# Upstream project: https://github.com/REIJI007/Adblock-Rule-Collection\n")
-        stream.write("# License references: GPL-3.0 and CC BY-NC-SA 4.0; retain upstream attribution.\n")
-        stream.write(f"# Source generated: {source_metadata.get('generated', 'unknown')}\n")
-        stream.write(f"# Source declared rule count: {source_metadata.get('declared_rules', 0)}\n")
-        stream.write(f"# Source SHA256: {source_sha256}\n")
-        stream.write(f"# Translated unique domain-only filters: {report.get('domain_unique', 0)}\n")
-        stream.write(f"# Translated unique URL filters: {report.get('url_regex_unique', 0)}\n")
-        stream.write(f"# Translated unique method-conditioned filters: {report.get('method_unique', 0)}\n")
-        stream.write(f"# Translated unique request-head filters: {report.get('request_head_unique', 0)}\n")
-        stream.write(f"# Translated exception identity rewrites: {report.get('exception_rewrites_unique', 0)}\n")
-        stream.write(f"# Resource-type-conditioned filters translated: {report.get('resource_type_conditioned_rules_translated', 0)}\n")
-        stream.write(f"# Method plus resource-type filters translated: {report.get('method_and_type_conditioned_rules_translated', 0)}\n")
+        stream.write("#!category=广告拦截\n")
+        stream.write(f"# 标题：{title}\n")
         stream.write(
-            "# Every network blocker is emitted in [URL Rewrite], after MITM has decrypted "
-            "the HTTP request; no HTTPS path blocker relies on the routing [Rule] section.\n"
+            "# 说明：适用于 FlClash 的广告与跟踪请求拦截模块。网络规则在 HTTPS 流量经 MITM 解密后执行。\n"
+        )
+        stream.write("# 项目主页：https://github.com/REIJI007/AdBlock_Rule_For_Clash\n")
+        stream.write(
+            "# 开源协议：GPL-3.0；CC BY-NC-SA 4.0（请保留上游规则来源及其署名信息）。\n"
+        )
+        stream.write(f"# 生成时间（UTC）：{generated_at}\n")
+        stream.write(
+            f"# 规则数量：{total_rule_count:,} 条（拦截规则 {blocker_count:,} 条；"
+            f"例外放行重写 {exception_count:,} 条）\n"
+        )
+        stream.write(f"# 上游规则来源：{source_url}\n")
+        stream.write(
+            "# 上游项目主页：https://github.com/REIJI007/Adblock-Rule-Collection\n"
         )
         stream.write(
-            "# Translatable ABP exceptions are first-match identity rewrites placed before "
-            "the corresponding blocking phase. Unsupported exceptions are ignored individually "
-            "and may therefore differ from upstream on pages requiring those exceptions.\n"
+            f"# 上游规则生成时间：{source_metadata.get('generated', '未知')}\n"
         )
         stream.write(
-            "# Page/initiator conditions, unsupported resource types, response-header "
-            "predicates and cosmetic filters are omitted rather than approximated.\n"
+            f"# 上游声明规则数量：{source_metadata.get('declared_rules', 0):,} 条\n"
+        )
+        stream.write(f"# 上游文件 SHA-256：{source_sha256}\n")
+        stream.write(
+            f"# 转换后的唯一域名过滤规则：{report.get('domain_unique', 0):,} 条\n"
         )
         stream.write(
-            "# Supported resource types use Sec-Fetch-Dest in decrypted request headers; "
-            "missing metadata does not become an unconditional block.\n"
+            f"# 转换后的唯一 URL 正则过滤规则：{report.get('url_regex_unique', 0):,} 条\n"
         )
         stream.write(
-            f"# Strict translated network blockers: {report.get('strict_rule_count', 0)}\n"
+            f"# 转换后的唯一 HTTP 方法条件规则：{report.get('method_unique', 0):,} 条\n"
         )
         stream.write(
-            "# MITM scope: ALL HTTPS HOSTS, inserted before existing host exclusions. "
-            "Install and trust the FlClash CA; review the security implications before enabling.\n\n"
+            f"# 转换后的唯一请求头条件规则：{report.get('request_head_unique', 0):,} 条\n"
+        )
+        stream.write(
+            f"# 转换后的例外放行重写规则：{exception_count:,} 条\n"
+        )
+        stream.write(
+            f"# 转换成功的资源类型条件规则："
+            f"{report.get('resource_type_conditioned_rules_translated', 0):,} 条\n"
+        )
+        stream.write(
+            f"# 转换成功的方法与资源类型组合规则："
+            f"{report.get('method_and_type_conditioned_rules_translated', 0):,} 条\n"
+        )
+        stream.write(
+            "# 所有网络拦截规则均在 HTTPS 流量完成 MITM 解密后于 [URL Rewrite] 阶段执行；"
+            "不会依赖 [Rule] 路由规则拦截 HTTPS 路径。\n"
+        )
+        stream.write(
+            "# 可精确转换的 ABP 例外规则以优先匹配的 URL 身份重写形式写在对应拦截阶段之前。"
+            "无法转换的例外规则会单独忽略，因此涉及这些例外的页面可能与上游规则集存在差异。\n"
+        )
+        stream.write(
+            "# 不支持的页面发起方条件、资源类型、响应头条件及元素隐藏规则会被省略，"
+            "不会用近似规则替代。\n"
+        )
+        stream.write(
+            "# 受支持的资源类型通过解密请求头中的 Sec-Fetch-Dest 判断；"
+            "缺少该元数据时不会扩大为无条件拦截。\n"
+        )
+        stream.write(
+            f"# 严格转换的网络拦截规则数量：{blocker_count:,} 条\n"
+        )
+        stream.write(
+            "# MITM 范围：所有 HTTPS 主机；拦截配置插入现有主机排除项之前。"
+            "启用前请安装并信任 FlClash CA 证书，并评估相关安全影响。\n\n"
         )
 
         stream.write("[URL Rewrite]\n")
