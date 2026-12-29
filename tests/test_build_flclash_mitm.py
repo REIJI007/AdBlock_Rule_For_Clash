@@ -470,13 +470,29 @@ class FilterParserTests(unittest.TestCase):
             write_module(
                 output,
                 "https://example.invalid/source.txt",
-                "Test compiled rules",
+                "测试规则模块",
                 {"generated": "test", "declared_rules": 2},
                 "0" * 64,
                 rules,
                 {},
             )
             content = output.read_text(encoding="utf-8")
+        self.assertIn("#!name=测试规则模块", content)
+        self.assertIn("# 标题：测试规则模块", content)
+        self.assertIn("# 说明：适用于 FlClash 的广告与跟踪请求拦截模块。", content)
+        self.assertIn(
+            "# 项目主页：https://github.com/REIJI007/AdBlock_Rule_For_Clash",
+            content,
+        )
+        self.assertIn("# 开源协议：GPL-3.0；CC BY-NC-SA 4.0", content)
+        self.assertRegex(
+            content,
+            r"# 生成时间（UTC）：\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z",
+        )
+        self.assertIn(
+            "# 规则数量：5 条（拦截规则 4 条；例外放行重写 1 条）",
+            content,
+        )
         self.assertIn("[URL Rewrite]", content)
         self.assertNotIn("\n[Rule]\n", content)
         self.assertIn(
