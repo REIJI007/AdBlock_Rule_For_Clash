@@ -99,7 +99,7 @@ jobs:
                   f"- Exact method-conditioned URL Rewrite rules: {data.get('method_unique', 0):,}",
                   f"- Exact resource-type/method request-head rules: {data.get('request_head_unique', 0):,}",
                   f"- Resource-type-conditioned filters translated: {data.get('resource_type_conditioned_rules_translated', 0):,}",
-                  f"- Method plus resource-type filters translated: {data.get('method_and_type_conditioned_rules', 0):,}",
+                  f"- Method plus resource-type filters translated: {data.get('method_and_type_conditioned_rules_translated', 0):,}",
                   f"- Request-head rules omitted due to overlapping exceptions: {data.get('request_head_rules_skipped_due_to_exception_overlap', 0):,}",
                   f"- Exception filters read: {data.get('exceptions', 0):,}",
                   f"- Document-level exceptions ignored: {data.get('document_exception_rules_ignored', 0):,}",
