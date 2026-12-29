@@ -170,62 +170,6 @@ def collect_exceptions(
     return exceptions
 
 
-def build_exception_host_index(
-    exception_hosts: list[str | None],
-) -> tuple[set[tuple[str, ...]], set[tuple[str, ...]], bool]:
-    """Index reversed DNS-label paths for near-constant-time overlap checks."""
-    exact_hosts: set[tuple[str, ...]] = set()
-    prefixes: set[tuple[str, ...]] = set()
-    has_unbounded = False
-    for host in exception_hosts:
-        if host is None:
-            has_unbounded = True
-            continue
-        reversed_labels = tuple(reversed(host.split(".")))
-        exact_hosts.add(reversed_labels)
-        for length in range(1, len(reversed_labels) + 1):
-            prefixes.add(reversed_labels[:length])
-    return exact_hosts, prefixes, has_unbounded
-
-
-def exception_may_overlap(
-    blocking_pattern: str,
-    exception_index: tuple[set[tuple[str, ...]], set[tuple[str, ...]], bool],
-) -> bool:
-    """Whether overlap cannot be disproved by disjoint literal host anchors."""
-    exact_hosts, prefixes, has_unbounded = exception_index
-    if not exact_hosts and not has_unbounded:
-        return False
-    if has_unbounded:
-        return True
-    block_host = literal_host_anchor(blocking_pattern)
-    if block_host is None:
-        return True
-
-    reversed_labels = tuple(reversed(block_host.split(".")))
-    # An exception host may be this host or one of its parents.
-    if any(reversed_labels[:length] in exact_hosts for length in range(1, len(reversed_labels) + 1)):
-        return True
-    # Or it may be a subdomain of this blocking host.
-    return reversed_labels in prefixes
-
-
-def pattern_to_condition(pattern: str, match_case: bool) -> str | None:
-    """Translate one ABP network pattern into a Concord logical-rule operand."""
-    domain_match = DOMAIN_ONLY_RE.fullmatch(pattern)
-    if domain_match:
-        domain = normalize_domain(domain_match.group(1))
-        if domain:
-            return f"DOMAIN-SUFFIX,{domain}"
-
-    expression = abp_to_regex(pattern, match_case)
-    if expression is None:
-        return None
-    # Quoting preserves commas inside URL-REGEX. Escape literal quotes as regex hex.
-    expression = expression.replace('"', r"\x22")
-    return 'URL-REGEX,"' + expression + '"'
-
-
 def build_condition_host_index(
     entries: list[tuple[str | None, str]],
 ) -> tuple[dict, list[str]]:
@@ -474,23 +418,24 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
     disabled = collect_badfilters(path)
     exceptions = collect_exceptions(path, disabled)
 
-    # A context-free exception can be represented exactly as NOT(pattern) inside
-    # the blocking rule. Exceptions with resource/initiator conditions cannot:
-    # these remain conflict checks and may force a candidate block to be skipped.
+    # Translate only exceptions whose meaning can be represented exactly.
+    # Context-dependent or unparseable exceptions (including $document, which
+    # depends on the page initiator) are omitted rather than approximated as
+    # destination-host matches or treated as global conflicts that erase every
+    # otherwise-supported blocking rule.
     safe_entries: list[tuple[str | None, str]] = []
     important_safe_entries: list[tuple[str | None, str]] = []
-    context_conflicts: list[str | None] = []
-    priority_context_conflicts: list[str | None] = []
     exception_keys: set[tuple[str, tuple[str, ...]]] = set()
     priority_exception_keys: set[tuple[str, tuple[str, ...]]] = set()
     exception_rules_with_condition = 0
     document_exception_count = 0
+    document_exception_ignored_count = 0
+    ignored_exception_count = 0
     important_exception_count = 0
 
     for pattern, options in exceptions:
         if options is None:
-            context_conflicts.append(None)
-            priority_context_conflicts.append(None)
+            ignored_exception_count += 1
             continue
 
         option_names = {option_key(option) for option in options}
@@ -503,35 +448,28 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
         if is_important:
             important_exception_count += 1
 
-        key = canonical_badfilter_key(pattern, options)
-        exception_keys.add(key)
-        if is_document or is_important:
-            priority_exception_keys.add(key)
-
-        host = None if is_document else literal_host_anchor(pattern)
         condition = None if has_context else pattern_to_condition(
             pattern, "match-case" in option_names
         )
-
-        if condition is not None:
-            safe_entries.append((host, condition))
-            exception_rules_with_condition += 1
-            if is_important:
-                important_safe_entries.append((host, condition))
+        if condition is None:
+            ignored_exception_count += 1
+            if is_document:
+                document_exception_ignored_count += 1
             continue
 
-        # Document exceptions allow requests initiated by a page, not just
-        # requests sent to the page's own host. Unknown or context-dependent
-        # exceptions therefore cannot be safely narrowed by destination host.
-        conflict_host = None if is_document else host
-        context_conflicts.append(conflict_host)
-        if is_document or is_important:
-            priority_context_conflicts.append(conflict_host)
+        key = canonical_badfilter_key(pattern, options)
+        exception_keys.add(key)
+        if is_important:
+            priority_exception_keys.add(key)
+
+        host = literal_host_anchor(pattern)
+        safe_entries.append((host, condition))
+        exception_rules_with_condition += 1
+        if is_important:
+            important_safe_entries.append((host, condition))
 
     safe_index = build_condition_host_index(safe_entries)
     important_safe_index = build_condition_host_index(important_safe_entries)
-    context_conflict_index = build_exception_host_index(context_conflicts)
-    priority_context_conflict_index = build_exception_host_index(priority_context_conflicts)
 
     stats: Counter[str] = Counter()
     stats["exception_rules_unique"] = len(exceptions)
@@ -549,6 +487,8 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
     stats["important_exception_rules"] = important_exception_count
     stats["exact_exception_keys"] = len(exception_keys)
     stats["priority_exception_keys"] = len(priority_exception_keys)
+    stats["document_exception_rules_ignored"] = document_exception_ignored_count
+    stats["exceptions_ignored_untranslatable"] = ignored_exception_count
     for counter_name in (
         "disabled_by_exact_exception",
         "disabled_by_important_exception",
@@ -587,13 +527,6 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
                 stats["disabled_by_important_exception"] += 1
             else:
                 stats["disabled_by_exact_exception"] += 1
-            return
-
-        active_conflicts = (
-            priority_context_conflict_index if important else context_conflict_index
-        )
-        if exception_may_overlap(source_pattern, active_conflicts):
-            stats["skipped_due_to_exception_overlap"] += 1
             return
 
         host = literal_host_anchor(source_pattern)
@@ -701,8 +634,12 @@ def write_module(
         stream.write(f"# Translated unique domain rules: {report.get('domain_unique', 0)}\n")
         stream.write(f"# Translated unique URL-REGEX rules: {report.get('url_regex_unique', 0)}\n")
         stream.write(
-            "# Conversion mode: strict semantic subset; incompatible rules and possible "
-            "exception conflicts are omitted, never widened.\n"
+            "# Conversion mode: exact supported subset; unsupported/context-dependent "
+            "exceptions are omitted, never approximated as destination-host rules.\n"
+        )
+        stream.write(
+            "# Note: omitted exceptions (including $document) cannot be enforced by this "
+            "rule-only target; exact upstream parity is limited to supported filters.\n"
         )
         stream.write(
             f"# Strict translated unique rules: {report.get('strict_rule_count', report.get('supported_unique', 0))}\n"
@@ -815,9 +752,9 @@ def main() -> int:
             input_count = int(report.get("input_rules", 0))
             declared_count = int(report.get("declared_rules", 0))
             supported_count = int(report.get("supported_unique", 0))
-            # Strict mode may legitimately retain fewer than 100 rules when
-            # unrepresentable ABP exceptions overlap the remaining candidates.
-            # Validate source completeness independently from conversion yield.
+            # Emit only filters whose supported syntax can be translated without
+            # approximating request context. Validate source completeness
+            # independently from conversion yield.
             if input_count < 1000:
                 raise RuntimeError(
                     f"{variant} source failed sanity checks: only {input_count:,} "
@@ -847,8 +784,11 @@ def main() -> int:
         "compiled_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "outputs": reports,
         "note": (
-            "Strict semantic subset. Only conditions proven equivalent by the current compiler are emitted. "
-            "Unsupported request context and uncertain exception overlap are skipped, never widened. "
+            "Exact supported subset. Blocking rules with unsupported request-context modifiers are skipped. "
+            "Context-free exceptions are encoded as AND/NOT conditions. Context-dependent or unparseable "
+            "exceptions (including $document) are reported and omitted rather than approximated. "
+            "Because the target rule engine lacks browser page-initiator context, ignored exceptions can "
+            "make the generated subset differ from upstream on those pages; full parity is not claimed. "
             "A zero-rule result is a build error and cannot overwrite the last known module."
         ),
     }, ensure_ascii=False, indent=2))

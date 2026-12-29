@@ -181,7 +181,7 @@ class FilterParserTests(unittest.TestCase):
         self.assertEqual(report["exception_rules_compiled_as_conditions"], 1)
         self.assertEqual(report["rules_rewritten_with_exceptions"], 1)
 
-    def test_negated_party_exception_keeps_its_literal_host_scope(self):
+    def test_untranslatable_context_exception_is_ignored_not_approximated(self):
         with tempfile.TemporaryDirectory() as temp:
             source = Path(temp) / "filters.txt"
             source.write_text(
@@ -191,11 +191,11 @@ class FilterParserTests(unittest.TestCase):
                 encoding="utf-8",
             )
             rules, report = parse_source(source)
-        self.assertNotIn("ads.example.com", rules["domain"])
+        self.assertIn("DOMAIN-SUFFIX,ads.example.com", rules["domain"])
         self.assertIn("DOMAIN-SUFFIX,ads.other.net", rules["domain"])
         self.assertEqual(report["exception_rules_with_literal_host"], 1)
-        self.assertEqual(report["exception_rules_unbounded_or_unparsed"], 0)
-        self.assertEqual(report.get("skipped_due_to_exception_overlap", 0), 1)
+        self.assertEqual(report["exceptions_ignored_untranslatable"], 1)
+        self.assertEqual(report.get("skipped_due_to_exception_overlap", 0), 0)
 
     def test_context_conditions_are_never_widened_into_unconditional_rules(self):
         for modifier in ("method=POST", "domain=publisher.example", "third-party", "~image"):
@@ -245,18 +245,22 @@ class FilterParserTests(unittest.TestCase):
         self.assertIn("DOMAIN-SUFFIX,ads.example.com", rules["important_domain"])
         self.assertEqual(report.get("disabled_by_important_exception", 0), 0)
 
-    def test_document_exception_conflicts_with_unrelated_destination_hosts(self):
+    def test_document_exception_is_ignored_without_poisoning_supported_blocks(self):
         with tempfile.TemporaryDirectory() as temp:
             source = Path(temp) / "filters.txt"
             source.write_text(
                 "||ads.example.net^$important\n"
+                "||ads.other.net^\n"
                 "@@||publisher.example.com^$document\n",
                 encoding="utf-8",
             )
             rules, report = parse_source(source)
-        self.assertNotIn("ads.example.net", rules["important_domain"])
+        self.assertIn("DOMAIN-SUFFIX,ads.example.net", rules["important_domain"])
+        self.assertIn("DOMAIN-SUFFIX,ads.other.net", rules["domain"])
         self.assertEqual(report["document_exception_rules"], 1)
-        self.assertEqual(report["skipped_due_to_exception_overlap"], 1)
+        self.assertEqual(report["document_exception_rules_ignored"], 1)
+        self.assertEqual(report["exceptions_ignored_untranslatable"], 1)
+        self.assertEqual(report["skipped_due_to_exception_overlap"], 0)
 
     def test_writer_serializes_compiled_conditions_once(self):
         with tempfile.TemporaryDirectory() as temp:

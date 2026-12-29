@@ -9,6 +9,13 @@ on:
       - scripts/build_flclash_mitm.py
       - tests/**
       - .github/workflows/Generate_FLClash_MITM.yml
+  pull_request:
+    branches:
+      - main
+    paths:
+      - scripts/build_flclash_mitm.py
+      - tests/**
+      - .github/workflows/Generate_FLClash_MITM.yml
 
 permissions:
   contents: read
@@ -62,7 +69,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python scripts/build_flclash_mitm.py --output-dir . 2>&1 | tee build-report.json
+          # Keep machine-readable JSON separate from human-readable diagnostics.
+          if ! python scripts/build_flclash_mitm.py --output-dir . \
+            > build-report.json 2> build.log; then
+            cat build.log >&2
+            exit 1
+          fi
 
       - name: Add build details to job summary
         if: always()
@@ -88,6 +100,8 @@ jobs:
                   f"- Exceptions with literal host anchors: {data.get('exception_rules_with_literal_host', 0):,}",
                   f"- Exceptions without a literal host or with unknown syntax: {data.get('exception_rules_unbounded_or_unparsed', 0):,}",
                   f"- Document-level exceptions: {data.get('document_exception_rules', 0):,}",
+                  f"- Document-level exceptions ignored (initiator context unavailable): {data.get('document_exception_rules_ignored', 0):,}",
+                  f"- Untranslatable exceptions ignored: {data.get('exceptions_ignored_untranslatable', 0):,}",
                   f"- Important exceptions: {data.get('important_exception_rules', 0):,}",
                   f"- Rules suppressed by exact exceptions: {data.get('disabled_by_exact_exception', 0):,}",
                   f"- Important rules suppressed by important exceptions: {data.get('disabled_by_important_exception', 0):,}",
@@ -106,14 +120,19 @@ jobs:
                   "",
               ]
           summary += [
-              "Strict semantic subset: context-modified rules are skipped, not widened. "
-              "Context-free exceptions are encoded as AND/NOT conditions within the blocking rule. "
-              "Context-dependent exceptions that cannot be represented force possibly overlapping "
-              "blocks to be skipped. No exception is converted to DIRECT. Review the compiler diagnostics; unsupported request-context semantics are skipped or fail closed."
+              "Exact supported subset: context-free exceptions are encoded as AND/NOT conditions. "
+              "Context-dependent or unparseable exceptions are omitted, never approximated as "
+              "destination-host rules. Blocking rules with unsupported request-context modifiers are skipped. "
+              "Full upstream parity is not claimed for omitted exception semantics."
           ]
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as output:
               output.write("\n".join(summary) + "\n")
           PY
+          elif [ -s build.log ]; then
+            {
+              echo "## FlClash MITM build diagnostics"
+              cat build.log
+            } >> "$GITHUB_STEP_SUMMARY"
           fi
 
       - name: Upload generated modules and report
