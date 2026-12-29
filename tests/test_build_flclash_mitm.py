@@ -226,7 +226,7 @@ class FilterParserTests(unittest.TestCase):
             source = Path(temp) / "filters.txt"
             source.write_text(
                 "||ads.example.com^\n"
-                "@@||example.com^/allowed\n"
+                "@@||example.com/allowed\n"
                 "||ads.other.net^\n"
                 "@@||unrelated.example.org^\n",
                 encoding="utf-8",
@@ -267,7 +267,7 @@ class FilterParserTests(unittest.TestCase):
             source = Path(temp) / "filters.txt"
             source.write_text(
                 "||ads.example.com^$method=POST\n"
-                "@@||example.com^/allowed\n",
+                "@@||example.com/allowed\n",
                 encoding="utf-8",
             )
             rules, report = parse_source(source)
@@ -414,7 +414,7 @@ class FilterParserTests(unittest.TestCase):
             source = Path(temp) / "filters.txt"
             source.write_text(
                 "||ads.example.com^\n"
-                "@@||example.com^/allow\n",
+                "@@||example.com/allow\n",
                 encoding="utf-8",
             )
             rules, report = parse_source(source)
