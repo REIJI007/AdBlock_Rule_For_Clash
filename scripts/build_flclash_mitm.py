@@ -924,6 +924,14 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
                 stats["disabled_by_exact_exception"] += 1
             return
 
+        if kind == "domain":
+            value = abp_to_regex(
+                source_pattern,
+                "match-case" in {option_key(option) for option in options},
+            )
+            if value is None:
+                stats["unsupported"] += 1
+                return
         bucket = ("important_" if important else "") + kind
         rules[bucket].add(value)
         if kind == "method":
