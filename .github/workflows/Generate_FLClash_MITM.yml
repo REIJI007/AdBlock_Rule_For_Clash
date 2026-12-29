@@ -1,0 +1,160 @@
+name: Generate FlClash MITM modules
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - pr/flclash-mitm-generator
+    paths:
+      - scripts/build_flclash_mitm.py
+      - tests/**
+      - .github/workflows/Generate_FLClash_MITM.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: flclash-mitm-build
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: Run converter and parser regression tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run converter self-tests
+        run: python scripts/build_flclash_mitm.py --self-test
+      - name: Run parser regression tests
+        run: python -m unittest discover -s tests -v
+
+  build:
+    if: github.event_name == 'workflow_dispatch'
+    permissions:
+      contents: write
+    name: Build Full and Lite modules
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run converter self-tests
+        run: python scripts/build_flclash_mitm.py --self-test
+
+      - name: Run parser regression tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Download upstream lists and build modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/build_flclash_mitm.py --output-dir . 2>&1 | tee build-report.json
+
+      - name: Add build details to job summary
+        if: always()
+        shell: bash
+        run: |
+          if [ -s build-report.json ]; then
+            python - <<'PY'
+          import json, os
+          from pathlib import Path
+          report = json.loads(Path("build-report.json").read_text(encoding="utf-8"))
+          summary = ["## FlClash MITM build report", ""]
+          for variant, data in report.get("outputs", {}).items():
+              summary += [
+                  f"### {variant.title()}",
+                  f"- Source rules read: {data.get('input_rules', 0):,}",
+                  f"- Upstream declared rules: {data.get('declared_rules', 0):,}",
+                  f"- Unique domain rules: {data.get('domain_unique', 0):,}",
+                  f"- Unique URL-REGEX rules: {data.get('url_regex_unique', 0):,}",
+                  f"- Cosmetic filters skipped: {data.get('cosmetic', 0):,}",
+                  f"- Exception filters read: {data.get('exceptions', 0):,}",
+                  f"- Active unique exception rules: {data.get('exception_rules_unique', 0):,}",
+                  f"- Exceptions compiled as logical conditions: {data.get('exception_rules_compiled_as_conditions', 0):,}",
+                  f"- Exceptions with literal host anchors: {data.get('exception_rules_with_literal_host', 0):,}",
+                  f"- Exceptions without a literal host or with unknown syntax: {data.get('exception_rules_unbounded_or_unparsed', 0):,}",
+                  f"- Document-level exceptions: {data.get('document_exception_rules', 0):,}",
+                  f"- Important exceptions: {data.get('important_exception_rules', 0):,}",
+                  f"- Rules suppressed by exact exceptions: {data.get('disabled_by_exact_exception', 0):,}",
+                  f"- Important rules suppressed by important exceptions: {data.get('disabled_by_important_exception', 0):,}",
+                  f"- Rules rewritten with NOT-exception conditions: {data.get('rules_rewritten_with_exceptions', 0):,}",
+                  f"- Exception conditions applied: {data.get('exception_conditions_applied', 0):,}",
+                  f"- Rules skipped due to unrepresentable exception overlap: {data.get('skipped_due_to_exception_overlap', 0):,}",
+                  f"- Hostless blocks skipped because exception scope was unbounded: {data.get('skipped_due_to_unbounded_block_with_exceptions', 0):,}",
+                  f"- Response-modification filters skipped: {data.get('non_blocking_actions', 0):,}",
+                  f"- Rules skipped for context modifiers: {data.get('context_modifier_rules_skipped', 0):,}",
+                  f"- Unknown option suffixes skipped: {data.get('unsupported_option_suffix', 0):,}",
+                  f"- Unsupported patterns skipped: {data.get('unsupported', 0):,}",
+                  f"- Disabled by badfilter: {data.get('disabled_by_badfilter', 0):,}",
+                  f"- Output size: {data.get('output_bytes', 0):,} bytes",
+                  f"- MITM hostname scope: {data.get('mitm_hostname_scope', 'n/a')}",
+                  f"- Source SHA-256: {data.get('source_sha256', 'n/a')}",
+                  "",
+              ]
+          summary += [
+              "Strict semantic subset: context-modified rules are skipped, not widened. "
+              "Context-free exceptions are encoded as AND/NOT conditions within the blocking rule. "
+              "Context-dependent exceptions that cannot be represented force possibly overlapping "
+              "blocks to be skipped. No exception is converted to DIRECT. Review the compiler diagnostics; unsupported request-context semantics are skipped or fail closed."
+          ]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as output:
+              output.write("\n".join(summary) + "\n")
+          PY
+          fi
+
+      - name: Upload generated modules and report
+        uses: actions/upload-artifact@v4
+        with:
+          name: flclash-mitm-modules
+          path: |
+            adblock_mitm_full.txt
+            adblock_mitm_lite.txt
+            build-report.json
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+
+      - name: Commit generated modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- adblock_mitm_full.txt adblock_mitm_lite.txt
+          if git diff --cached --quiet; then
+            echo "Generated modules are unchanged."
+            exit 0
+          fi
+
+          git commit -m "Update FlClash MITM modules"
+
+          # A documentation or source-code commit may land while large files are
+          # being compiled. Rebase the generated-file commit onto the latest ref
+          # before pushing, and retry if another writer wins the race.
+          branch="$GITHUB_REF_NAME"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin "$branch"
+            git rebase "origin/$branch"
+            if git push origin "HEAD:refs/heads/$branch"; then
+              exit 0
+            fi
+            echo "Push race detected (attempt $attempt/5); retrying."
+            sleep "$((attempt * 3))"
+          done
+
+          echo "Unable to push generated modules after 5 attempts." >&2
+          exit 1
