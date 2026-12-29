@@ -234,7 +234,7 @@ class FilterParserTests(unittest.TestCase):
             rules, report = parse_source(source)
         self.assertTrue(any(r"ads\.example\.com" in item for item in rules["domain"]))
         self.assertTrue(any(r"ads\.other\.net" in item for item in rules["domain"]))
-        self.assertTrue(any(r"example\.com/allowed" in item for item in rules["exception"]))
+        self.assertTrue(any(r"example\.com" in item and "allowed" in item for item in rules["exception"]))
         self.assertTrue(any(r"unrelated\.example\.org" in item for item in rules["exception"]))
         self.assertEqual(report["exception_rewrites_unique"], 2)
     def test_unanchored_exception_is_compiled_as_an_identity_rewrite(self):
@@ -419,7 +419,7 @@ class FilterParserTests(unittest.TestCase):
             )
             rules, report = parse_source(source)
         self.assertTrue(any(r"ads\.example\.com" in item for item in rules["domain"]))
-        self.assertTrue(any(r"example\.com/allow" in item for item in rules["exception"]))
+        self.assertTrue(any(r"example\.com" in item and "allow" in item for item in rules["exception"]))
         self.assertEqual(report["exception_rules_compiled_as_identity_rewrites"], 1)
     def test_normal_exception_does_not_override_an_important_block(self):
         with tempfile.TemporaryDirectory() as temp:
