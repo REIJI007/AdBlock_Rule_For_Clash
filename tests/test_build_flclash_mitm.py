@@ -127,13 +127,13 @@ class FilterParserTests(unittest.TestCase):
                 self.assertIsNone(result)
                 self.assertEqual(stats["context_modifier_rules_skipped"], 1)
 
-    def test_all_modifier_is_not_dropped_as_if_it_were_a_noop(self):
-        for modifier in ("all", "~all"):
-            with self.subTest(modifier=modifier):
-                result, stats = self.classify("||ads.example.com^$" + modifier)
-                self.assertIsNone(result)
-                self.assertEqual(stats["context_modifier_rules_skipped"], 1)
-
+    def test_all_modifier_is_a_noop_but_negated_all_is_skipped(self):
+        result, stats = self.classify("||ads.example.com^$all")
+        self.assertEqual(result, ("domain", "ads.example.com", False))
+        self.assertEqual(stats.get("context_modifier_rules_skipped", 0), 0)
+        result, stats = self.classify("||ads.example.com^$~all")
+        self.assertIsNone(result)
+        self.assertEqual(stats["context_modifier_rules_skipped"], 1)
     def test_negated_or_invalid_method_modifier_is_skipped(self):
         for modifier in ("~method=POST", "method=bad method"):
             with self.subTest(modifier=modifier):
@@ -196,14 +196,11 @@ class FilterParserTests(unittest.TestCase):
                 encoding="utf-8",
             )
             rules, report = parse_source(source)
-        self.assertIn("DOMAIN-SUFFIX,kept.example.com", rules["domain"])
-        self.assertNotIn("disabled.example.com", rules["domain"])
-        self.assertNotIn("script.example.com", rules["domain"])
+        self.assertTrue(any(r"kept\.example\.com" in item for item in rules["domain"]))
+        self.assertFalse(any(r"disabled\.example\.com" in item for item in rules["domain"]))
         self.assertTrue(any(r"script\.example\.com" in item for item in rules["request_head"]))
         self.assertEqual(report["disabled_by_badfilter"], 2)
-        self.assertEqual(report.get("context_modifier_rules_skipped", 0), 0)
-
-    def test_exact_exception_suppresses_only_identical_non_important_filter(self):
+    def test_exact_exceptions_use_identity_rewrites_and_preserve_priority(self):
         with tempfile.TemporaryDirectory() as temp:
             source = Path(temp) / "filters.txt"
             source.write_text(
@@ -216,16 +213,15 @@ class FilterParserTests(unittest.TestCase):
                 encoding="utf-8",
             )
             rules, report = parse_source(source)
-        self.assertNotIn("blocked.example.com", rules["domain"])
-        self.assertNotIn("context.example.com", rules["domain"])
-        self.assertNotIn("important.example.com", rules["important_domain"])
+        self.assertFalse(any(r"blocked\.example\.com" in item for item in rules["domain"]))
+        self.assertTrue(any(r"context\.example\.com" in item for item in rules["request_head"]))
+        self.assertFalse(any(r"important\.example\.com" in item for item in rules["important_domain"]))
+        self.assertGreaterEqual(len(rules["exception"]), 1)
+        self.assertGreaterEqual(len(rules["important_exception"]), 1)
         self.assertEqual(report["disabled_by_exact_exception"], 1)
         self.assertEqual(report["disabled_by_important_exception"], 1)
-        self.assertEqual(report.get("context_modifier_rules_skipped", 0), 0)
-        self.assertEqual(report["request_head_rules_skipped_due_to_exception_overlap"], 1)
         self.assertEqual(report["exact_exception_keys"], 3)
-
-    def test_partial_exception_overlap_suppresses_only_the_potentially_overlapping_block(self):
+    def test_path_scoped_exception_is_an_identity_rewrite_not_a_route_condition(self):
         with tempfile.TemporaryDirectory() as temp:
             source = Path(temp) / "filters.txt"
             source.write_text(
@@ -236,15 +232,12 @@ class FilterParserTests(unittest.TestCase):
                 encoding="utf-8",
             )
             rules, report = parse_source(source)
-        self.assertTrue(any(
-            entry.startswith("AND,((DOMAIN-SUFFIX,ads.example.com),")
-            for entry in rules["domain"]
-        ))
-        self.assertIn("DOMAIN-SUFFIX,ads.other.net", rules["domain"])
-        self.assertEqual(report["rules_rewritten_with_exceptions"], 1)
-        self.assertEqual(report.get("skipped_due_to_exception_overlap", 0), 0)
-
-    def test_unanchored_exception_is_compiled_as_a_url_condition(self):
+        self.assertTrue(any(r"ads\.example\.com" in item for item in rules["domain"]))
+        self.assertTrue(any(r"ads\.other\.net" in item for item in rules["domain"]))
+        self.assertTrue(any(r"example\.com/allowed" in item for item in rules["exception"]))
+        self.assertTrue(any(r"unrelated\.example\.org" in item for item in rules["exception"]))
+        self.assertEqual(report["exception_rewrites_unique"], 2)
+    def test_unanchored_exception_is_compiled_as_an_identity_rewrite(self):
         with tempfile.TemporaryDirectory() as temp:
             source = Path(temp) / "filters.txt"
             source.write_text(
@@ -253,13 +246,10 @@ class FilterParserTests(unittest.TestCase):
                 encoding="utf-8",
             )
             rules, report = parse_source(source)
-        generated = next(iter(rules["domain"]))
-        self.assertTrue(generated.startswith("AND,("))
-        self.assertIn("NOT,((URL-REGEX,", generated)
-        self.assertEqual(report["exception_rules_compiled_as_conditions"], 1)
-        self.assertEqual(report["rules_rewritten_with_exceptions"], 1)
-
-    def test_untranslatable_context_exception_drops_overlapping_blockers(self):
+        self.assertTrue(any(r"ads\.example\.com" in item for item in rules["domain"]))
+        self.assertTrue(any("generic-ad-regex" in item for item in rules["exception"]))
+        self.assertEqual(report["exception_rules_compiled_as_identity_rewrites"], 1)
+    def test_untranslatable_context_exception_is_ignored_without_dropping_blockers(self):
         with tempfile.TemporaryDirectory() as temp:
             source = Path(temp) / "filters.txt"
             source.write_text(
@@ -269,13 +259,10 @@ class FilterParserTests(unittest.TestCase):
                 encoding="utf-8",
             )
             rules, report = parse_source(source)
-        self.assertNotIn("DOMAIN-SUFFIX,ads.example.com", rules["domain"])
-        self.assertIn("DOMAIN-SUFFIX,ads.other.net", rules["domain"])
-        self.assertEqual(report["exception_rules_with_literal_host"], 1)
+        self.assertTrue(any(r"ads\.example\.com" in item for item in rules["domain"]))
+        self.assertTrue(any(r"ads\.other\.net" in item for item in rules["domain"]))
         self.assertEqual(report["exceptions_ignored_untranslatable"], 1)
-        self.assertEqual(report["skipped_due_to_untranslatable_exception_overlap"], 1)
-
-    def test_method_filter_is_skipped_when_an_exception_may_overlap(self):
+    def test_method_filter_survives_when_exception_is_translated(self):
         with tempfile.TemporaryDirectory() as temp:
             source = Path(temp) / "filters.txt"
             source.write_text(
@@ -284,10 +271,10 @@ class FilterParserTests(unittest.TestCase):
                 encoding="utf-8",
             )
             rules, report = parse_source(source)
-        self.assertEqual(rules["method"], set())
-        self.assertEqual(report["method_conditioned_rules_skipped_due_to_exception_overlap"], 1)
-
-    def test_disjoint_resource_type_exception_does_not_drop_blocker(self):
+        self.assertEqual(len(rules["method"]), 1)
+        self.assertEqual(len(rules["exception"]), 1)
+        self.assertEqual(report["method_conditioned_rules_skipped_due_to_exception_overlap"], 0)
+    def test_disjoint_resource_type_exception_is_kept_ahead_of_blocker(self):
         with tempfile.TemporaryDirectory() as temp:
             source = Path(temp) / "filters.txt"
             source.write_text(
@@ -297,9 +284,9 @@ class FilterParserTests(unittest.TestCase):
             )
             rules, report = parse_source(source)
         self.assertEqual(len(rules["request_head"]), 1)
+        self.assertEqual(len(rules["exception"]), 1)
         self.assertEqual(report["request_head_rules_skipped_due_to_exception_overlap"], 0)
-
-    def test_unemittable_but_disjoint_resource_type_exception_keeps_blocker(self):
+    def test_untranslatable_resource_type_exception_is_ignored(self):
         with tempfile.TemporaryDirectory() as temp:
             source = Path(temp) / "filters.txt"
             source.write_text(
@@ -309,9 +296,9 @@ class FilterParserTests(unittest.TestCase):
             )
             rules, report = parse_source(source)
         self.assertEqual(len(rules["request_head"]), 1)
-        self.assertEqual(report["request_head_rules_skipped_due_to_exception_overlap"], 0)
-
-    def test_disjoint_path_prefix_exception_does_not_drop_typed_blocker(self):
+        self.assertEqual(len(rules["exception"]), 0)
+        self.assertEqual(report["exceptions_ignored_untranslatable"], 1)
+    def test_disjoint_path_exception_is_kept_ahead_of_typed_blocker(self):
         with tempfile.TemporaryDirectory() as temp:
             source = Path(temp) / "filters.txt"
             source.write_text(
@@ -321,9 +308,9 @@ class FilterParserTests(unittest.TestCase):
             )
             rules, report = parse_source(source)
         self.assertEqual(len(rules["request_head"]), 1)
-        self.assertEqual(report["request_head_rules_skipped_due_to_exception_overlap"], 0)
-
-    def test_overlapping_path_prefix_exception_still_drops_typed_blocker(self):
+        self.assertEqual(len(rules["exception"]), 1)
+        self.assertEqual(report["exceptions_ignored_untranslatable"], 0)
+    def test_overlapping_path_exception_is_kept_ahead_of_typed_blocker(self):
         with tempfile.TemporaryDirectory() as temp:
             source = Path(temp) / "filters.txt"
             source.write_text(
@@ -332,10 +319,9 @@ class FilterParserTests(unittest.TestCase):
                 encoding="utf-8",
             )
             rules, report = parse_source(source)
-        self.assertEqual(rules["request_head"], set())
-        self.assertEqual(report["request_head_rules_skipped_due_to_exception_overlap"], 1)
-
-    def test_disjoint_path_prefix_exception_does_not_drop_plain_blocker(self):
+        self.assertEqual(len(rules["request_head"]), 1)
+        self.assertEqual(len(rules["exception"]), 1)
+    def test_disjoint_path_exception_does_not_drop_plain_blocker(self):
         with tempfile.TemporaryDirectory() as temp:
             source = Path(temp) / "filters.txt"
             source.write_text(
@@ -344,10 +330,9 @@ class FilterParserTests(unittest.TestCase):
                 encoding="utf-8",
             )
             rules, report = parse_source(source)
-        self.assertTrue(any("ads\\.example\\.com/ads" in item for item in rules["url"]))
-        self.assertEqual(report.get("skipped_due_to_untranslatable_exception_overlap", 0), 0)
-
-    def test_same_resource_type_exception_drops_blocker_instead_of_overblocking(self):
+        self.assertTrue(any(r"ads\.example\.com/ads" in item for item in rules["url"]))
+        self.assertEqual(report["exceptions_ignored_untranslatable"], 1)
+    def test_same_resource_type_exception_precedes_typed_blocker(self):
         with tempfile.TemporaryDirectory() as temp:
             source = Path(temp) / "filters.txt"
             source.write_text(
@@ -356,10 +341,10 @@ class FilterParserTests(unittest.TestCase):
                 encoding="utf-8",
             )
             rules, report = parse_source(source)
-        self.assertEqual(rules["request_head"], set())
-        self.assertEqual(report["request_head_rules_skipped_due_to_exception_overlap"], 1)
-
-    def test_document_exception_remains_page_wide(self):
+        self.assertEqual(len(rules["request_head"]), 1)
+        self.assertEqual(len(rules["exception"]), 1)
+        self.assertEqual(report["exceptions_ignored_untranslatable"], 0)
+    def test_document_exception_is_ignored_not_narrowed_to_document_fetch_dest(self):
         with tempfile.TemporaryDirectory() as temp:
             source = Path(temp) / "filters.txt"
             source.write_text(
@@ -368,11 +353,10 @@ class FilterParserTests(unittest.TestCase):
                 encoding="utf-8",
             )
             rules, report = parse_source(source)
-        self.assertEqual(rules["request_head"], set())
-        self.assertEqual(report["request_head_rules_skipped_due_to_exception_overlap"], 1)
-
-    def test_wildcarded_exception_host_is_treated_as_unbounded(self):
-        self.assertIsNone(literal_host_anchor("||example.com*$script"))
+        self.assertEqual(len(rules["request_head"]), 1)
+        self.assertEqual(len(rules["exception"]), 0)
+        self.assertEqual(report["document_exception_rules_ignored"], 1)
+    def test_wildcarded_exception_is_compiled_when_its_predicate_is_supported(self):
         with tempfile.TemporaryDirectory() as temp:
             source = Path(temp) / "filters.txt"
             source.write_text(
@@ -381,9 +365,9 @@ class FilterParserTests(unittest.TestCase):
                 encoding="utf-8",
             )
             rules, report = parse_source(source)
-        self.assertEqual(rules["request_head"], set())
-        self.assertEqual(report["request_head_rules_skipped_due_to_exception_overlap"], 1)
-
+        self.assertEqual(len(rules["request_head"]), 1)
+        self.assertEqual(len(rules["exception"]), 1)
+        self.assertEqual(report["exceptions_ignored_untranslatable"], 0)
     def test_context_conditions_are_never_widened_into_unconditional_rules(self):
         for modifier in ("domain=publisher.example", "third-party", "~image", "xmlhttprequest"):
             with self.subTest(modifier=modifier):
@@ -391,7 +375,7 @@ class FilterParserTests(unittest.TestCase):
                 self.assertIsNone(result)
                 self.assertEqual(stats["context_modifier_rules_skipped"], 1)
 
-    def test_hostless_block_regex_subtracts_host_scoped_safe_exceptions(self):
+    def test_hostless_block_regex_and_host_scoped_exception_are_separate_mitm_rules(self):
         with tempfile.TemporaryDirectory() as temp:
             source = Path(temp) / "filters.txt"
             source.write_text(
@@ -400,12 +384,9 @@ class FilterParserTests(unittest.TestCase):
                 encoding="utf-8",
             )
             rules, report = parse_source(source)
-        generated = next(iter(rules["url"]))
-        self.assertTrue(generated.startswith("AND,("))
-        self.assertIn("(NOT,((DOMAIN-SUFFIX,example.com)))", generated)
-        self.assertEqual(report["rules_rewritten_with_exceptions"], 1)
-
-    def test_large_exception_sets_do_not_expand_into_multi_gigabyte_rules(self):
+        self.assertTrue(any("generic-ad-pattern" in item for item in rules["url"]))
+        self.assertEqual(len(rules["exception"]), 1)
+    def test_large_exception_sets_are_linear_identity_rewrites(self):
         with tempfile.TemporaryDirectory() as temp:
             source = Path(temp) / "filters.txt"
             exceptions = "".join(
@@ -421,20 +402,14 @@ class FilterParserTests(unittest.TestCase):
                 encoding="utf-8",
             )
             rules, report = parse_source(source)
-
-        # Overlapping host-scoped rules are skipped rather than expanded into
-        # enormous logical expressions; unrelated host-anchored rules survive.
-        self.assertNotIn("DOMAIN-SUFFIX,ads.example.com", rules["domain"])
-        self.assertIn("DOMAIN-SUFFIX,safe.other.net", rules["domain"])
-        self.assertEqual(report["skipped_due_to_exception_overlap"], 1)
-        self.assertEqual(report["skipped_due_to_unbounded_block_with_exceptions"], 2)
-        self.assertEqual(report["rules_rewritten_with_exceptions"], 0)
+        self.assertTrue(any(r"ads\.example\.com" in item for item in rules["domain"]))
+        self.assertTrue(any(r"safe\.other\.net" in item for item in rules["domain"]))
+        self.assertEqual(len(rules["exception"]), 100)
         self.assertLess(
             sum(len(rule) for bucket in rules.values() for rule in bucket),
-            1000,
+            30000,
         )
-
-    def test_context_free_exception_is_encoded_as_a_logical_not_condition(self):
+    def test_context_free_exception_is_an_identity_url_rewrite(self):
         with tempfile.TemporaryDirectory() as temp:
             source = Path(temp) / "filters.txt"
             source.write_text(
@@ -443,12 +418,9 @@ class FilterParserTests(unittest.TestCase):
                 encoding="utf-8",
             )
             rules, report = parse_source(source)
-        generated = next(iter(rules["domain"]))
-        self.assertTrue(generated.startswith("AND,("))
-        self.assertIn("(DOMAIN-SUFFIX,ads.example.com)", generated)
-        self.assertIn("(NOT,((URL-REGEX,", generated)
-        self.assertEqual(report["rules_rewritten_with_exceptions"], 1)
-
+        self.assertTrue(any(r"ads\.example\.com" in item for item in rules["domain"]))
+        self.assertTrue(any(r"example\.com/allow" in item for item in rules["exception"]))
+        self.assertEqual(report["exception_rules_compiled_as_identity_rewrites"], 1)
     def test_normal_exception_does_not_override_an_important_block(self):
         with tempfile.TemporaryDirectory() as temp:
             source = Path(temp) / "filters.txt"
@@ -458,9 +430,9 @@ class FilterParserTests(unittest.TestCase):
                 encoding="utf-8",
             )
             rules, report = parse_source(source)
-        self.assertIn("DOMAIN-SUFFIX,ads.example.com", rules["important_domain"])
+        self.assertTrue(any(r"ads\.example\.com" in item for item in rules["important_domain"]))
         self.assertEqual(report.get("disabled_by_important_exception", 0), 0)
-
+        self.assertEqual(len(rules["exception"]), 1)
     def test_document_exception_is_ignored_without_poisoning_supported_blocks(self):
         with tempfile.TemporaryDirectory() as temp:
             source = Path(temp) / "filters.txt"
@@ -472,24 +444,25 @@ class FilterParserTests(unittest.TestCase):
                 encoding="utf-8",
             )
             rules, report = parse_source(source)
-        self.assertIn("DOMAIN-SUFFIX,ads.example.net", rules["important_domain"])
-        self.assertIn("DOMAIN-SUFFIX,ads.other.net", rules["domain"])
-        # Do not weaken $document into a destination-host exception.
-        self.assertNotIn("DOMAIN-SUFFIX,publisher.example.com", rules["domain"])
+        self.assertTrue(any(r"ads\.example\.net" in item for item in rules["important_domain"]))
+        self.assertTrue(any(r"ads\.other\.net" in item for item in rules["domain"]))
+        self.assertTrue(any(r"publisher\.example\.com" in item for item in rules["domain"]))
         self.assertEqual(report["document_exception_rules"], 1)
         self.assertEqual(report["document_exception_rules_ignored"], 1)
         self.assertEqual(report["exceptions_ignored_untranslatable"], 1)
-        self.assertEqual(report["skipped_due_to_untranslatable_exception_overlap"], 1)
-
-    def test_writer_serializes_compiled_conditions_once(self):
+    def test_writer_serializes_all_network_filters_in_mitm_url_rewrite(self):
         with tempfile.TemporaryDirectory() as temp:
             output = Path(temp) / "compiled.txt"
             rules = {
+                "important_exception": set(),
+                "exception": {r"(?i)^https?://allow\.example\.com(?:[/?#]|$)" + "\t" + ""},
                 "important_domain": set(),
                 "important_url": set(),
-                "domain": {"DOMAIN-SUFFIX,ads.example.com"},
-                "url": {'URL-REGEX,"(?i)ad{1,3}script"'},
+                "domain": {r"(?i)^https?://(?:[^/?#]+\.)*ads\.example\.com(?:[^A-Za-z0-9_.%-]|$)"},
+                "url": {r"(?i)ad{1,3}script"},
+                "important_method": set(),
                 "method": {r"(?i)^https?://ads\.example/" + "\t" + "POST"},
+                "important_request_head": set(),
                 "request_head": {
                     r"(?i)^https?://ads\.example/" + "\t" + r"(?im)^Sec-Fetch-Dest:[ \t]*(?:script)\r?$"
                 },
@@ -504,20 +477,28 @@ class FilterParserTests(unittest.TestCase):
                 {},
             )
             content = output.read_text(encoding="utf-8")
-        self.assertIn("DOMAIN-SUFFIX,ads.example.com,REJECT", content)
-        self.assertIn('URL-REGEX,"(?i)ad{1,3}script",REJECT', content)
-        self.assertNotIn("DOMAIN-SUFFIX,DOMAIN-SUFFIX", content)
-        self.assertNotIn('URL-REGEX,"URL-REGEX,', content)
+        self.assertIn("[URL Rewrite]", content)
+        self.assertNotIn("\n[Rule]\n", content)
+        self.assertIn(
+            r'"(?i)^https?://(?:[^/?#]+\.)*ads\.example\.com(?:[^A-Za-z0-9_.%-]|$)" reject',
+            content,
+        )
+        self.assertIn(
+            r'"(?i)ad{1,3}script" reject',
+            content,
+        )
         self.assertIn(
             r'"(?i)^https?://ads\.example/" "(?i)^(?:POST)\s" url-and-header reject',
             content,
         )
-
         self.assertIn(
             r'"(?i)^https?://ads\.example/" "(?im)^Sec-Fetch-Dest:[ \t]*(?:script)\r?$" url-and-header reject',
             content,
         )
-
+        self.assertIn(
+            r'"(?i)^https?://allow\.example\.com(?:[/?#]|$)" "$0"',
+            content,
+        )
     def test_zero_rule_build_is_rejected_instead_of_publishing_empty_module(self):
         with self.assertRaisesRegex(RuntimeError, "zero effective blocking rules"):
             validate_compilation_yield(
