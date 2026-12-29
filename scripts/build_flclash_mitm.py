@@ -805,18 +805,18 @@ def write_module(
                 # Conditions are fully serialized by the compiler. URL-REGEX
                 # payloads are quoted, and logical rules retain their structure.
                 stream.write(f"{value},REJECT\n")
-        if rules["method"]:
+        if rules.get("method"):
             stream.write("\n[URL Rewrite]\n")
             for value in sorted(rules["method"], key=str.casefold):
                 expression, method = value.rsplit("\t", 1)
                 if not re.fullmatch(r"[!#$%&'*+.^_`|~0-9A-Za-z-]+", method):
                     raise RuntimeError(f"Unexpected HTTP method token: {method!r}")
-                # Concord matches the decrypted request head as well as its URL.
-                # This preserves ABP's positive, single-method modifier exactly.
+                # Concord's parser expects: URL pattern, request-head pattern,
+                # the url-and-header marker, then the action.
                 head_pattern = "^" + re.escape(method) + r"\s"
                 stream.write(
-                    f'{quote_module_field(expression)} url-and-header '
-                    f'{quote_module_field(head_pattern)} reject\n'
+                    f'{quote_module_field(expression)} '
+                    f'{quote_module_field(head_pattern)} url-and-header reject\n'
                 )
         stream.write("\n[MITM]\n")
         stream.write("hostname = %INSERT% *\n")
