@@ -96,10 +96,14 @@ jobs:
                   f"- Upstream declared rules: {data.get('declared_rules', 0):,}",
                   f"- Unique domain rules: {data.get('domain_unique', 0):,}",
                   f"- Unique URL-REGEX rules: {data.get('url_regex_unique', 0):,}",
+                  f"- Exact method-conditioned URL Rewrite rules: {data.get('method_unique', 0):,}",
                   f"- Exception filters read: {data.get('exceptions', 0):,}",
                   f"- Document-level exceptions ignored: {data.get('document_exception_rules_ignored', 0):,}",
                   f"- Untranslatable exceptions ignored: {data.get('exceptions_ignored_untranslatable', 0):,}",
                   f"- Rules skipped for context modifiers: {data.get('context_modifier_rules_skipped', 0):,}",
+                  f"- Rules skipped due to untranslatable overlapping exceptions: {data.get('skipped_due_to_untranslatable_exception_overlap', 0):,}",
+                  f"- Method rules skipped due to overlapping exceptions: {data.get('method_conditioned_rules_skipped_due_to_exception_overlap', 0):,}",
+                  f"- Unsupported method modifiers skipped: {data.get('unsupported_method_modifier', 0):,}",
                   f"- Hostless blocking filters skipped due to large exception sets: {data.get('skipped_due_to_unbounded_block_with_exceptions', 0):,}",
                   f"- Blocking filters skipped due to large overlapping exception sets: {data.get('skipped_due_to_exception_overlap', 0):,}",
                   f"- Unsupported patterns skipped: {data.get('unsupported', 0):,}",
@@ -108,9 +112,10 @@ jobs:
                   "",
               ]
           summary += [
-              "Exact supported subset only: context-dependent or unparseable exceptions are ignored, "
-              "and blocking filters with unsupported request-context modifiers are skipped. "
-              "Full upstream parity is not claimed for those omitted semantics."
+              "Only predicates the target can reproduce exactly are emitted. Single positive "
+              "$method values use Concord's URL Rewrite request-head matcher; blockers that may "
+              "overlap an untranslatable exception are omitted. Browser page/party/resource context "
+              "and cosmetic rules are skipped rather than approximated."
           ]
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as output:
               output.write("\n".join(summary) + "\n")
