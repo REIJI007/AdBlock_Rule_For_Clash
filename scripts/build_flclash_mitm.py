@@ -1011,20 +1011,23 @@ def write_module(
                 # Conditions are fully serialized by the compiler. URL-REGEX
                 # payloads are quoted, and logical rules retain their structure.
                 stream.write(f"{value},REJECT\n")
-        if rules.get("method"):
+        if rules.get("method") or rules.get("request_head"):
             stream.write("\n[URL Rewrite]\n")
-            for value in sorted(rules["method"], key=str.casefold):
+            for value in sorted(rules.get("method", set()), key=str.casefold):
                 expression, method = value.rsplit("\t", 1)
                 methods = method.split("|")
                 if not methods or any(
-                    not re.fullmatch(r"[!#$%&'*+.^_`~0-9A-Za-z-]+", token)
+                    not re.fullmatch(r"[!#$%&'*+.^_\x60~0-9A-Za-z-]+", token)
                     for token in methods
                 ):
                     raise RuntimeError(f"Unexpected HTTP method token: {method!r}")
-                # Concord's parser expects: URL pattern, request-head pattern,
-                # the url-and-header marker, then the action.
-                alternatives = "|".join(re.escape(token) for token in methods)
-                head_pattern = "^(?:" + alternatives + r")\s"
+                head_pattern = request_head_pattern(frozenset(methods), None)
+                stream.write(
+                    f'{quote_module_field(expression)} '
+                    f'{quote_module_field(head_pattern)} url-and-header reject\n'
+                )
+            for value in sorted(rules.get("request_head", set()), key=str.casefold):
+                expression, head_pattern = value.split("\t", 1)
                 stream.write(
                     f'{quote_module_field(expression)} '
                     f'{quote_module_field(head_pattern)} url-and-header reject\n'
