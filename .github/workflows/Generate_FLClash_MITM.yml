@@ -97,6 +97,10 @@ jobs:
                   f"- Unique domain rules: {data.get('domain_unique', 0):,}",
                   f"- Unique URL-REGEX rules: {data.get('url_regex_unique', 0):,}",
                   f"- Exact method-conditioned URL Rewrite rules: {data.get('method_unique', 0):,}",
+                  f"- Exact resource-type/method request-head rules: {data.get('request_head_unique', 0):,}",
+                  f"- Resource-type-conditioned filters translated: {data.get('resource_type_conditioned_rules_translated', 0):,}",
+                  f"- Method plus resource-type filters translated: {data.get('method_and_type_conditioned_rules', 0):,}",
+                  f"- Request-head rules omitted due to overlapping exceptions: {data.get('request_head_rules_skipped_due_to_exception_overlap', 0):,}",
                   f"- Exception filters read: {data.get('exceptions', 0):,}",
                   f"- Document-level exceptions ignored: {data.get('document_exception_rules_ignored', 0):,}",
                   f"- Untranslatable exceptions ignored: {data.get('exceptions_ignored_untranslatable', 0):,}",
@@ -112,10 +116,10 @@ jobs:
                   "",
               ]
           summary += [
-              "Only predicates the target can reproduce exactly are emitted. Single positive "
-              "$method values use Concord's URL Rewrite request-head matcher; blockers that may "
-              "overlap an untranslatable exception are omitted. Browser page/party/resource context "
-              "and cosmetic rules are skipped rather than approximated."
+              "Only predicates the target can reproduce exactly are emitted. Supported resource "
+              "types use Sec-Fetch-Dest in Concord's decrypted request-head matcher, optionally "
+              "combined with HTTP method. Page initiator/party conditions, unsupported request "
+              "types, response-header filters and cosmetic rules are skipped rather than approximated."
           ]
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as output:
               output.write("\n".join(summary) + "\n")
