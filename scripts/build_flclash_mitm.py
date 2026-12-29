@@ -53,6 +53,9 @@ DOMAIN_ONLY_RE = re.compile(r"^\|\|([A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?)\
 HOST_ANCHOR_RE = re.compile(r"^([A-Za-z0-9*._-]+)(.*)$")
 OPTION_ATOM_RE = re.compile(r"^~?[A-Za-z0-9][A-Za-z0-9_-]*(?:=[^,$]*)?$")
 
+# Bound generated logical-rule size when exceptions overlap a blocking filter.
+MAX_EXCEPTION_CONDITIONS_PER_BLOCK = 64
+
 
 def option_key(option: str) -> str:
     key = option.split("=", 1)[0].strip().lower()
@@ -587,10 +590,24 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
 
         host = literal_host_anchor(source_pattern)
         active_safe_index = important_safe_index if important else safe_index
-        exclusions = (
-            conditions_for_host(host, active_safe_index)
-            if host else all_conditions(active_safe_index)
-        )
+        exception_root, global_conditions = active_safe_index
+        if host is None:
+            # An unanchored URL pattern can overlap every exception host. Expanding
+            # a large exception set into every such rule causes multiplicative
+            # output growth (multi-gigabyte modules). Keep exact translation for
+            # small sets; otherwise omit this blocker rather than widening it.
+            possible_exclusion_count = len(exception_root["subtree"]) + len(global_conditions)
+            if possible_exclusion_count > MAX_EXCEPTION_CONDITIONS_PER_BLOCK:
+                stats["skipped_due_to_unbounded_block_with_exceptions"] += 1
+                return
+            exclusions = all_conditions(active_safe_index)
+        else:
+            exclusions = conditions_for_host(host, active_safe_index)
+            if len(exclusions) > MAX_EXCEPTION_CONDITIONS_PER_BLOCK:
+                # A broad host anchor can overlap a very large exception subtree.
+                # Skipping this one blocker bounds both output size and semantics.
+                stats["skipped_due_to_exception_overlap"] += 1
+                return
         if kind == "domain":
             blocking_condition = f"DOMAIN-SUFFIX,{value}"
         else:
