@@ -469,7 +469,11 @@ def classify_rule(line: str, stats: Counter[str]) -> tuple[str, str, bool] | Non
         if (
             len(method_options) != 1
             or option.strip().startswith("~")
-            or not re.fullmatch(r"[!#$%&'*+.^_`|~0-9A-Za-z-]+", method)
+            or not method
+            or any(
+                not re.fullmatch(r"[!#$%&'*+.^_`~0-9A-Za-z-]+", token)
+                for token in method.split("|")
+            )
         ):
             stats["unsupported_method_modifier"] += 1
             return None
@@ -496,11 +500,10 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
     disabled = collect_badfilters(path)
     exceptions = collect_exceptions(path, disabled)
 
-    # Only emit exception filters whose semantics can be expressed exactly by
-    # this destination-URL rule target. Context-dependent or unparseable
-    # exceptions (including $document) are ignored: they must not be narrowed
-    # to destination-host allow rules or treated as global conflicts that erase
-    # otherwise-supported blocking rules.
+    # Context-free exceptions can be subtracted as native URL conditions.
+    # Context-dependent or unparseable exceptions are not guessed; blockers
+    # with a possibly overlapping destination host are omitted to avoid
+    # over-blocking where an ABP exception may apply.
     safe_entries: list[tuple[str | None, str]] = []
     important_safe_entries: list[tuple[str | None, str]] = []
     unsafe_exception_hosts: list[str | None] = []
@@ -745,7 +748,7 @@ def validate_compilation_yield(variant: str, report: dict[str, int | str]) -> No
         raise RuntimeError(
             f"{variant} compilation produced zero effective blocking rules. "
             f"The source contains {document_exceptions:,} document-level exceptions; "
-            "the current rule-only compiler cannot evaluate page initiators exactly. "
+            "the current module format cannot evaluate browser page initiators exactly. "
             "Refusing to overwrite the last known module with an empty one."
         )
 
@@ -809,11 +812,16 @@ def write_module(
             stream.write("\n[URL Rewrite]\n")
             for value in sorted(rules["method"], key=str.casefold):
                 expression, method = value.rsplit("\t", 1)
-                if not re.fullmatch(r"[!#$%&'*+.^_`|~0-9A-Za-z-]+", method):
+                methods = method.split("|")
+                if not methods or any(
+                    not re.fullmatch(r"[!#$%&'*+.^_`~0-9A-Za-z-]+", token)
+                    for token in methods
+                ):
                     raise RuntimeError(f"Unexpected HTTP method token: {method!r}")
                 # Concord's parser expects: URL pattern, request-head pattern,
                 # the url-and-header marker, then the action.
-                head_pattern = "^" + re.escape(method) + r"\s"
+                alternatives = "|".join(re.escape(token) for token in methods)
+                head_pattern = "^(?:" + alternatives + r")\s"
                 stream.write(
                     f'{quote_module_field(expression)} '
                     f'{quote_module_field(head_pattern)} url-and-header reject\n'
