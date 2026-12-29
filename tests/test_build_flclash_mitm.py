@@ -299,6 +299,18 @@ class FilterParserTests(unittest.TestCase):
         self.assertEqual(len(rules["request_head"]), 1)
         self.assertEqual(report["request_head_rules_skipped_due_to_exception_overlap"], 0)
 
+    def test_unemittable_but_disjoint_resource_type_exception_keeps_blocker(self):
+        with tempfile.TemporaryDirectory() as temp:
+            source = Path(temp) / "filters.txt"
+            source.write_text(
+                "||ads.example.com^$script\n"
+                "@@||ads.example.com^$xmlhttprequest\n",
+                encoding="utf-8",
+            )
+            rules, report = parse_source(source)
+        self.assertEqual(len(rules["request_head"]), 1)
+        self.assertEqual(report["request_head_rules_skipped_due_to_exception_overlap"], 0)
+
     def test_same_resource_type_exception_drops_blocker_instead_of_overblocking(self):
         with tempfile.TemporaryDirectory() as temp:
             source = Path(temp) / "filters.txt"
