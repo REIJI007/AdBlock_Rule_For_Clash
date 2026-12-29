@@ -257,8 +257,8 @@ def request_head_pattern(
         destination_condition = r"Sec-Fetch-Dest:[ \t]*(?:" + alternatives + r")"
 
     if method_prefix and destination_condition:
-        # The header may be followed by other fields; match its CRLF terminator.
-        return "(?is)" + method_prefix + r"[\s\S]*?\r\n" + destination_condition + r"(?:\r\n|$)"
+        # Search all following request-header lines: Host may precede Fetch Metadata.
+        return "(?ism)" + method_prefix + r"[\s\S]*?^" + destination_condition + r"(?:\r?$)"
     if method_prefix:
         return "(?i)" + method_prefix
     if destination_condition:
