@@ -444,21 +444,40 @@ def classify_rule(line: str, stats: Counter[str]) -> tuple[str, str, bool] | Non
         return None
 
     important = "important" in option_names
-    context_options = [option for option in options if option_key(option) not in SAFE_OPTIONS]
+    method_options = [option for option in options if option_key(option) == "method"]
+    context_options = [
+        option for option in options
+        if option_key(option) not in SAFE_OPTIONS and option_key(option) != "method"
+    ]
     if context_options:
-        # This compiler revision has not yet emitted the required HTTP request/
-        # response scripts for these options. Important distinction: URL-REGEX
-        # sees the full decrypted URL; a type=rule script sees URL/hostname/UA,
-        # while type=http-request can also see method and headers. Browser-native
-        # initiator and resource-type metadata are not guaranteed by those APIs.
-        # Keep the whole rule out until its exact predicate and precedence are
-        # implemented; never widen it into an unconditional block.
+        # Browser/document context, resource type and party modifiers are not
+        # inferred from Referer or other optional headers. Without the browser's
+        # initiator metadata they cannot be translated equivalently.
         stats["context_modifier_rules_skipped"] += 1
         for option in context_options:
             stats[f"context_modifier_{option_key(option)}_skipped"] += 1
             if option.strip().startswith("~"):
                 stats["negated_context_modifier_rules_skipped"] += 1
         return None
+
+    if method_options:
+        # Concord's URL Rewrite engine can match both the full URL and the
+        # decrypted HTTP request line. A single positive method token is exact;
+        # negated, repeated or compound forms are deliberately skipped.
+        option = method_options[0]
+        method = option.split("=", 1)[1].strip()
+        if (
+            len(method_options) != 1
+            or option.strip().startswith("~")
+            or not re.fullmatch(r"[!#$%&'*+.^_`|~0-9A-Za-z-]+", method)
+        ):
+            stats["unsupported_method_modifier"] += 1
+            return None
+        expression = abp_to_regex(pattern, "match-case" in option_names)
+        if expression is None:
+            stats["unsupported"] += 1
+            return None
+        return "method", expression + "\t" + method, important
 
     domain_match = DOMAIN_ONLY_RE.fullmatch(pattern)
     if domain_match:
@@ -484,6 +503,10 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
     # otherwise-supported blocking rules.
     safe_entries: list[tuple[str | None, str]] = []
     important_safe_entries: list[tuple[str | None, str]] = []
+    unsafe_exception_hosts: list[str | None] = []
+    important_unsafe_exception_hosts: list[str | None] = []
+    all_exception_hosts: list[str | None] = []
+    important_all_exception_hosts: list[str | None] = []
     exception_keys: set[tuple[str, tuple[str, ...]]] = set()
     priority_exception_keys: set[tuple[str, tuple[str, ...]]] = set()
     exception_rules_with_condition = 0
@@ -493,7 +516,12 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
     important_exception_count = 0
 
     for pattern, options in exceptions:
+        host = literal_host_anchor(pattern) if options is not None else None
+        all_exception_hosts.append(host)
         if options is None:
+            important_all_exception_hosts.append(None)
+            unsafe_exception_hosts.append(None)
+            important_unsafe_exception_hosts.append(None)
             ignored_exception_count += 1
             continue
 
@@ -502,6 +530,8 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
         is_important = "important" in option_names
         has_context = any(name not in SAFE_OPTIONS for name in option_names)
 
+        if is_important:
+            important_all_exception_hosts.append(host)
         if is_document:
             document_exception_count += 1
         if is_important:
@@ -512,6 +542,9 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
         )
         if condition is None:
             ignored_exception_count += 1
+            unsafe_exception_hosts.append(host)
+            if is_important:
+                important_unsafe_exception_hosts.append(host)
             if is_document:
                 document_exception_ignored_count += 1
             continue
@@ -529,6 +562,14 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
 
     safe_index = build_condition_host_index(safe_entries)
     important_safe_index = build_condition_host_index(important_safe_entries)
+    unsafe_exception_index = build_exception_host_index(unsafe_exception_hosts)
+    important_unsafe_exception_index = build_exception_host_index(
+        important_unsafe_exception_hosts
+    )
+    all_exception_index = build_exception_host_index(all_exception_hosts)
+    important_all_exception_index = build_exception_host_index(
+        important_all_exception_hosts
+    )
 
     stats: Counter[str] = Counter()
     stats["exception_rules_unique"] = len(exceptions)
@@ -555,6 +596,9 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
         "skipped_due_to_unbounded_block_with_exceptions",
         "rules_rewritten_with_exceptions",
         "exception_conditions_applied",
+        "skipped_due_to_untranslatable_exception_overlap",
+        "method_conditioned_rules_translated",
+        "method_conditioned_rules_skipped_due_to_exception_overlap",
     ):
         stats.setdefault(counter_name, 0)
 
@@ -563,6 +607,7 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
         "important_url": set(),
         "domain": set(),
         "url": set(),
+        "method": set(),
     }
     metadata: dict[str, int | str] = {"generated": "", "declared_rules": 0}
 
@@ -586,6 +631,28 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
                 stats["disabled_by_important_exception"] += 1
             else:
                 stats["disabled_by_exact_exception"] += 1
+            return
+
+        # A blocker cannot safely survive an untranslatable exception that may
+        # overlap it. This avoids silently turning an ABP allow rule into an
+        # over-block. Important blockers only need to account for important
+        # exceptions, as in ABP precedence.
+        active_unsafe_index = (
+            important_unsafe_exception_index if important else unsafe_exception_index
+        )
+        if exception_may_overlap(source_pattern, active_unsafe_index):
+            stats["skipped_due_to_untranslatable_exception_overlap"] += 1
+            return
+
+        if kind == "method":
+            active_all_index = (
+                important_all_exception_index if important else all_exception_index
+            )
+            if exception_may_overlap(source_pattern, active_all_index):
+                stats["method_conditioned_rules_skipped_due_to_exception_overlap"] += 1
+                return
+            rules["method"].add(value)
+            stats["method_conditioned_rules_translated"] += 1
             return
 
         host = literal_host_anchor(source_pattern)
@@ -665,6 +732,7 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
     stats["supported_unique"] = supported
     stats["domain_unique"] = len(rules["domain"]) + len(rules["important_domain"])
     stats["url_regex_unique"] = len(rules["url"]) + len(rules["important_url"])
+    stats["method_unique"] = len(rules["method"])
     stats["strict_rule_count"] = supported
     return rules, {**metadata, **{key: int(value) for key, value in stats.items()}}
 
@@ -680,6 +748,11 @@ def validate_compilation_yield(variant: str, report: dict[str, int | str]) -> No
             "the current rule-only compiler cannot evaluate page initiators exactly. "
             "Refusing to overwrite the last known module with an empty one."
         )
+
+
+def quote_module_field(value: str) -> str:
+    """Quote one Surge module field without changing regex backslashes."""
+    return '"' + value.replace('"', r'\"') + '"'
 
 
 def write_module(
@@ -706,13 +779,14 @@ def write_module(
         stream.write(f"# Source SHA256: {source_sha256}\n")
         stream.write(f"# Translated unique domain rules: {report.get('domain_unique', 0)}\n")
         stream.write(f"# Translated unique URL-REGEX rules: {report.get('url_regex_unique', 0)}\n")
+        stream.write(f"# Translated unique method-conditioned URL Rewrite rules: {report.get('method_unique', 0)}\n")
         stream.write(
-            "# Conversion mode: exact supported subset; unsupported/context-dependent "
-            "exceptions are ignored, never approximated as destination-host rules.\n"
+            "# Conversion mode: exact supported subset. A filter with an overlapping "
+            "untranslatable exception is omitted rather than over-blocked.\n"
         )
         stream.write(
-            "# Note: ignored exceptions (including $document) cannot be enforced by this "
-            "rule-only target; exact upstream parity is limited to supported filters.\n"
+            "# Context-dependent page/party/resource modifiers and cosmetic filters are "
+            "omitted when FlClash cannot reproduce their ABP predicate exactly.\n"
         )
         stream.write(
             f"# Strict translated unique rules: {report.get('strict_rule_count', report.get('supported_unique', 0))}\n"
@@ -731,6 +805,19 @@ def write_module(
                 # Conditions are fully serialized by the compiler. URL-REGEX
                 # payloads are quoted, and logical rules retain their structure.
                 stream.write(f"{value},REJECT\n")
+        if rules["method"]:
+            stream.write("\n[URL Rewrite]\n")
+            for value in sorted(rules["method"], key=str.casefold):
+                expression, method = value.rsplit("\t", 1)
+                if not re.fullmatch(r"[!#$%&'*+.^_`|~0-9A-Za-z-]+", method):
+                    raise RuntimeError(f"Unexpected HTTP method token: {method!r}")
+                # Concord matches the decrypted request head as well as its URL.
+                # This preserves ABP's positive, single-method modifier exactly.
+                head_pattern = "^" + re.escape(method) + r"\s"
+                stream.write(
+                    f'{quote_module_field(expression)} url-and-header '
+                    f'{quote_module_field(head_pattern)} reject\n'
+                )
         stream.write("\n[MITM]\n")
         stream.write("hostname = %INSERT% *\n")
 
