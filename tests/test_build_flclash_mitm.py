@@ -208,8 +208,8 @@ class FilterParserTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             source = Path(temp) / "filters.txt"
             source.write_text(
-                "/generic-ad-pattern/\n"
-                "@@||example.com^\n",
+                "/generic-ad-pattern/\\n"
+                "@@||example.com^\\n",
                 encoding="utf-8",
             )
             rules, report = parse_source(source)
@@ -217,6 +217,35 @@ class FilterParserTests(unittest.TestCase):
         self.assertTrue(generated.startswith("AND,("))
         self.assertIn("(NOT,((DOMAIN-SUFFIX,example.com)))", generated)
         self.assertEqual(report["rules_rewritten_with_exceptions"], 1)
+
+    def test_large_exception_sets_do_not_expand_into_multi_gigabyte_rules(self):
+        with tempfile.TemporaryDirectory() as temp:
+            source = Path(temp) / "filters.txt"
+            exceptions = "".join(
+                f"@@||sub{index}.ads.example.com^\\n"
+                for index in range(100)
+            )
+            source.write_text(
+                "||ads.example.com^\\n"
+                "||safe.other.net^\\n"
+                "/generic-ad-pattern/\\n"
+                "/another-generic-pattern/\\n"
+                + exceptions,
+                encoding="utf-8",
+            )
+            rules, report = parse_source(source)
+
+        # Overlapping host-scoped rules are skipped rather than expanded into
+        # enormous logical expressions; unrelated host-anchored rules survive.
+        self.assertNotIn("DOMAIN-SUFFIX,ads.example.com", rules["domain"])
+        self.assertIn("DOMAIN-SUFFIX,safe.other.net", rules["domain"])
+        self.assertEqual(report["skipped_due_to_exception_overlap"], 1)
+        self.assertEqual(report["skipped_due_to_unbounded_block_with_exceptions"], 2)
+        self.assertEqual(report["rules_rewritten_with_exceptions"], 0)
+        self.assertLess(
+            sum(len(rule) for bucket in rules.values() for rule in bucket),
+            1000,
+        )
 
     def test_context_free_exception_is_encoded_as_a_logical_not_condition(self):
         with tempfile.TemporaryDirectory() as temp:
