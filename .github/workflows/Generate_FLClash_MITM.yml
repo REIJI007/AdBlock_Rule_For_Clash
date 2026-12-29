@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches:
+      - main
       - pr/flclash-mitm-generator
     paths:
       - scripts/build_flclash_mitm.py
@@ -41,7 +42,7 @@ jobs:
         run: python -m unittest discover -s tests -v
 
   build:
-    if: github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request'
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request' || github.event_name == 'push'
     strategy:
       fail-fast: false
       matrix:
@@ -141,7 +142,7 @@ jobs:
           retention-days: 1
 
   publish:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
     needs: build
     name: Commit generated modules
     runs-on: ubuntu-latest
