@@ -208,8 +208,8 @@ class FilterParserTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             source = Path(temp) / "filters.txt"
             source.write_text(
-                "/generic-ad-pattern/\\n"
-                "@@||example.com^\\n",
+                "/generic-ad-pattern/\n"
+                "@@||example.com^\n",
                 encoding="utf-8",
             )
             rules, report = parse_source(source)
@@ -222,14 +222,14 @@ class FilterParserTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             source = Path(temp) / "filters.txt"
             exceptions = "".join(
-                f"@@||sub{index}.ads.example.com^\\n"
+                f"@@||sub{index}.ads.example.com^\n"
                 for index in range(100)
             )
             source.write_text(
-                "||ads.example.com^\\n"
-                "||safe.other.net^\\n"
-                "/generic-ad-pattern/\\n"
-                "/another-generic-pattern/\\n"
+                "||ads.example.com^\n"
+                "||safe.other.net^\n"
+                "/generic-ad-pattern/\n"
+                "/another-generic-pattern/\n"
                 + exceptions,
                 encoding="utf-8",
             )
