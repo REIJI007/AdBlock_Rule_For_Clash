@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - pr/flclash-mitm-generator
+      - "**"
     paths:
       - scripts/build_flclash_mitm.py
       - tests/**
