@@ -10,10 +10,17 @@ from scripts.build_flclash_mitm import (
     parse_source,
     validate_compilation_yield,
     write_module,
+    SOURCES,
 )
 
 
 class FilterParserTests(unittest.TestCase):
+    def test_generated_module_filenames_use_txt_extension(self):
+        self.assertEqual(
+            [item[1] for item in SOURCES.values()],
+            ["adblock_mitm_full.txt", "adblock_mitm_lite.txt"],
+        )
+
     def classify(self, line):
         stats = Counter()
         result = classify_rule(line, stats)
@@ -253,7 +260,7 @@ class FilterParserTests(unittest.TestCase):
 
     def test_writer_serializes_compiled_conditions_once(self):
         with tempfile.TemporaryDirectory() as temp:
-            output = Path(temp) / "compiled.sgmodule"
+            output = Path(temp) / "compiled.txt"
             rules = {
                 "important_domain": set(),
                 "important_url": set(),
@@ -290,7 +297,7 @@ class FilterParserTests(unittest.TestCase):
 
     def test_module_prioritizes_mitm_for_all_hosts(self):
         with tempfile.TemporaryDirectory() as temp:
-            output = Path(temp) / "all_hosts.sgmodule"
+            output = Path(temp) / "all_hosts.txt"
             rules = {
                 "important_domain": set(),
                 "important_url": set(),
