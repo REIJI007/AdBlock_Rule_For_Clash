@@ -1,0 +1,863 @@
+#!/usr/bin/env python3
+"""Build FlClash-compatible Surge modules from the upstream ABP collections.
+
+The compiler keeps network filters that can be projected to routing rules.
+Browser-only cosmetics, allowlist exceptions and response transformations are
+reported rather than silently rewritten as unconditional REJECT rules.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import sys
+import time
+import urllib.request
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+SOURCES = {
+    "full": (
+        "https://raw.githubusercontent.com/REIJI007/Adblock-Rule-Collection/main/ADBLOCK_RULE_COLLECTION.txt",
+        "adblock_mitm_full.sgmodule",
+        "AdBlock Rule Collection Full",
+    ),
+    "lite": (
+        "https://raw.githubusercontent.com/REIJI007/Adblock-Rule-Collection/main/ADBLOCK_RULE_COLLECTION_Lite.txt",
+        "adblock_mitm_lite.sgmodule",
+        "AdBlock Rule Collection Lite",
+    ),
+}
+
+KNOWN_OPTIONS = {
+    "1p", "3p", "all", "app", "badfilter", "cookie", "csp", "denyallow",
+    "document", "domain", "elemhide", "empty", "extension", "font",
+    "generichide", "genericblock", "header", "image", "important", "match-case",
+    "media", "method", "mp4", "network", "object", "object-subrequest",
+    "other", "permissions", "ping", "popup", "popunder", "redirect",
+    "redirect-rule", "removeparam", "replace", "rewrite", "script", "sitekey",
+    "specifichide", "stealth", "stylesheet", "subdocument", "third-party",
+    "first-party", "to", "from", "urlskip", "urltransform", "webrtc",
+    "websocket", "xmlhttprequest", "jsonprune",
+}
+NON_BLOCKING_ACTIONS = {
+    "redirect", "redirect-rule", "csp", "removeparam", "replace", "header",
+    "urltransform", "urlskip", "permissions", "jsonprune", "cookie", "rewrite",
+}
+SAFE_OPTIONS = {"important", "match-case"}
+COSMETIC_MARKERS = ("##", "#@#", "#$#", "#?#", "#%#")
+DOMAIN_ONLY_RE = re.compile(r"^\|\|([A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?)\^$")
+HOST_ANCHOR_RE = re.compile(r"^([A-Za-z0-9*._-]+)(.*)$")
+OPTION_ATOM_RE = re.compile(r"^~?[A-Za-z0-9][A-Za-z0-9_-]*(?:=[^,$]*)?$")
+
+
+def option_key(option: str) -> str:
+    key = option.split("=", 1)[0].strip().lower()
+    return key[1:] if key.startswith("~") else key
+
+
+def parse_options(suffix: str) -> list[str] | None:
+    """Parse a recognizable ABP option suffix; return None for unknown syntax."""
+    if not suffix:
+        return None
+    options = [item.strip() for item in suffix.split(",")]
+    if not options or any(not item or not OPTION_ATOM_RE.fullmatch(item) for item in options):
+        return None
+    for option in options:
+        if option_key(option) not in KNOWN_OPTIONS:
+            return None
+        if "=" in option and not option.split("=", 1)[1].strip():
+            return None
+    return options
+
+
+def split_filter(line: str) -> tuple[str, list[str], bool]:
+    """Return pattern, parsed options and an invalid-option-suffix flag.
+
+    A syntactically option-like but unknown suffix must not be treated as part
+    of the URL pattern; doing so would emit a bogus URL-REGEX rule.
+    """
+    marker = line.rfind("$")
+    if marker > 0:
+        suffix = line[marker + 1 :]
+        atoms = [item.strip() for item in suffix.split(",")]
+        if atoms and all(OPTION_ATOM_RE.fullmatch(item) for item in atoms):
+            options = parse_options(suffix)
+            if options is None:
+                return line[:marker], [], True
+            return line[:marker], options, False
+    return line, [], False
+
+
+def canonical_badfilter_key(pattern: str, options: list[str]) -> tuple[str, tuple[str, ...]]:
+    """Normalize option case/order so a badfilter disables the matching rule."""
+    normalized = tuple(sorted(option.strip().lower() for option in options if option_key(option) != "badfilter"))
+    match_case = any(option_key(option) == "match-case" for option in options)
+    return (pattern if match_case else pattern.casefold()), normalized
+
+
+def collect_badfilters(path: Path) -> set[tuple[str, tuple[str, ...]]]:
+    disabled: set[tuple[str, tuple[str, ...]]] = set()
+    with path.open("r", encoding="utf-8-sig", errors="replace") as stream:
+        for raw in stream:
+            line = raw.strip()
+            if not line or line.startswith(("!", "[")):
+                continue
+            pattern, options, invalid_options = split_filter(line)
+            if not invalid_options and any(option_key(option) == "badfilter" for option in options):
+                disabled.add(canonical_badfilter_key(pattern, options))
+    return disabled
+
+def literal_host_anchor(pattern: str) -> str | None:
+    """Return a provable literal host for a host- or scheme-anchored ABP pattern.
+
+    Patterns without a literal host (regular expressions, unanchored substrings,
+    wildcard hosts, malformed anchors) return None. None must be treated as
+    potentially overlapping every blocking rule in strict mode.
+    """
+    target = pattern
+    if target.startswith("||"):
+        target = target[2:]
+    elif target.startswith("|"):
+        target = target[1:]
+        scheme = re.match(r"^https?://", target, re.IGNORECASE)
+        if not scheme:
+            return None
+        target = target[scheme.end():]
+    else:
+        return None
+
+    match = re.match(r"^([A-Za-z0-9.-]+)(?::[0-9]+)?(?=$|[\\/^*])", target)
+    if not match:
+        return None
+    return normalize_domain(match.group(1))
+
+
+def collect_exceptions(
+    path: Path,
+    disabled: set[tuple[str, tuple[str, ...]]],
+) -> list[tuple[str, list[str] | None]]:
+    """Collect active ABP network exceptions, retaining unparsed ones as global conflicts.
+
+    A module's DIRECT exception would bypass the user's later profile rules.
+    Therefore the compiler does not emit exceptions as routing actions. Instead,
+    it excludes any non-important block filter that may overlap an exception.
+    This is intentionally conservative: uncertain overlap means the block rule
+    is omitted rather than risking an extra block not present upstream.
+    """
+    exceptions: list[tuple[str, list[str] | None]] = []
+    seen: set[tuple[str, tuple[str, ...]] | tuple[str, None]] = set()
+    with path.open("r", encoding="utf-8-sig", errors="replace") as stream:
+        for raw in stream:
+            line = raw.strip()
+            if not line.startswith("@@"):
+                continue
+            pattern, options, invalid_options = split_filter(line[2:])
+            if invalid_options:
+                key = (pattern.casefold(), None)
+                if key not in seen:
+                    seen.add(key)
+                    exceptions.append((pattern, None))
+                continue
+            key = canonical_badfilter_key(pattern, options)
+            if key in disabled or (key[0], key[1]) in seen:
+                continue
+            seen.add((key[0], key[1]))
+            exceptions.append((pattern, options))
+    return exceptions
+
+
+def build_exception_host_index(
+    exception_hosts: list[str | None],
+) -> tuple[set[tuple[str, ...]], set[tuple[str, ...]], bool]:
+    """Index reversed DNS-label paths for near-constant-time overlap checks."""
+    exact_hosts: set[tuple[str, ...]] = set()
+    prefixes: set[tuple[str, ...]] = set()
+    has_unbounded = False
+    for host in exception_hosts:
+        if host is None:
+            has_unbounded = True
+            continue
+        reversed_labels = tuple(reversed(host.split(".")))
+        exact_hosts.add(reversed_labels)
+        for length in range(1, len(reversed_labels) + 1):
+            prefixes.add(reversed_labels[:length])
+    return exact_hosts, prefixes, has_unbounded
+
+
+def exception_may_overlap(
+    blocking_pattern: str,
+    exception_index: tuple[set[tuple[str, ...]], set[tuple[str, ...]], bool],
+) -> bool:
+    """Whether overlap cannot be disproved by disjoint literal host anchors."""
+    exact_hosts, prefixes, has_unbounded = exception_index
+    if not exact_hosts and not has_unbounded:
+        return False
+    if has_unbounded:
+        return True
+    block_host = literal_host_anchor(blocking_pattern)
+    if block_host is None:
+        return True
+
+    reversed_labels = tuple(reversed(block_host.split(".")))
+    # An exception host may be this host or one of its parents.
+    if any(reversed_labels[:length] in exact_hosts for length in range(1, len(reversed_labels) + 1)):
+        return True
+    # Or it may be a subdomain of this blocking host.
+    return reversed_labels in prefixes
+
+
+def pattern_to_condition(pattern: str, match_case: bool) -> str | None:
+    """Translate one ABP network pattern into a Concord logical-rule operand."""
+    domain_match = DOMAIN_ONLY_RE.fullmatch(pattern)
+    if domain_match:
+        domain = normalize_domain(domain_match.group(1))
+        if domain:
+            return f"DOMAIN-SUFFIX,{domain}"
+
+    expression = abp_to_regex(pattern, match_case)
+    if expression is None:
+        return None
+    # Quoting preserves commas inside URL-REGEX. Escape literal quotes as regex hex.
+    expression = expression.replace('"', r"\x22")
+    return 'URL-REGEX,"' + expression + '"'
+
+
+def build_condition_host_index(
+    entries: list[tuple[str | None, str]],
+) -> tuple[dict, list[str]]:
+    """Index safe exception conditions by reversed DNS labels."""
+    root = {"children": {}, "conditions": [], "subtree": []}
+    global_conditions: list[str] = []
+    for host, condition in entries:
+        if host is None:
+            global_conditions.append(condition)
+            continue
+        # Keep a root-level count/list so hostless blocking regexes can know
+        # whether any host-scoped exception may overlap them.
+        root["subtree"].append(condition)
+        node = root
+        for label in reversed(host.split(".")):
+            child = node["children"].setdefault(
+                label, {"children": {}, "conditions": [], "subtree": []}
+            )
+            node = child
+            node["subtree"].append(condition)
+        node["conditions"].append(condition)
+    return root, sorted(set(global_conditions))
+
+
+def conditions_for_host(
+    host: str,
+    index: tuple[dict, list[str]],
+) -> list[str]:
+    """Return exceptions whose host patterns can overlap this host or its subdomains."""
+    root, global_conditions = index
+    found = list(global_conditions)
+    node = root
+    labels = list(reversed(host.split(".")))
+    for position, label in enumerate(labels):
+        child = node["children"].get(label)
+        if child is None:
+            return sorted(set(found))
+        node = child
+        if position < len(labels) - 1:
+            found.extend(node["conditions"])
+    # A DOMAIN-SUFFIX blocking rule also covers all descendant hosts.
+    found.extend(node["subtree"])
+    return sorted(set(found))
+
+
+def all_conditions(index: tuple[dict, list[str]]) -> list[str]:
+    """Return every exception condition, for a block pattern with no host anchor."""
+    root, global_conditions = index
+    return sorted(set(global_conditions) | set(root["subtree"]))
+
+
+def subtract_exception_conditions(
+    blocking_condition: str,
+    exceptions: list[str],
+) -> str:
+    """Build block AND NOT(OR(exceptions)), chunked to bound logical-rule size."""
+    unique = sorted(set(exceptions))
+    if not unique:
+        return blocking_condition
+
+    negated_groups: list[str] = []
+    # Several bounded OR groups avoid a single enormous nested logical operand.
+    for offset in range(0, len(unique), 64):
+        group = unique[offset:offset + 64]
+        if len(group) == 1:
+            negated_groups.append(f"NOT,(({group[0]}))")
+        else:
+            alternatives = ",".join(f"({condition})" for condition in group)
+            disjunction = f"OR,({alternatives})"
+            negated_groups.append(f"NOT,(({disjunction}))")
+
+    operands = [f"({blocking_condition})"]
+    operands.extend(f"({condition})" for condition in negated_groups)
+    return "AND,(" + ",".join(operands) + ")"
+
+
+def regex_supported_by_concord(expression: str) -> bool:
+    """Reject constructs not supported by the Concord core's Rust regex engine."""
+    unsupported = (
+        r"\(\?(?:[=!]|<[=!])",     # look-ahead / look-behind
+        r"\\(?:[1-9]|k[<{'])",     # numeric or named backreference
+        r"\(\?(?:R|0|[1-9]|\()",   # recursion / subroutine / conditional group
+    )
+    if any(re.search(fragment, expression) for fragment in unsupported):
+        return False
+    try:
+        re.compile(expression)
+    except re.error:
+        return False
+    return True
+
+
+def abp_to_regex(pattern: str, match_case: bool) -> str | None:
+    """Translate common ABP wildcards/anchors into a URL regular expression."""
+    if not pattern:
+        return None
+    if len(pattern) >= 2 and pattern.startswith("/") and pattern.endswith("/"):
+        expression = pattern[1:-1]
+        if not regex_supported_by_concord(expression):
+            return None
+        return expression if match_case else "(?i)" + expression
+
+    prefix = ""
+    host_boundary = ""
+    rest = pattern
+    if rest.startswith("||"):
+        rest = rest[2:]
+        host_match = HOST_ANCHOR_RE.match(rest)
+        if not host_match:
+            return None
+        host, rest = host_match.groups()
+        if "*" not in host:
+            prefix = r"^https?://(?:[^/?#]+\.)*" + re.escape(host)
+        else:
+            prefix = r"^https?://(?:[^/?#]+\.)*" + re.escape(host).replace(r"\*", ".*")
+        # Keep the host boundary as regex syntax, not escaped ABP literal text.
+        # Without this, ||example.com would match example.com.attacker.invalid.
+        if not rest:
+            host_boundary = r"(?:[:/?#]|$)"
+    elif rest.startswith("|"):
+        prefix = "^"
+        rest = rest[1:]
+
+    suffix = ""
+    if rest.endswith("|"):
+        suffix = "$"
+        rest = rest[:-1]
+
+    pieces: list[str] = []
+    index = 0
+    while index < len(rest):
+        char = rest[index]
+        if char == "*":
+            pieces.append(".*")
+        elif char == "^":
+            pieces.append(r"(?:[^A-Za-z0-9_.%-]|$)")
+        elif char == "\\":
+            if index + 1 < len(rest):
+                pieces.append("\\" + rest[index + 1])
+                index += 1
+            else:
+                pieces.append(r"\\")
+        elif char in ".+?(){}[]|$":
+            pieces.append("\\" + char)
+        else:
+            pieces.append(char)
+        index += 1
+
+    expression = prefix + "".join(pieces) + host_boundary + suffix
+    if not expression or len(expression) > 12_000 or not regex_supported_by_concord(expression):
+        return None
+    return expression if match_case else "(?i)" + expression
+
+
+def normalize_domain(domain: str) -> str | None:
+    domain = domain.strip().rstrip(".").lower()
+    if not domain or "*" in domain or "/" in domain or ":" in domain:
+        return None
+    try:
+        domain = domain.encode("idna").decode("ascii")
+    except UnicodeError:
+        return None
+    if len(domain) > 253 or "." not in domain:
+        return None
+    labels = domain.split(".")
+    if any(
+        not label or len(label) > 63
+        or not re.fullmatch(r"[a-z0-9](?:[a-z0-9-]*[a-z0-9])?", label)
+        for label in labels
+    ):
+        return None
+    return domain
+
+
+def classify_rule(line: str, stats: Counter[str]) -> tuple[str, str, bool] | None:
+    """Return (kind, value, important), or None when not safely translatable."""
+    if not line:
+        stats["empty"] += 1
+        return None
+    if line.startswith(("!", "[")):
+        stats["comments"] += 1
+        return None
+    if any(marker in line for marker in COSMETIC_MARKERS):
+        stats["cosmetic"] += 1
+        return None
+    if line.startswith("@@"):
+        stats["exceptions"] += 1
+        return None
+
+    # Accept hosts-style lines too, although these upstream files are ABP lists.
+    parts = line.split()
+    if len(parts) > 1 and parts[0] in {"0.0.0.0", "127.0.0.1", "::", "::1"}:
+        domains = [normalize_domain(item) for item in parts[1:]]
+        valid = [domain for domain in domains if domain]
+        if valid:
+            stats["hosts_entries"] += len(valid)
+            return "domain", "|".join(valid), False
+
+    pattern, options, invalid_options = split_filter(line)
+    if invalid_options:
+        stats["unsupported_option_suffix"] += 1
+        return None
+
+    option_names = {option_key(option) for option in options}
+    skipped_actions = option_names & NON_BLOCKING_ACTIONS
+    if "badfilter" in option_names:
+        stats["badfilter"] += 1
+        return None
+    if skipped_actions:
+        stats["non_blocking_actions"] += 1
+        for name in sorted(skipped_actions):
+            stats[f"non_blocking_{name}"] += 1
+        return None
+
+    important = "important" in option_names
+    context_options = [option for option in options if option_key(option) not in SAFE_OPTIONS]
+    if context_options:
+        # This compiler revision has not yet emitted the required HTTP request/
+        # response scripts for these options. Important distinction: URL-REGEX
+        # sees the full decrypted URL; a type=rule script sees URL/hostname/UA,
+        # while type=http-request can also see method and headers. Browser-native
+        # initiator and resource-type metadata are not guaranteed by those APIs.
+        # Keep the whole rule out until its exact predicate and precedence are
+        # implemented; never widen it into an unconditional block.
+        stats["context_modifier_rules_skipped"] += 1
+        for option in context_options:
+            stats[f"context_modifier_{option_key(option)}_skipped"] += 1
+            if option.strip().startswith("~"):
+                stats["negated_context_modifier_rules_skipped"] += 1
+        return None
+
+    domain_match = DOMAIN_ONLY_RE.fullmatch(pattern)
+    if domain_match:
+        domain = normalize_domain(domain_match.group(1))
+        if domain:
+            return "domain", domain, important
+
+    expression = abp_to_regex(pattern, "match-case" in option_names)
+    if expression is None:
+        stats["unsupported"] += 1
+        return None
+    return "url", expression, important
+
+
+def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]:
+    disabled = collect_badfilters(path)
+    exceptions = collect_exceptions(path, disabled)
+
+    # A context-free exception can be represented exactly as NOT(pattern) inside
+    # the blocking rule. Exceptions with resource/initiator conditions cannot:
+    # these remain conflict checks and may force a candidate block to be skipped.
+    safe_entries: list[tuple[str | None, str]] = []
+    important_safe_entries: list[tuple[str | None, str]] = []
+    context_conflicts: list[str | None] = []
+    priority_context_conflicts: list[str | None] = []
+    exception_keys: set[tuple[str, tuple[str, ...]]] = set()
+    priority_exception_keys: set[tuple[str, tuple[str, ...]]] = set()
+    exception_rules_with_condition = 0
+    document_exception_count = 0
+    important_exception_count = 0
+
+    for pattern, options in exceptions:
+        if options is None:
+            context_conflicts.append(None)
+            priority_context_conflicts.append(None)
+            continue
+
+        option_names = {option_key(option) for option in options}
+        is_document = "document" in option_names
+        is_important = "important" in option_names
+        has_context = any(name not in SAFE_OPTIONS for name in option_names)
+
+        if is_document:
+            document_exception_count += 1
+        if is_important:
+            important_exception_count += 1
+
+        key = canonical_badfilter_key(pattern, options)
+        exception_keys.add(key)
+        if is_document or is_important:
+            priority_exception_keys.add(key)
+
+        host = None if is_document else literal_host_anchor(pattern)
+        condition = None if has_context else pattern_to_condition(
+            pattern, "match-case" in option_names
+        )
+
+        if condition is not None:
+            safe_entries.append((host, condition))
+            exception_rules_with_condition += 1
+            if is_important:
+                important_safe_entries.append((host, condition))
+            continue
+
+        # Document exceptions allow requests initiated by a page, not just
+        # requests sent to the page's own host. Unknown or context-dependent
+        # exceptions therefore cannot be safely narrowed by destination host.
+        conflict_host = None if is_document else host
+        context_conflicts.append(conflict_host)
+        if is_document or is_important:
+            priority_context_conflicts.append(conflict_host)
+
+    safe_index = build_condition_host_index(safe_entries)
+    important_safe_index = build_condition_host_index(important_safe_entries)
+    context_conflict_index = build_exception_host_index(context_conflicts)
+    priority_context_conflict_index = build_exception_host_index(priority_context_conflicts)
+
+    stats: Counter[str] = Counter()
+    stats["exception_rules_unique"] = len(exceptions)
+    stats["exception_rules_with_literal_host"] = sum(
+        literal_host_anchor(pattern) is not None
+        for pattern, options in exceptions
+        if options is not None
+    )
+    stats["exception_rules_unbounded_or_unparsed"] = sum(
+        options is None or literal_host_anchor(pattern) is None
+        for pattern, options in exceptions
+    )
+    stats["exception_rules_compiled_as_conditions"] = exception_rules_with_condition
+    stats["document_exception_rules"] = document_exception_count
+    stats["important_exception_rules"] = important_exception_count
+    stats["exact_exception_keys"] = len(exception_keys)
+    stats["priority_exception_keys"] = len(priority_exception_keys)
+    for counter_name in (
+        "disabled_by_exact_exception",
+        "disabled_by_important_exception",
+        "skipped_due_to_exception_overlap",
+        "skipped_due_to_unbounded_block_with_exceptions",
+        "rules_rewritten_with_exceptions",
+        "exception_conditions_applied",
+    ):
+        stats.setdefault(counter_name, 0)
+
+    rules = {
+        "important_domain": set(),
+        "important_url": set(),
+        "domain": set(),
+        "url": set(),
+    }
+    metadata: dict[str, int | str] = {"generated": "", "declared_rules": 0}
+
+    def add_block(
+        kind: str,
+        value: str,
+        important: bool,
+        source_pattern: str,
+        options: list[str],
+        invalid_options: bool,
+    ) -> None:
+        filter_key = (
+            canonical_badfilter_key(source_pattern, options)
+            if not invalid_options else None
+        )
+        active_exception_keys = (
+            priority_exception_keys if important else exception_keys
+        )
+        if filter_key is not None and filter_key in active_exception_keys:
+            if important:
+                stats["disabled_by_important_exception"] += 1
+            else:
+                stats["disabled_by_exact_exception"] += 1
+            return
+
+        active_conflicts = (
+            priority_context_conflict_index if important else context_conflict_index
+        )
+        if exception_may_overlap(source_pattern, active_conflicts):
+            stats["skipped_due_to_exception_overlap"] += 1
+            return
+
+        host = literal_host_anchor(source_pattern)
+        active_safe_index = important_safe_index if important else safe_index
+        exclusions = (
+            conditions_for_host(host, active_safe_index)
+            if host else all_conditions(active_safe_index)
+        )
+        if kind == "domain":
+            blocking_condition = f"DOMAIN-SUFFIX,{value}"
+        else:
+            expression = value.replace('"', r"\x22")
+            blocking_condition = 'URL-REGEX,"' + expression + '"'
+
+        output_condition = subtract_exception_conditions(
+            blocking_condition, exclusions
+        )
+        bucket = ("important_" if important else "") + kind
+        rules[bucket].add(output_condition)
+        if exclusions:
+            stats["rules_rewritten_with_exceptions"] += 1
+            stats["exception_conditions_applied"] += len(exclusions)
+
+    with path.open("r", encoding="utf-8-sig", errors="replace") as stream:
+        for raw in stream:
+            line = raw.strip()
+            if line.startswith("! Generated:"):
+                metadata["generated"] = line.partition(":")[2].strip()
+            elif line.startswith("! Total rules:"):
+                try:
+                    metadata["declared_rules"] = int(line.partition(":")[2].strip())
+                except ValueError:
+                    pass
+            if not line or line.startswith(("!", "[")):
+                continue
+
+            stats["input_rules"] += 1
+            pattern, options, invalid_options = split_filter(line)
+            if not invalid_options:
+                filter_key = canonical_badfilter_key(pattern, options)
+                if filter_key in disabled:
+                    stats["disabled_by_badfilter"] += 1
+                    continue
+
+            result = classify_rule(line, stats)
+            if result is None:
+                continue
+            kind, value, important = result
+
+            if kind == "domain" and "|" in value:
+                for domain in value.split("|"):
+                    add_block(
+                        "domain", domain, important,
+                        f"||{domain}^", options, invalid_options
+                    )
+                continue
+            add_block(kind, value, important, pattern, options, invalid_options)
+
+    for kind in ("domain", "url"):
+        rules[kind].difference_update(rules["important_" + kind])
+
+    supported = sum(len(values) for values in rules.values())
+    stats["supported_unique"] = supported
+    stats["domain_unique"] = len(rules["domain"]) + len(rules["important_domain"])
+    stats["url_regex_unique"] = len(rules["url"]) + len(rules["important_url"])
+    stats["strict_rule_count"] = supported
+    return rules, {**metadata, **{key: int(value) for key, value in stats.items()}}
+
+
+def validate_compilation_yield(variant: str, report: dict[str, int | str]) -> None:
+    """Refuse to publish a syntactically valid but behaviorally empty module."""
+    supported = int(report.get("supported_unique", 0))
+    if supported == 0:
+        document_exceptions = int(report.get("document_exception_rules", 0))
+        raise RuntimeError(
+            f"{variant} compilation produced zero effective blocking rules. "
+            f"The source contains {document_exceptions:,} document-level exceptions; "
+            "the current rule-only compiler cannot evaluate page initiators exactly. "
+            "Refusing to overwrite the last known module with an empty one."
+        )
+
+
+def write_module(
+    output: Path,
+    source_url: str,
+    title: str,
+    source_metadata: dict[str, int | str],
+    source_sha256: str,
+    rules: dict[str, set[str]],
+    report: dict[str, int | str],
+) -> None:
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with output.open("w", encoding="utf-8", newline="\n") as stream:
+        stream.write(f"#!name={title}\n")
+        stream.write("#!desc=ABP filters for all-host HTTPS MITM on FlClash.\n")
+        stream.write("#!author=REIJI007\n")
+        stream.write("#!homepage=https://github.com/REIJI007/AdBlock_Rule_For_Clash\n")
+        stream.write("#!category=AdBlock\n")
+        stream.write(f"# Source: {source_url}\n")
+        stream.write("# Upstream project: https://github.com/REIJI007/Adblock-Rule-Collection\n")
+        stream.write("# License references: GPL-3.0 and CC BY-NC-SA 4.0; retain upstream attribution.\n")
+        stream.write(f"# Source generated: {source_metadata.get('generated', 'unknown')}\n")
+        stream.write(f"# Source declared rule count: {source_metadata.get('declared_rules', 0)}\n")
+        stream.write(f"# Source SHA256: {source_sha256}\n")
+        stream.write(f"# Translated unique domain rules: {report.get('domain_unique', 0)}\n")
+        stream.write(f"# Translated unique URL-REGEX rules: {report.get('url_regex_unique', 0)}\n")
+        stream.write(
+            "# Conversion mode: strict semantic subset; incompatible rules and possible "
+            "exception conflicts are omitted, never widened.\n"
+        )
+        stream.write(
+            f"# Strict translated unique rules: {report.get('strict_rule_count', report.get('supported_unique', 0))}\n"
+        )
+        stream.write(
+            "# MITM scope: ALL HTTPS HOSTS, inserted before existing host exclusions. Install and trust the FlClash CA; "
+            "review the security and compatibility implications before enabling.\n\n"
+        )
+        stream.write("[Rule]\n")
+        for bucket in ("important_domain", "important_url", "domain", "url"):
+            for value in sorted(rules[bucket], key=str.casefold):
+                if not value.startswith((
+                    "DOMAIN-SUFFIX,", "URL-REGEX,", "AND,", "OR,", "NOT,"
+                )):
+                    raise RuntimeError(f"Unexpected compiled rule expression: {value[:120]!r}")
+                # Conditions are fully serialized by the compiler. URL-REGEX
+                # payloads are quoted, and logical rules retain their structure.
+                stream.write(f"{value},REJECT\n")
+        stream.write("\n[MITM]\n")
+        stream.write("hostname = %INSERT% *\n")
+
+    size = output.stat().st_size
+    if size >= 95 * 1024 * 1024:
+        raise RuntimeError(f"{output} is {size} bytes; exceeds the safe GitHub file-size threshold.")
+    report["output_bytes"] = size
+    report["mitm_hostname_scope"] = "all hosts (insert-first)"
+    report["output_path"] = str(output)
+
+
+def download(url: str, destination: Path) -> str:
+    request = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "AdBlock-Rule-For-Clash-FlClash-Builder/1.1",
+            "Accept": "text/plain,*/*",
+            "Cache-Control": "no-cache",
+        },
+    )
+    last_error: Exception | None = None
+    for attempt in range(1, 5):
+        digest = hashlib.sha256()
+        total = 0
+        try:
+            with urllib.request.urlopen(request, timeout=240) as response:
+                if response.status != 200:
+                    raise RuntimeError(f"HTTP {response.status} while downloading {url}")
+                with destination.open("wb") as out:
+                    while True:
+                        chunk = response.read(1024 * 1024)
+                        if not chunk:
+                            break
+                        total += len(chunk)
+                        if total > 90 * 1024 * 1024:
+                            raise RuntimeError(f"Source unexpectedly exceeds 90 MiB: {url}")
+                        digest.update(chunk)
+                        out.write(chunk)
+            if total < 100:
+                raise RuntimeError(f"Downloaded source is unexpectedly small ({total} bytes): {url}")
+            return digest.hexdigest()
+        except Exception as exc:
+            last_error = exc
+            destination.unlink(missing_ok=True)
+            if attempt < 4:
+                time.sleep(attempt * 3)
+    raise RuntimeError(f"Failed to download {url}: {last_error}")
+
+
+def self_test() -> None:
+    tests = [
+        ("||ads.example.com^", ("domain", "ads.example.com")),
+        ("||cdn.example.com/banner/*", ("url", r"(?i)^https?://(?:[^/?#]+\.)*cdn\.example\.com/banner/.*")),
+        ("|https://example.com/track|", ("url", r"(?i)^https://example\.com/track$")),
+        (r"/ads[0-9]+\.js/", ("url", r"(?i)ads[0-9]+\.js")),
+    ]
+    for source, expected in tests:
+        result = classify_rule(source, Counter())
+        if result is None or result[:2] != expected:
+            raise AssertionError(f"Unexpected conversion for {source!r}: {result!r}")
+
+    stats: Counter[str] = Counter()
+    if classify_rule("@@||allow.example.com^", stats) is not None or stats["exceptions"] != 1:
+        raise AssertionError("Exception filter was not safely classified.")
+    stats = Counter()
+    if classify_rule("example.com##.ad", stats) is not None or stats["cosmetic"] != 1:
+        raise AssertionError("Cosmetic filter was not classified.")
+    stats = Counter()
+    if classify_rule("||ads.example.com^$future-option", stats) is not None or stats["unsupported_option_suffix"] != 1:
+        raise AssertionError("Unknown ABP options must not be emitted as URL text.")
+    if abp_to_regex("/foo(?=bar)/", False) is not None:
+        raise AssertionError("Unsupported look-around regex was not rejected.")
+    print("Self-test passed: anchors, regex, unknown options, exceptions and cosmetics.")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path, default=Path("."))
+    parser.add_argument("--self-test", action="store_true")
+    args = parser.parse_args()
+    if args.self_test:
+        self_test()
+        return 0
+
+    reports: dict[str, dict[str, int | str]] = {}
+    with TemporaryDirectory(prefix="flclash-mitm-") as temporary:
+        temporary_path = Path(temporary)
+        for variant, (url, filename, title) in SOURCES.items():
+            source_path = temporary_path / f"{variant}.txt"
+            source_sha = download(url, source_path)
+            rules, report = parse_source(source_path)
+            input_count = int(report.get("input_rules", 0))
+            declared_count = int(report.get("declared_rules", 0))
+            supported_count = int(report.get("supported_unique", 0))
+            # Strict mode may legitimately retain fewer than 100 rules when
+            # unrepresentable ABP exceptions overlap the remaining candidates.
+            # Validate source completeness independently from conversion yield.
+            if input_count < 1000:
+                raise RuntimeError(
+                    f"{variant} source failed sanity checks: only {input_count:,} "
+                    "input rules were read."
+                )
+            if declared_count and input_count < int(declared_count * 0.99):
+                raise RuntimeError(
+                    f"{variant} source appears incomplete: read {input_count:,} rules, "
+                    f"upstream declares {declared_count:,}; refusing to publish a partial module."
+                )
+            validate_compilation_yield(variant, report)
+            report["source_bytes"] = source_path.stat().st_size
+            report["source_sha256"] = source_sha
+            report["source_url"] = url
+            write_module(
+                args.output_dir / filename,
+                url,
+                title,
+                {"generated": report.get("generated", "unknown"), "declared_rules": declared_count},
+                source_sha,
+                rules,
+                report,
+            )
+            reports[variant] = report
+
+    print(json.dumps({
+        "compiled_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "outputs": reports,
+        "note": (
+            "Strict semantic subset. Only conditions proven equivalent by the current compiler are emitted. "
+            "Unsupported request context and uncertain exception overlap are skipped, never widened. "
+            "A zero-rule result is a build error and cannot overwrite the last known module."
+        ),
+    }, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except Exception as error:
+        print(f"ERROR: {error}", file=sys.stderr)
+        raise SystemExit(1)
