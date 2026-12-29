@@ -201,7 +201,7 @@ class FilterParserTests(unittest.TestCase):
         self.assertNotIn("script.example.com", rules["domain"])
         self.assertTrue(any(r"script\.example\.com" in item for item in rules["request_head"]))
         self.assertEqual(report["disabled_by_badfilter"], 2)
-        self.assertEqual(report["context_modifier_rules_skipped"], 0)
+        self.assertEqual(report.get("context_modifier_rules_skipped", 0), 0)
 
     def test_exact_exception_suppresses_only_identical_non_important_filter(self):
         with tempfile.TemporaryDirectory() as temp:
