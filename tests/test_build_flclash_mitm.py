@@ -68,12 +68,23 @@ class FilterParserTests(unittest.TestCase):
         result, stats = self.classify("||ads.example.com^$method=POST")
         self.assertEqual(
             result,
-            ("method", r"(?i)^https?://(?:[^/?#]+\\.)*ads\\.example\\.com(?:[^A-Za-z0-9_.%-]|$)\tPOST", False),
+            (
+                "method",
+                r"(?i)^https?://(?:[^/?#]+\.)*ads\.example\.com(?:[^A-Za-z0-9_.%-]|$)"
+                + "\tPOST",
+                False,
+            ),
         )
         self.assertEqual(stats["context_modifier_rules_skipped"], 0)
 
-    def test_negated_or_compound_method_modifier_is_skipped(self):
-        for modifier in ("~method=POST", "method=GET|POST", "method=bad method"):
+    def test_method_alternatives_are_kept_as_a_single_exact_predicate(self):
+        result, _ = self.classify("||ads.example.com^$method=GET|POST")
+        self.assertIsNotNone(result)
+        self.assertEqual(result[0], "method")
+        self.assertTrue(result[1].endswith("\tGET|POST"))
+
+    def test_negated_or_invalid_method_modifier_is_skipped(self):
+        for modifier in ("~method=POST", "method=bad method"):
             with self.subTest(modifier=modifier):
                 result, stats = self.classify("||ads.example.com^$" + modifier)
                 self.assertIsNone(result)
@@ -317,7 +328,7 @@ class FilterParserTests(unittest.TestCase):
                 "important_url": set(),
                 "domain": {"DOMAIN-SUFFIX,ads.example.com"},
                 "url": {'URL-REGEX,"(?i)ad{1,3}script"'},
-                "method": {r"(?i)^https?://ads\\.example/\tPOST"},
+                "method": {r"(?i)^https?://ads\.example/" + "\t" + "POST"},
             }
             write_module(
                 output,
@@ -334,7 +345,7 @@ class FilterParserTests(unittest.TestCase):
         self.assertNotIn("DOMAIN-SUFFIX,DOMAIN-SUFFIX", content)
         self.assertNotIn('URL-REGEX,"URL-REGEX,', content)
         self.assertIn(
-            '"(?i)^https?://ads\\\\.example/" "^POST\\\\s" url-and-header reject',
+            r'"(?i)^https?://ads\.example/" "^(?:POST)\s" url-and-header reject',
             content,
         )
 
