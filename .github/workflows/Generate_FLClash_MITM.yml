@@ -41,7 +41,7 @@ jobs:
         run: python -m unittest discover -s tests -v
 
   build:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request'
     permissions:
       contents: write
     name: Build Full and Lite modules
@@ -148,6 +148,7 @@ jobs:
           retention-days: 1
 
       - name: Commit generated modules
+        if: github.event_name == 'workflow_dispatch'
         shell: bash
         run: |
           set -euo pipefail
