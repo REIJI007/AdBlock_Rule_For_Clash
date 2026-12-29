@@ -343,7 +343,7 @@ def literal_anchored_url_prefix(pattern: str) -> str | None:
         char = rest[index]
         if char in "*^":
             break
-        if char == "\\\\":
+        if char == chr(92):
             # Escaped ABP syntax is not interpreted here; keep the overlap conservative.
             return None
         if char == "|":
