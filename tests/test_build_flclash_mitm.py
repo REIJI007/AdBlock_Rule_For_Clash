@@ -461,7 +461,7 @@ class FilterParserTests(unittest.TestCase):
         self.assertNotIn("DOMAIN-SUFFIX,DOMAIN-SUFFIX", content)
         self.assertNotIn('URL-REGEX,"URL-REGEX,', content)
         self.assertIn(
-            r'"(?i)^https?://ads\.example/" "^(?:POST)\s" url-and-header reject',
+            r'"(?i)^https?://ads\.example/" "(?i)^(?:POST)\s" url-and-header reject',
             content,
         )
 
