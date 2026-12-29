@@ -726,10 +726,10 @@ def classify_rule(line: str, stats: Counter[str]) -> tuple[str, str, bool] | Non
             method_allow if method_options else None,
             destinations,
         )
-        if method_options:
-            stats["method_and_type_conditioned_rules"] += 1
+        if method_options and type_options:
+            stats["method_and_type_conditioned_rules_seen"] += 1
         if type_options:
-            stats["resource_type_conditioned_rules"] += 1
+            stats["resource_type_conditioned_rules_seen"] += 1
         return "request_head", expression + "\t" + head, important
 
     domain_match = DOMAIN_ONLY_RE.fullmatch(pattern)
@@ -856,8 +856,10 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
         "skipped_due_to_untranslatable_exception_overlap",
         "method_conditioned_rules_translated",
         "method_conditioned_rules_skipped_due_to_exception_overlap",
+        "resource_type_conditioned_rules_seen",
         "resource_type_conditioned_rules_translated",
-        "method_and_type_conditioned_rules",
+        "method_and_type_conditioned_rules_seen",
+        "method_and_type_conditioned_rules_translated",
         "request_head_rules_skipped_due_to_exception_overlap",
     ):
         stats.setdefault(counter_name, 0)
@@ -911,6 +913,10 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
             rules[kind].add(value)
             if kind == "method":
                 stats["method_conditioned_rules_translated"] += 1
+            elif kind == "request_head":
+                stats["resource_type_conditioned_rules_translated"] += 1
+                if any(option_key(option) == "method" for option in options):
+                    stats["method_and_type_conditioned_rules_translated"] += 1
             return
 
         # Plain URL/domain blockers must be omitted when an untranslatable
@@ -1051,7 +1057,7 @@ def write_module(
         stream.write(f"# Translated unique method-conditioned URL Rewrite rules: {report.get('method_unique', 0)}\n")
         stream.write(f"# Translated unique request-head rules: {report.get('request_head_unique', 0)}\n")
         stream.write(f"# Resource-type-conditioned filters translated: {report.get('resource_type_conditioned_rules_translated', 0)}\n")
-        stream.write(f"# Method plus resource-type filters translated: {report.get('method_and_type_conditioned_rules', 0)}\n")
+        stream.write(f"# Method plus resource-type filters translated: {report.get('method_and_type_conditioned_rules_translated', 0)}\n")
         stream.write(
             "# Conversion mode: exact supported subset. A filter with an overlapping "
             "untranslatable exception is omitted rather than over-blocked.\n"
@@ -1064,7 +1070,6 @@ def write_module(
             "# Supported resource types are matched against Sec-Fetch-Dest in decrypted "
             "HTTP request headers; missing metadata never becomes a generic block.\n"
         )
-        stream.write(f"# Translated request-head rules: {report.get('request_head_unique', 0)}\\n")
         stream.write(
             f"# Strict translated unique rules: {report.get('strict_rule_count', report.get('supported_unique', 0))}\n"
         )
