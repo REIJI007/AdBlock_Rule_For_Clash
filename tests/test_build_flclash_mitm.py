@@ -6,6 +6,7 @@ from pathlib import Path
 from scripts.build_flclash_mitm import (
     abp_to_regex,
     canonical_badfilter_key,
+    literal_host_anchor,
     classify_rule,
     parse_source,
     validate_compilation_yield,
@@ -83,6 +84,56 @@ class FilterParserTests(unittest.TestCase):
         self.assertEqual(result[0], "method")
         self.assertTrue(result[1].endswith("\tGET|POST"))
 
+    def test_method_values_are_normalized_to_request_line_case(self):
+        result, _ = self.classify("||ads.example.com^$method=post")
+        self.assertTrue(result[1].endswith("\tPOST"))
+
+    def test_negated_method_value_is_not_emitted_as_a_literal_method(self):
+        result, stats = self.classify("||ads.example.com^$method=~get")
+        self.assertIsNone(result)
+        self.assertEqual(stats["unsupported_method_modifier"], 1)
+
+    def test_resource_type_filters_use_decrypted_fetch_metadata(self):
+        cases = {
+            "script": "script",
+            "image": "image",
+            "stylesheet": "style",
+            "font": "font",
+            "object": "embed|object",
+            "subdocument": "frame|iframe",
+            "media": "audio|video",
+            "document": "document",
+        }
+        for modifier, expected in cases.items():
+            with self.subTest(modifier=modifier):
+                result, stats = self.classify("||ads.example.com^$" + modifier)
+                self.assertIsNotNone(result)
+                self.assertEqual(result[0], "request_head")
+                self.assertIn("Sec-Fetch-Dest", result[1])
+                self.assertIn(expected, result[1])
+                self.assertEqual(stats["resource_type_conditioned_rules"], 1)
+
+    def test_method_and_resource_type_are_combined_in_one_request_head_predicate(self):
+        result, stats = self.classify("||ads.example.com^$script,method=post")
+        self.assertEqual(result[0], "request_head")
+        self.assertIn("POST", result[1])
+        self.assertIn("Sec-Fetch-Dest", result[1])
+        self.assertEqual(stats["method_and_type_conditioned_rules"], 1)
+
+    def test_unidentifiable_resource_types_are_skipped(self):
+        for modifier in ("xmlhttprequest", "websocket", "webrtc", "ping", "popup", "other"):
+            with self.subTest(modifier=modifier):
+                result, stats = self.classify("||ads.example.com^$" + modifier)
+                self.assertIsNone(result)
+                self.assertEqual(stats["context_modifier_rules_skipped"], 1)
+
+    def test_all_modifier_is_not_dropped_as_if_it_were_a_noop(self):
+        for modifier in ("all", "~all"):
+            with self.subTest(modifier=modifier):
+                result, stats = self.classify("||ads.example.com^$" + modifier)
+                self.assertIsNone(result)
+                self.assertEqual(stats["context_modifier_rules_skipped"], 1)
+
     def test_negated_or_invalid_method_modifier_is_skipped(self):
         for modifier in ("~method=POST", "method=bad method"):
             with self.subTest(modifier=modifier):
@@ -148,9 +199,9 @@ class FilterParserTests(unittest.TestCase):
         self.assertIn("DOMAIN-SUFFIX,kept.example.com", rules["domain"])
         self.assertNotIn("disabled.example.com", rules["domain"])
         self.assertNotIn("script.example.com", rules["domain"])
+        self.assertTrue(any("script.example.com" in item for item in rules["request_head"]))
         self.assertEqual(report["disabled_by_badfilter"], 2)
-        self.assertEqual(report["context_modifier_rules_skipped"], 1)
-        self.assertEqual(report["context_modifier_script_skipped"], 1)
+        self.assertEqual(report["context_modifier_rules_skipped"], 0)
 
     def test_exact_exception_suppresses_only_identical_non_important_filter(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -170,7 +221,8 @@ class FilterParserTests(unittest.TestCase):
         self.assertNotIn("important.example.com", rules["important_domain"])
         self.assertEqual(report["disabled_by_exact_exception"], 1)
         self.assertEqual(report["disabled_by_important_exception"], 1)
-        self.assertEqual(report["context_modifier_rules_skipped"], 1)
+        self.assertEqual(report["context_modifier_rules_skipped"], 0)
+        self.assertEqual(report["request_head_rules_skipped_due_to_exception_overlap"], 1)
         self.assertEqual(report["exact_exception_keys"], 3)
 
     def test_partial_exception_overlap_suppresses_only_the_potentially_overlapping_block(self):
@@ -235,8 +287,57 @@ class FilterParserTests(unittest.TestCase):
         self.assertEqual(rules["method"], set())
         self.assertEqual(report["method_conditioned_rules_skipped_due_to_exception_overlap"], 1)
 
+    def test_disjoint_resource_type_exception_does_not_drop_blocker(self):
+        with tempfile.TemporaryDirectory() as temp:
+            source = Path(temp) / "filters.txt"
+            source.write_text(
+                "||ads.example.com^$script\n"
+                "@@||ads.example.com^$image\n",
+                encoding="utf-8",
+            )
+            rules, report = parse_source(source)
+        self.assertEqual(len(rules["request_head"]), 1)
+        self.assertEqual(report["request_head_rules_skipped_due_to_exception_overlap"], 0)
+
+    def test_same_resource_type_exception_drops_blocker_instead_of_overblocking(self):
+        with tempfile.TemporaryDirectory() as temp:
+            source = Path(temp) / "filters.txt"
+            source.write_text(
+                "||ads.example.com^$script\n"
+                "@@||ads.example.com^$script\n",
+                encoding="utf-8",
+            )
+            rules, report = parse_source(source)
+        self.assertEqual(rules["request_head"], set())
+        self.assertEqual(report["request_head_rules_skipped_due_to_exception_overlap"], 1)
+
+    def test_document_exception_remains_page_wide(self):
+        with tempfile.TemporaryDirectory() as temp:
+            source = Path(temp) / "filters.txt"
+            source.write_text(
+                "||ads.example.com^$script\n"
+                "@@||ads.example.com^$document\n",
+                encoding="utf-8",
+            )
+            rules, report = parse_source(source)
+        self.assertEqual(rules["request_head"], set())
+        self.assertEqual(report["request_head_rules_skipped_due_to_exception_overlap"], 1)
+
+    def test_wildcarded_exception_host_is_treated_as_unbounded(self):
+        self.assertIsNone(literal_host_anchor("||example.com*$script"))
+        with tempfile.TemporaryDirectory() as temp:
+            source = Path(temp) / "filters.txt"
+            source.write_text(
+                "||ads.other.net^$script\n"
+                "@@||example.com*$script\n",
+                encoding="utf-8",
+            )
+            rules, report = parse_source(source)
+        self.assertEqual(rules["request_head"], set())
+        self.assertEqual(report["request_head_rules_skipped_due_to_exception_overlap"], 1)
+
     def test_context_conditions_are_never_widened_into_unconditional_rules(self):
-        for modifier in ("domain=publisher.example", "third-party", "~image"):
+        for modifier in ("domain=publisher.example", "third-party", "~image", "xmlhttprequest"):
             with self.subTest(modifier=modifier):
                 result, stats = self.classify("||ads.example.com^$" + modifier)
                 self.assertIsNone(result)
@@ -341,6 +442,9 @@ class FilterParserTests(unittest.TestCase):
                 "domain": {"DOMAIN-SUFFIX,ads.example.com"},
                 "url": {'URL-REGEX,"(?i)ad{1,3}script"'},
                 "method": {r"(?i)^https?://ads\.example/" + "\t" + "POST"},
+                "request_head": {
+                    r"(?i)^https?://ads\.example/" + "\t" + r"(?im)^Sec-Fetch-Dest:[ \t]*(?:script)\r?$"
+                },
             }
             write_module(
                 output,
@@ -358,6 +462,11 @@ class FilterParserTests(unittest.TestCase):
         self.assertNotIn('URL-REGEX,"URL-REGEX,', content)
         self.assertIn(
             r'"(?i)^https?://ads\.example/" "^(?:POST)\s" url-and-header reject',
+            content,
+        )
+
+        self.assertIn(
+            r'"(?i)^https?://ads\.example/" "(?im)^Sec-Fetch-Dest:[ \t]*(?:script)\r?$" url-and-header reject',
             content,
         )
 
