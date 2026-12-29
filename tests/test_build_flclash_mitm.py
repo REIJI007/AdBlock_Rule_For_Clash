@@ -223,6 +223,18 @@ class FilterParserTests(unittest.TestCase):
         self.assertEqual(report["exceptions_ignored_untranslatable"], 1)
         self.assertEqual(report["skipped_due_to_untranslatable_exception_overlap"], 1)
 
+    def test_method_filter_is_skipped_when_an_exception_may_overlap(self):
+        with tempfile.TemporaryDirectory() as temp:
+            source = Path(temp) / "filters.txt"
+            source.write_text(
+                "||ads.example.com^$method=POST\n"
+                "@@||example.com^/allowed\n",
+                encoding="utf-8",
+            )
+            rules, report = parse_source(source)
+        self.assertEqual(rules["method"], set())
+        self.assertEqual(report["method_conditioned_rules_skipped_due_to_exception_overlap"], 1)
+
     def test_context_conditions_are_never_widened_into_unconditional_rules(self):
         for modifier in ("domain=publisher.example", "third-party", "~image"):
             with self.subTest(modifier=modifier):
