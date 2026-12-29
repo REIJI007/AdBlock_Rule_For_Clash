@@ -189,14 +189,16 @@ def request_head_pattern(
     destination_condition = ""
     if destinations is not None:
         alternatives = "|".join(re.escape(item) for item in sorted(destinations))
-        destination_condition = r"Sec-Fetch-Dest:[ \t]*(?:" + alternatives + r")\r?$"
+        destination_condition = r"Sec-Fetch-Dest:[ \t]*(?:" + alternatives + r")"
 
     if method_prefix and destination_condition:
-        return "(?is)" + method_prefix + r"[\s\S]*?\r\n" + destination_condition
+        # The header may be followed by other fields; match its CRLF terminator.
+        return "(?is)" + method_prefix + r"[\s\S]*?\r\n" + destination_condition + r"(?:\r\n|$)"
     if method_prefix:
         return "(?i)" + method_prefix
-    return "(?im)^" + destination_condition
-
+    if destination_condition:
+        return "(?im)^" + destination_condition + r"\r?$"
+    return ""
 
 def parse_options(suffix: str) -> list[str] | None:
     """Parse a recognizable ABP option suffix; return None for unknown syntax."""
@@ -617,9 +619,9 @@ def classify_rule(line: str, stats: Counter[str]) -> tuple[str, str, bool] | Non
         option for option in options
         if option_key(option) not in SAFE_OPTIONS
         and option_key(option) not in REQUEST_TYPE_OPTIONS
-        and option_key(option) not in {"method", "all"}
+        and option_key(option) != "method"
     ]
-    if context_options or any(option.strip().startswith("~") for option in options if option_key(option) == "all"):
+    if context_options:
         stats["context_modifier_rules_skipped"] += 1
         for option in context_options:
             stats[f"context_modifier_{option_key(option)}_skipped"] += 1
@@ -718,7 +720,7 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
         option_names = {option_key(option) for option in options}
         is_document = "document" in option_names
         is_important = "important" in option_names
-        has_context = any(name not in SAFE_OPTIONS and name != "all" for name in option_names)
+        has_context = any(name not in SAFE_OPTIONS for name in option_names)
         type_predicate, method_predicate = request_scope_predicates(
             options, exception=True
         )
@@ -991,9 +993,14 @@ def write_module(
             "untranslatable exception is omitted rather than over-blocked.\n"
         )
         stream.write(
-            "# Context-dependent page/party/resource modifiers and cosmetic filters are "
-            "omitted when FlClash cannot reproduce their ABP predicate exactly.\n"
+            "# Page/initiator conditions, unsupported resource types, response-header predicates "
+            "and cosmetic filters are omitted rather than approximated.\\n"
         )
+        stream.write(
+            "# Supported resource types are matched against Sec-Fetch-Dest in decrypted "
+            "HTTP request headers; missing metadata never becomes a generic block.\\n"
+        )
+        stream.write(f"# Translated request-head rules: {report.get('request_head_unique', 0)}\\n")
         stream.write(
             f"# Strict translated unique rules: {report.get('strict_rule_count', report.get('supported_unique', 0))}\n"
         )
