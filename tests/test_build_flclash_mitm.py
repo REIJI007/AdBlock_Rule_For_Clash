@@ -311,6 +311,42 @@ class FilterParserTests(unittest.TestCase):
         self.assertEqual(len(rules["request_head"]), 1)
         self.assertEqual(report["request_head_rules_skipped_due_to_exception_overlap"], 0)
 
+    def test_disjoint_path_prefix_exception_does_not_drop_typed_blocker(self):
+        with tempfile.TemporaryDirectory() as temp:
+            source = Path(temp) / "filters.txt"
+            source.write_text(
+                "||ads.example.com/ads^$script\n"
+                "@@||ads.example.com/allow^$script\n",
+                encoding="utf-8",
+            )
+            rules, report = parse_source(source)
+        self.assertEqual(len(rules["request_head"]), 1)
+        self.assertEqual(report["request_head_rules_skipped_due_to_exception_overlap"], 0)
+
+    def test_overlapping_path_prefix_exception_still_drops_typed_blocker(self):
+        with tempfile.TemporaryDirectory() as temp:
+            source = Path(temp) / "filters.txt"
+            source.write_text(
+                "||ads.example.com/ads^$script\n"
+                "@@||ads.example.com/ads/allowed^$script\n",
+                encoding="utf-8",
+            )
+            rules, report = parse_source(source)
+        self.assertEqual(rules["request_head"], set())
+        self.assertEqual(report["request_head_rules_skipped_due_to_exception_overlap"], 1)
+
+    def test_disjoint_path_prefix_exception_does_not_drop_plain_blocker(self):
+        with tempfile.TemporaryDirectory() as temp:
+            source = Path(temp) / "filters.txt"
+            source.write_text(
+                "||ads.example.com/ads^\n"
+                "@@||ads.example.com/allow^$domain=publisher.example\n",
+                encoding="utf-8",
+            )
+            rules, report = parse_source(source)
+        self.assertTrue(any("ads\\.example\\.com/ads" in item for item in rules["url"]))
+        self.assertEqual(report.get("skipped_due_to_untranslatable_exception_overlap", 0), 0)
+
     def test_same_resource_type_exception_drops_blocker_instead_of_overblocking(self):
         with tempfile.TemporaryDirectory() as temp:
             source = Path(temp) / "filters.txt"
