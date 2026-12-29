@@ -323,18 +323,62 @@ def collect_exceptions(
     return exceptions
 
 
+def literal_anchored_url_prefix(pattern: str) -> str | None:
+    """Return a provable literal path/query prefix after an ABP || host anchor."""
+    if not pattern.startswith("||") or (len(pattern) >= 2 and pattern.startswith("/")):
+        return None
+    target = pattern[2:]
+    match = re.match(r"^([A-Za-z0-9.-]+)(?::[0-9]+)?(?=$|[\\/^*])", target)
+    if not match or target[match.end():].startswith("*"):
+        return None
+    rest = target[match.end():]
+    if not rest or rest.startswith("^"):
+        return ""
+    if not rest.startswith(("/", "?")):
+        return None
+
+    prefix: list[str] = []
+    index = 0
+    while index < len(rest):
+        char = rest[index]
+        if char in "*^":
+            break
+        if char == "\\\\":
+            # Escaped ABP syntax is not interpreted here; keep the overlap conservative.
+            return None
+        if char == "|":
+            break
+        prefix.append(char)
+        index += 1
+    return "".join(prefix)
+
+
+def url_patterns_may_overlap(blocking_pattern: str, exception_pattern: str) -> bool:
+    """Disprove overlap only when both patterns require incompatible literal path prefixes."""
+    blocking_prefix = literal_anchored_url_prefix(blocking_pattern)
+    exception_prefix = literal_anchored_url_prefix(exception_pattern)
+    if blocking_prefix is None or exception_prefix is None:
+        return True
+    if not blocking_prefix or not exception_prefix:
+        return True
+    block = blocking_prefix.casefold()
+    exception = exception_prefix.casefold()
+    return block.startswith(exception) or exception.startswith(block)
+
+
 def build_exception_host_index(
     entries: list[tuple[
         str | None,
+        str,
         tuple[frozenset[str] | None, frozenset[str]],
         tuple[frozenset[str] | None, frozenset[str]],
     ]],
 ) -> tuple[dict, list[tuple]]:
-    """Index exception scopes by reversed DNS labels and retain request predicates."""
+    """Index exception scopes by reversed DNS labels and retain URL/type/method predicates."""
     root = {"children": {}, "entries": [], "subtree": []}
     global_entries: list[tuple] = []
-    for host, type_predicate, method_predicate in entries:
-        entry = (type_predicate, method_predicate)
+    for host, pattern, type_predicate, method_predicate in entries:
+        entry = (pattern, type_predicate, method_predicate)
         if host is None:
             global_entries.append(entry)
             continue
@@ -379,7 +423,9 @@ def exception_may_overlap(
             candidates.extend(node["subtree"])
 
     block_type, block_method = blocking_scope
-    for exception_type, exception_method in candidates:
+    for exception_pattern, exception_type, exception_method in candidates:
+        if not url_patterns_may_overlap(blocking_pattern, exception_pattern):
+            continue
         if predicates_are_disjoint(block_type, exception_type):
             continue
         if predicates_are_disjoint(block_method, exception_method):
@@ -724,7 +770,7 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
         host = literal_host_anchor(pattern) if options is not None else None
         if options is None:
             unrestricted = (None, frozenset())
-            descriptor = (host, unrestricted, unrestricted)
+            descriptor = (host, pattern, unrestricted, unrestricted)
             all_exception_entries.append(descriptor)
             important_all_exception_entries.append(descriptor)
             unsafe_exception_entries.append(descriptor)
@@ -739,7 +785,7 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
         type_predicate, method_predicate = request_scope_predicates(
             options, exception=True
         )
-        descriptor = (host, type_predicate, method_predicate)
+        descriptor = (host, pattern, type_predicate, method_predicate)
         all_exception_entries.append(descriptor)
 
         if is_important:
