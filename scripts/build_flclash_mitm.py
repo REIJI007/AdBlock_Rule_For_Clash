@@ -796,6 +796,12 @@ def classify_rule(line: str, stats: Counter[str]) -> tuple[str, str, bool] | Non
     if domain_match:
         domain = normalize_domain(domain_match.group(1))
         if domain:
+            if "match-case" in option_names:
+                expression = abp_to_regex(pattern, True)
+                if expression is None:
+                    stats["unsupported"] += 1
+                    return None
+                return "url", expression, important
             return "domain", domain, important
 
     expression = abp_to_regex(pattern, "match-case" in option_names)
@@ -924,14 +930,6 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
                 stats["disabled_by_exact_exception"] += 1
             return
 
-        if kind == "domain":
-            value = abp_to_regex(
-                source_pattern,
-                "match-case" in {option_key(option) for option in options},
-            )
-            if value is None:
-                stats["unsupported"] += 1
-                return
         bucket = ("important_" if important else "") + kind
         rules[bucket].add(value)
         if kind == "method":
@@ -1028,6 +1026,21 @@ def quote_module_field(value: str) -> str:
     return '"' + value.replace('"', r'\"') + '"'
 
 
+def domain_host_regex_batches(hosts: set[str], batch_size: int = 256) -> list[str]:
+    """Compress many ||host^ filters into bounded URL-regex alternatives."""
+    ordered = sorted(hosts, key=str.casefold)
+    batches: list[str] = []
+    for offset in range(0, len(ordered), batch_size):
+        alternatives = "|".join(
+            re.escape(host) for host in ordered[offset:offset + batch_size]
+        )
+        batches.append(
+            r"(?i)^https?://(?:[^/?#]+\.)*(?:" + alternatives
+            + r")(?:[^A-Za-z0-9_.%-]|$)"
+        )
+    return batches
+
+
 def write_module(
     output: Path,
     source_url: str,
@@ -1111,9 +1124,12 @@ def write_module(
             write_identity(value)
 
         # Important blockers run before ordinary exceptions.
-        for bucket in ("important_domain", "important_url"):
-            for expression in sorted(rules.get(bucket, set()), key=str.casefold):
-                write_reject(expression)
+        for expression in domain_host_regex_batches(
+            rules.get("important_domain", set())
+        ):
+            write_reject(expression)
+        for expression in sorted(rules.get("important_url", set()), key=str.casefold):
+            write_reject(expression)
 
         for value in sorted(rules.get("important_method", set()), key=str.casefold):
             expression, method = value.rsplit("\t", 1)
@@ -1132,9 +1148,10 @@ def write_module(
         for value in sorted(rules.get("exception", set()), key=str.casefold):
             write_identity(value)
 
-        for bucket in ("domain", "url"):
-            for expression in sorted(rules.get(bucket, set()), key=str.casefold):
-                write_reject(expression)
+        for expression in domain_host_regex_batches(rules.get("domain", set())):
+            write_reject(expression)
+        for expression in sorted(rules.get("url", set()), key=str.casefold):
+            write_reject(expression)
 
         for value in sorted(rules.get("method", set()), key=str.casefold):
             expression, method = value.rsplit("\t", 1)
@@ -1154,8 +1171,11 @@ def write_module(
         stream.write("hostname = %INSERT% *\n")
 
     size = output.stat().st_size
-    if size >= 95 * 1024 * 1024:
-        raise RuntimeError(f"{output} is {size} bytes; exceeds the safe GitHub file-size threshold.")
+    if size >= 64 * 1024 * 1024:
+        raise RuntimeError(
+            f"{output} is {size:,} bytes; exceeds Concord's default 64 MiB module limit. "
+            "Split or reduce the generated module before publishing."
+        )
     report["output_bytes"] = size
     report["mitm_hostname_scope"] = "all hosts (insert-first)"
     report["output_path"] = str(output)
