@@ -184,15 +184,15 @@ def request_head_pattern(
     method_prefix = ""
     if methods is not None:
         alternatives = "|".join(re.escape(item) for item in sorted(methods))
-        method_prefix = "^(?:" + alternatives + r")\\s"
+        method_prefix = "^(?:" + alternatives + r")\s"
 
     destination_condition = ""
     if destinations is not None:
         alternatives = "|".join(re.escape(item) for item in sorted(destinations))
-        destination_condition = r"Sec-Fetch-Dest:[ \\t]*(?:" + alternatives + r")\\r?$"
+        destination_condition = r"Sec-Fetch-Dest:[ \t]*(?:" + alternatives + r")\r?$"
 
     if method_prefix and destination_condition:
-        return "(?is)" + method_prefix + r"[\\s\\S]*?\\r\\n" + destination_condition
+        return "(?is)" + method_prefix + r"[\s\S]*?\r\n" + destination_condition
     if method_prefix:
         return "(?i)" + method_prefix
     return "(?im)^" + destination_condition
@@ -610,14 +610,16 @@ def classify_rule(line: str, stats: Counter[str]) -> tuple[str, str, bool] | Non
 
     important = "important" in option_names
     method_options = [option for option in options if option_key(option) == "method"]
+    type_options = [
+        option for option in options if option_key(option) in REQUEST_TYPE_OPTIONS
+    ]
     context_options = [
         option for option in options
-        if option_key(option) not in SAFE_OPTIONS and option_key(option) != "method"
+        if option_key(option) not in SAFE_OPTIONS
+        and option_key(option) not in REQUEST_TYPE_OPTIONS
+        and option_key(option) not in {"method", "all"}
     ]
-    if context_options:
-        # Browser/document context, resource type and party modifiers are not
-        # inferred from Referer or other optional headers. Without the browser's
-        # initiator metadata they cannot be translated equivalently.
+    if context_options or any(option.strip().startswith("~") for option in options if option_key(option) == "all"):
         stats["context_modifier_rules_skipped"] += 1
         for option in context_options:
             stats[f"context_modifier_{option_key(option)}_skipped"] += 1
@@ -625,28 +627,47 @@ def classify_rule(line: str, stats: Counter[str]) -> tuple[str, str, bool] | Non
                 stats["negated_context_modifier_rules_skipped"] += 1
         return None
 
-    if method_options:
-        # Concord's URL Rewrite engine can match both the full URL and the
-        # decrypted HTTP request line. A single positive method token is exact;
-        # negated, repeated or compound forms are deliberately skipped.
-        option = method_options[0]
-        method = option.split("=", 1)[1].strip()
-        if (
-            len(method_options) != 1
-            or option.strip().startswith("~")
-            or not method
-            or any(
-                not re.fullmatch(r"[!#$%&'*+.^_`~0-9A-Za-z-]+", token)
-                for token in method.split("|")
-            )
-        ):
-            stats["unsupported_method_modifier"] += 1
+    type_predicate, method_predicate = request_scope_predicates(options)
+    type_allow, _ = type_predicate
+    method_allow, _ = method_predicate
+
+    if type_options:
+        unsupported_types = [
+            option for option in type_options
+            if option_key(option) not in FETCH_DEST_VALUES
+        ]
+        if unsupported_types or type_allow is None or not type_allow:
+            stats["context_modifier_rules_skipped"] += 1
+            for option in type_options:
+                if option_key(option) not in FETCH_DEST_VALUES:
+                    stats[f"context_modifier_{option_key(option)}_skipped"] += 1
+            if any(option.strip().startswith("~") for option in type_options) and type_allow is None:
+                stats["negated_context_modifier_rules_skipped"] += 1
             return None
+
+    if method_options and (method_allow is None or not method_allow):
+        stats["unsupported_method_modifier"] += 1
+        return None
+
+    if type_options or method_options:
         expression = abp_to_regex(pattern, "match-case" in option_names)
         if expression is None:
             stats["unsupported"] += 1
             return None
-        return "method", expression + "\t" + method, important
+
+        if method_options and not type_options:
+            methods = "|".join(sorted(method_allow))
+            return "method", expression + "\t" + methods, important
+
+        head = request_head_pattern(
+            method_allow if method_options else None,
+            type_allow if type_options else None,
+        )
+        if method_options:
+            stats["method_and_type_conditioned_rules"] += 1
+        if type_options:
+            stats["resource_type_conditioned_rules"] += 1
+        return "request_head", expression + "\t" + head, important
 
     domain_match = DOMAIN_ONLY_RE.fullmatch(pattern)
     if domain_match:
@@ -659,7 +680,6 @@ def classify_rule(line: str, stats: Counter[str]) -> tuple[str, str, bool] | Non
         stats["unsupported"] += 1
         return None
     return "url", expression, important
-
 
 def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]:
     disabled = collect_badfilters(path)
