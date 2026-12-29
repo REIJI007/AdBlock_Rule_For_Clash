@@ -170,6 +170,22 @@ def collect_exceptions(
     return exceptions
 
 
+def pattern_to_condition(pattern: str, match_case: bool) -> str | None:
+    """Translate one ABP network pattern into a Concord logical-rule operand."""
+    domain_match = DOMAIN_ONLY_RE.fullmatch(pattern)
+    if domain_match:
+        domain = normalize_domain(domain_match.group(1))
+        if domain:
+            return f"DOMAIN-SUFFIX,{domain}"
+
+    expression = abp_to_regex(pattern, match_case)
+    if expression is None:
+        return None
+    # Quoting preserves commas inside URL-REGEX. Escape literal quotes as regex hex.
+    expression = expression.replace('"', r"\x22")
+    return 'URL-REGEX,"' + expression + '"'
+
+
 def build_condition_host_index(
     entries: list[tuple[str | None, str]],
 ) -> tuple[dict, list[str]]:
