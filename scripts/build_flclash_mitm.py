@@ -730,9 +730,12 @@ def classify_rule(line: str, stats: Counter[str]) -> tuple[str, str, bool] | Non
         option for option in options
         if option_key(option) not in SAFE_OPTIONS
         and option_key(option) not in REQUEST_TYPE_OPTIONS
-        and option_key(option) != "method"
+        and option_key(option) not in {"method", "all"}
     ]
-    if context_options:
+    if context_options or any(
+        option_key(option) == "all" and option.strip().startswith("~")
+        for option in options
+    ):
         stats["context_modifier_rules_skipped"] += 1
         for option in context_options:
             stats[f"context_modifier_{option_key(option)}_skipped"] += 1
@@ -997,8 +1000,10 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
     return rules, {**metadata, **{key: int(value) for key, value in stats.items()}}
 
 def validate_compilation_yield(variant: str, report: dict[str, int | str]) -> None:
-    """Refuse to publish a syntactically valid but behaviorally empty module."""
-    supported = int(report.get("supported_unique", 0))
+    """Refuse to publish a syntactically valid module with no blocking filters."""
+    supported = int(
+        report.get("strict_rule_count", report.get("supported_unique", 0))
+    )
     if supported == 0:
         document_exceptions = int(report.get("document_exception_rules", 0))
         raise RuntimeError(
@@ -1007,6 +1012,7 @@ def validate_compilation_yield(variant: str, report: dict[str, int | str]) -> No
             "the current module format cannot evaluate browser page initiators exactly. "
             "Refusing to overwrite the last known module with an empty one."
         )
+
 
 
 def quote_module_field(value: str) -> str:
