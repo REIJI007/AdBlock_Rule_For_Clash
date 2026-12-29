@@ -1055,8 +1055,8 @@ def write_module(
         )
         stream.write(
             "# Translatable ABP exceptions are first-match identity rewrites placed before "
-            "the corresponding blocking phase. Unsupported exceptions that may overlap a "
-            "blocker cause that blocker to be omitted rather than over-blocked.\n"
+            "the corresponding blocking phase. Unsupported exceptions are ignored individually "
+            "and may therefore differ from upstream on pages requiring those exceptions.\n"
         )
         stream.write(
             "# Page/initiator conditions, unsupported resource types, response-header "
