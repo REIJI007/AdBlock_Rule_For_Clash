@@ -474,23 +474,24 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
     disabled = collect_badfilters(path)
     exceptions = collect_exceptions(path, disabled)
 
-    # A context-free exception can be represented exactly as NOT(pattern) inside
-    # the blocking rule. Exceptions with resource/initiator conditions cannot:
-    # these remain conflict checks and may force a candidate block to be skipped.
+    # Only emit exception filters whose semantics can be expressed exactly by
+    # this destination-URL rule target. Context-dependent or unparseable
+    # exceptions (including $document) are ignored: they must not be narrowed
+    # to destination-host allow rules or treated as global conflicts that erase
+    # otherwise-supported blocking rules.
     safe_entries: list[tuple[str | None, str]] = []
     important_safe_entries: list[tuple[str | None, str]] = []
-    context_conflicts: list[str | None] = []
-    priority_context_conflicts: list[str | None] = []
     exception_keys: set[tuple[str, tuple[str, ...]]] = set()
     priority_exception_keys: set[tuple[str, tuple[str, ...]]] = set()
     exception_rules_with_condition = 0
     document_exception_count = 0
+    document_exception_ignored_count = 0
+    ignored_exception_count = 0
     important_exception_count = 0
 
     for pattern, options in exceptions:
         if options is None:
-            context_conflicts.append(None)
-            priority_context_conflicts.append(None)
+            ignored_exception_count += 1
             continue
 
         option_names = {option_key(option) for option in options}
@@ -503,35 +504,28 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
         if is_important:
             important_exception_count += 1
 
-        key = canonical_badfilter_key(pattern, options)
-        exception_keys.add(key)
-        if is_document or is_important:
-            priority_exception_keys.add(key)
-
-        host = None if is_document else literal_host_anchor(pattern)
         condition = None if has_context else pattern_to_condition(
             pattern, "match-case" in option_names
         )
-
-        if condition is not None:
-            safe_entries.append((host, condition))
-            exception_rules_with_condition += 1
-            if is_important:
-                important_safe_entries.append((host, condition))
+        if condition is None:
+            ignored_exception_count += 1
+            if is_document:
+                document_exception_ignored_count += 1
             continue
 
-        # Document exceptions allow requests initiated by a page, not just
-        # requests sent to the page's own host. Unknown or context-dependent
-        # exceptions therefore cannot be safely narrowed by destination host.
-        conflict_host = None if is_document else host
-        context_conflicts.append(conflict_host)
-        if is_document or is_important:
-            priority_context_conflicts.append(conflict_host)
+        key = canonical_badfilter_key(pattern, options)
+        exception_keys.add(key)
+        if is_important:
+            priority_exception_keys.add(key)
+
+        host = literal_host_anchor(pattern)
+        safe_entries.append((host, condition))
+        exception_rules_with_condition += 1
+        if is_important:
+            important_safe_entries.append((host, condition))
 
     safe_index = build_condition_host_index(safe_entries)
     important_safe_index = build_condition_host_index(important_safe_entries)
-    context_conflict_index = build_exception_host_index(context_conflicts)
-    priority_context_conflict_index = build_exception_host_index(priority_context_conflicts)
 
     stats: Counter[str] = Counter()
     stats["exception_rules_unique"] = len(exceptions)
@@ -549,6 +543,8 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
     stats["important_exception_rules"] = important_exception_count
     stats["exact_exception_keys"] = len(exception_keys)
     stats["priority_exception_keys"] = len(priority_exception_keys)
+    stats["document_exception_rules_ignored"] = document_exception_ignored_count
+    stats["exceptions_ignored_untranslatable"] = ignored_exception_count
     for counter_name in (
         "disabled_by_exact_exception",
         "disabled_by_important_exception",
@@ -587,13 +583,6 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
                 stats["disabled_by_important_exception"] += 1
             else:
                 stats["disabled_by_exact_exception"] += 1
-            return
-
-        active_conflicts = (
-            priority_context_conflict_index if important else context_conflict_index
-        )
-        if exception_may_overlap(source_pattern, active_conflicts):
-            stats["skipped_due_to_exception_overlap"] += 1
             return
 
         host = literal_host_anchor(source_pattern)
@@ -701,8 +690,12 @@ def write_module(
         stream.write(f"# Translated unique domain rules: {report.get('domain_unique', 0)}\n")
         stream.write(f"# Translated unique URL-REGEX rules: {report.get('url_regex_unique', 0)}\n")
         stream.write(
-            "# Conversion mode: strict semantic subset; incompatible rules and possible "
-            "exception conflicts are omitted, never widened.\n"
+            "# Conversion mode: exact supported subset; unsupported/context-dependent "
+            "exceptions are ignored, never approximated as destination-host rules.\n"
+        )
+        stream.write(
+            "# Note: ignored exceptions (including $document) cannot be enforced by this "
+            "rule-only target; exact upstream parity is limited to supported filters.\n"
         )
         stream.write(
             f"# Strict translated unique rules: {report.get('strict_rule_count', report.get('supported_unique', 0))}\n"
@@ -847,8 +840,11 @@ def main() -> int:
         "compiled_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "outputs": reports,
         "note": (
-            "Strict semantic subset. Only conditions proven equivalent by the current compiler are emitted. "
-            "Unsupported request context and uncertain exception overlap are skipped, never widened. "
+            "Exact supported subset. Blocking rules with unsupported request-context modifiers are skipped. "
+            "Context-free exceptions are encoded as AND/NOT conditions. Context-dependent or unparseable "
+            "exceptions (including $document) are reported and ignored rather than approximated. "
+            "Because the target rule engine lacks browser page/document context, ignored exceptions can "
+            "make the generated subset differ from upstream for those pages; full parity is not claimed. "
             "A zero-rule result is a build error and cannot overwrite the last known module."
         ),
     }, ensure_ascii=False, indent=2))
