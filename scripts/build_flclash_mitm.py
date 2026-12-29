@@ -988,17 +988,20 @@ def write_module(
         stream.write(f"# Translated unique domain rules: {report.get('domain_unique', 0)}\n")
         stream.write(f"# Translated unique URL-REGEX rules: {report.get('url_regex_unique', 0)}\n")
         stream.write(f"# Translated unique method-conditioned URL Rewrite rules: {report.get('method_unique', 0)}\n")
+        stream.write(f"# Translated unique request-head rules: {report.get('request_head_unique', 0)}\n")
+        stream.write(f"# Resource-type-conditioned filters translated: {report.get('resource_type_conditioned_rules_translated', 0)}\n")
+        stream.write(f"# Method plus resource-type filters translated: {report.get('method_and_type_conditioned_rules', 0)}\n")
         stream.write(
             "# Conversion mode: exact supported subset. A filter with an overlapping "
             "untranslatable exception is omitted rather than over-blocked.\n"
         )
         stream.write(
             "# Page/initiator conditions, unsupported resource types, response-header predicates "
-            "and cosmetic filters are omitted rather than approximated.\\n"
+            "and cosmetic filters are omitted rather than approximated.\n"
         )
         stream.write(
             "# Supported resource types are matched against Sec-Fetch-Dest in decrypted "
-            "HTTP request headers; missing metadata never becomes a generic block.\\n"
+            "HTTP request headers; missing metadata never becomes a generic block.\n"
         )
         stream.write(f"# Translated request-head rules: {report.get('request_head_unique', 0)}\\n")
         stream.write(
