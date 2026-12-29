@@ -1,0 +1,93 @@
+#!name=AdBlock Rule Collection Full
+#!desc=ABP filters for all-host HTTPS MITM on FlClash.
+#!author=REIJI007
+#!homepage=https://github.com/REIJI007/AdBlock_Rule_For_Clash
+#!category=AdBlock
+# Source: https://raw.githubusercontent.com/REIJI007/Adblock-Rule-Collection/main/ADBLOCK_RULE_COLLECTION.txt
+# Upstream project: https://github.com/REIJI007/Adblock-Rule-Collection
+# License references: GPL-3.0 and CC BY-NC-SA 4.0; retain upstream attribution.
+# Source generated: 2026-12-30 00:56:09 (UTC+8)
+# Source declared rule count: 1091059
+# Source SHA256: 76bbd7a94f1fd11cdbfcc8b53f85f51b41c3ae95cf6cfe1e580db3846a29f983
+# Translated unique domain rules: 6
+# Translated unique URL-REGEX rules: 65
+# Conversion mode: exact supported subset; unsupported/context-dependent exceptions are ignored, never approximated as destination-host rules.
+# Note: ignored exceptions (including $document) cannot be enforced by this rule-only target; exact upstream parity is limited to supported filters.
+# Strict translated unique rules: 71
+# MITM scope: ALL HTTPS HOSTS, inserted before existing host exclusions. Install and trust the FlClash CA; review the security and compatibility implications before enabling.
+
+[Rule]
+DOMAIN-SUFFIX,adserver.inflightinternet.com,REJECT
+DOMAIN-SUFFIX,adsrvmedia.adk2.co,REJECT
+DOMAIN-SUFFIX,bet.championat.com,REJECT
+DOMAIN-SUFFIX,metrika.lookmovie.io,REJECT
+DOMAIN-SUFFIX,pixel.wp.pl,REJECT
+DOMAIN-SUFFIX,telemetry.adsninja.ca,REJECT
+AND,((URL-REGEX,"(?i)/apu\.php\?.*&zoneid="),(NOT,((DOMAIN-SUFFIX,connectivitycheck.gstatic.com)))),REJECT
+AND,((URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*cmp\..*\.no(?:[^A-Za-z0-9_.%-]|$).*/metrics/"),(NOT,((DOMAIN-SUFFIX,connectivitycheck.gstatic.com)))),REJECT
+AND,((URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*gamecopyworld\..*/games/js/tc_.*\.js"),(NOT,((DOMAIN-SUFFIX,connectivitycheck.gstatic.com)))),REJECT
+AND,((URL-REGEX,"(?i)stun:1755001826:443"),(NOT,((DOMAIN-SUFFIX,connectivitycheck.gstatic.com)))),REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*ads\.comperia\.pl/www/delivery/afr\.php",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*api\.github\.com/_private/browser/stats",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*app\.usercentrics\.eu/session/1px\.png",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*attservicesinc\.tt\.omtrdc\.net/m2/attservicesinc/mbox/json\?mbox=",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*capi\.connatix\.com/metrics/",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*capi\.connatix\.com/tr/",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*cdn\.adsninja\.ca/.*an_sn\.js(?:[^A-Za-z0-9_.%-]|$)",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*cdn\.adsninja\.ca/adsninja_worker\.js(?:[^A-Za-z0-9_.%-]|$)",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*cdn\.adsninja\.ca/biddertypelibrary/",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*cdn\.privacy\-mgmt\.com/wrapper/metrics",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*cdn\.statically\.io/img/sektekomik\.com.*\.gif",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*consent\.gameforge\.com/cookiebanner\.js",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*deloplen\.com/afu\.php\?",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*deloton\.com(?:[:/?#]|$)",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*eontent\.streamplay\.to/apv\.hh\?",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*evtubescms\.phncdn\.com/pre_videos(?:[^A-Za-z0-9_.%-]|$)",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*evtubescms\.phncdn\.com/videos/.*/mp4_480\.mp4",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*exoclick\.com/ad_track\.js",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*gamesrepacks\.com/wp-content/plugins/deblocker/",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*github\.com/notifications/beacon/",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*ins\.connatix\.com/.*/insights",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*karistudio\.com/wp-content/plugins/wp-statistics/assets/js/tracker\.js(?:[^A-Za-z0-9_.%-]|$)",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*karistudio\.com/wp-content/themes/blogarise-child/check2\.js",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*lolcalhost\.ru/aclib\.js",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*ltn\.hitomi\.la/RaCtICanTi24\.js",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*ltn\.hitomi\.la/thlYeSta6\.js",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*m\.timesofindia\.com/common_cube\.cms",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*mega4upload\.net/js/dlcheck\.js",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*megaup\.net/imageads/",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*megaup\.net/images/ads/",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*mgid\.com/mghtml/framehtml/",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*oclasrv\.com(?:[:/?#]|$)",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*pop\.iamcdn\.net/players/playhydraxb\.min\.js",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*pornhub\.com/video/category_tracker\?e=",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*pornxs\.com/ajax\.php\?action=get_link",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*powvideo\.net/bun/",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*r\.trojmiasto\.pl/www/delivery/.*\.php\?.*=banner.*vast",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*realmadryt\.pl/api/v1/client-log$",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*roblox\.com/user-sponsorship/",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*rule34hentai\.net/javascript_rotator.*\.php",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*rule34hentai\.net/javascript_rotator\.php",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*rule34hentai\.net/javascript_rotatortopbanner\.php",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*sawlive\.tv/ad",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*seekingalpha\.com/boot_data\.js",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*spezialklinik\-neukirchen\.de/matomo/matomo\.js",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*static\.depositfiles\.com/js/utar.*\.js",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*steepto\.com/mghtml/framehtml/",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*tempest\.services\.disqus\.com/ads-iframe(?:[^A-Za-z0-9_.%-]|$)",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*twitchnosub\.com/static/js/app\.js",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*tyna\.info\.pl/pl/js/new-system\.js",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*uptostream\.com/assets/coinif\.php",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*usercentrics\.eu/uct\?",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*vercanalestv\.com/ad300\.html",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*vercanalestv\.com/publimia\.html",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*videoplaza\.tv/proxy/distributor/.*\.weburl=https://www\.voot\.com/",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*vidomo\.xyz/assets/js/devtools-detector\.js",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*vidoza\.net/sw\.js",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*vk\.com/reforged_widget\.php",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*widgets\.trustedshops\.com/reviews/tsSticker/.*\.gif\?",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*yibian\.hopto\.org/apng/load\.php",REJECT
+URL-REGEX,"(?i)^https?://(?:[^/?#]+\.)*youtube\.com/get_video_info\?.*=adunit&",REJECT
+
+[MITM]
+hostname = %INSERT% *
