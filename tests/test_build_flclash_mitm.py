@@ -64,6 +64,21 @@ class FilterParserTests(unittest.TestCase):
             ("url", r"^https?://(?:[^/?#]+\.)*ads\.example\.com/Banner(?:[^A-Za-z0-9_.%-]|$)", False),
         )
 
+    def test_positive_single_method_modifier_is_translated(self):
+        result, stats = self.classify("||ads.example.com^$method=POST")
+        self.assertEqual(
+            result,
+            ("method", r"(?i)^https?://(?:[^/?#]+\\.)*ads\\.example\\.com(?:[^A-Za-z0-9_.%-]|$)\tPOST", False),
+        )
+        self.assertEqual(stats["context_modifier_rules_skipped"], 0)
+
+    def test_negated_or_compound_method_modifier_is_skipped(self):
+        for modifier in ("~method=POST", "method=GET|POST", "method=bad method"):
+            with self.subTest(modifier=modifier):
+                result, stats = self.classify("||ads.example.com^$" + modifier)
+                self.assertIsNone(result)
+                self.assertEqual(stats["unsupported_method_modifier"], 1)
+
     def test_context_modifiers_are_skipped_instead_of_widened(self):
         result, stats = self.classify("||ads.example.com^$script,third-party")
         self.assertIsNone(result)
@@ -181,7 +196,7 @@ class FilterParserTests(unittest.TestCase):
         self.assertEqual(report["exception_rules_compiled_as_conditions"], 1)
         self.assertEqual(report["rules_rewritten_with_exceptions"], 1)
 
-    def test_untranslatable_context_exception_is_ignored_not_approximated(self):
+    def test_untranslatable_context_exception_drops_overlapping_blockers(self):
         with tempfile.TemporaryDirectory() as temp:
             source = Path(temp) / "filters.txt"
             source.write_text(
@@ -191,14 +206,14 @@ class FilterParserTests(unittest.TestCase):
                 encoding="utf-8",
             )
             rules, report = parse_source(source)
-        self.assertIn("DOMAIN-SUFFIX,ads.example.com", rules["domain"])
+        self.assertNotIn("DOMAIN-SUFFIX,ads.example.com", rules["domain"])
         self.assertIn("DOMAIN-SUFFIX,ads.other.net", rules["domain"])
         self.assertEqual(report["exception_rules_with_literal_host"], 1)
         self.assertEqual(report["exceptions_ignored_untranslatable"], 1)
-        self.assertEqual(report.get("skipped_due_to_exception_overlap", 0), 0)
+        self.assertEqual(report["skipped_due_to_untranslatable_exception_overlap"], 1)
 
     def test_context_conditions_are_never_widened_into_unconditional_rules(self):
-        for modifier in ("method=POST", "domain=publisher.example", "third-party", "~image"):
+        for modifier in ("domain=publisher.example", "third-party", "~image"):
             with self.subTest(modifier=modifier):
                 result, stats = self.classify("||ads.example.com^$" + modifier)
                 self.assertIsNone(result)
@@ -288,11 +303,11 @@ class FilterParserTests(unittest.TestCase):
         self.assertIn("DOMAIN-SUFFIX,ads.example.net", rules["important_domain"])
         self.assertIn("DOMAIN-SUFFIX,ads.other.net", rules["domain"])
         # Do not weaken $document into a destination-host exception.
-        self.assertIn("DOMAIN-SUFFIX,publisher.example.com", rules["domain"])
+        self.assertNotIn("DOMAIN-SUFFIX,publisher.example.com", rules["domain"])
         self.assertEqual(report["document_exception_rules"], 1)
         self.assertEqual(report["document_exception_rules_ignored"], 1)
         self.assertEqual(report["exceptions_ignored_untranslatable"], 1)
-        self.assertEqual(report["skipped_due_to_exception_overlap"], 0)
+        self.assertEqual(report["skipped_due_to_untranslatable_exception_overlap"], 1)
 
     def test_writer_serializes_compiled_conditions_once(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -302,6 +317,7 @@ class FilterParserTests(unittest.TestCase):
                 "important_url": set(),
                 "domain": {"DOMAIN-SUFFIX,ads.example.com"},
                 "url": {'URL-REGEX,"(?i)ad{1,3}script"'},
+                "method": {r"(?i)^https?://ads\\.example/\tPOST"},
             }
             write_module(
                 output,
@@ -317,6 +333,10 @@ class FilterParserTests(unittest.TestCase):
         self.assertIn('URL-REGEX,"(?i)ad{1,3}script",REJECT', content)
         self.assertNotIn("DOMAIN-SUFFIX,DOMAIN-SUFFIX", content)
         self.assertNotIn('URL-REGEX,"URL-REGEX,', content)
+        self.assertIn(
+            '"(?i)^https?://ads\\\\.example/" "^POST\\\\s" url-and-header reject',
+            content,
+        )
 
     def test_zero_rule_build_is_rejected_instead_of_publishing_empty_module(self):
         with self.assertRaisesRegex(RuntimeError, "zero effective blocking rules"):
