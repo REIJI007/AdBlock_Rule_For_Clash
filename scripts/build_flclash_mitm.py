@@ -805,11 +805,9 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
     disabled = collect_badfilters(path)
     exceptions = collect_exceptions(path, disabled)
 
-    # Exceptions that can be represented exactly become identity URL rewrites.
-    # Untranslatable exceptions remain in the conservative overlap index: a
-    # blocker is omitted when its URL/request scope may intersect one of them.
-    unsafe_exception_entries: list[tuple] = []
-    important_unsafe_exception_entries: list[tuple] = []
+    # Keep every exception that the MITM engine can reproduce as an identity
+    # URL rewrite. Unsupported exceptions are reported and ignored individually;
+    # they do not erase otherwise translatable blocking rules.
     exception_keys: set[tuple[str, tuple[str, ...]]] = set()
     priority_exception_keys: set[tuple[str, tuple[str, ...]]] = set()
     exception_rewrites: set[str] = set()
@@ -820,17 +818,15 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
     important_exception_count = 0
 
     for pattern, options in exceptions:
-        if options is None:
-            unrestricted = (None, frozenset())
-            descriptor = (None, pattern, unrestricted, unrestricted)
-            unsafe_exception_entries.append(descriptor)
-            important_unsafe_exception_entries.append(descriptor)
-            ignored_exception_count += 1
-            continue
+        if options is not None:
+            option_names = {option_key(option) for option in options}
+            is_document = "document" in option_names
+            is_important = "important" in option_names
+        else:
+            option_names = set()
+            is_document = False
+            is_important = False
 
-        option_names = {option_key(option) for option in options}
-        is_document = "document" in option_names
-        is_important = "important" in option_names
         if is_document:
             document_exception_count += 1
         if is_important:
@@ -838,16 +834,6 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
 
         compiled = exception_to_rewrite(pattern, options)
         if compiled is None:
-            type_predicate, method_predicate = request_scope_predicates(
-                options, exception=True
-            )
-            # A $document exception is keyed by the page URL, not the resource
-            # URL. Its page-wide scope cannot be narrowed to this destination host.
-            host = None if is_document else literal_host_anchor(pattern)
-            descriptor = (host, pattern, type_predicate, method_predicate)
-            unsafe_exception_entries.append(descriptor)
-            if is_important:
-                important_unsafe_exception_entries.append(descriptor)
             ignored_exception_count += 1
             if is_document:
                 document_exception_ignored_count += 1
@@ -860,15 +846,10 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
         else:
             exception_rewrites.add(encoded)
 
-        key = canonical_badfilter_key(pattern, options)
+        key = canonical_badfilter_key(pattern, options or [])
         exception_keys.add(key)
         if is_important:
             priority_exception_keys.add(key)
-
-    unsafe_exception_index = build_exception_host_index(unsafe_exception_entries)
-    important_unsafe_exception_index = build_exception_host_index(
-        important_unsafe_exception_entries
-    )
 
     stats: Counter[str] = Counter()
     stats["exception_rules_unique"] = len(exceptions)
@@ -894,9 +875,6 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
     for counter_name in (
         "disabled_by_exact_exception",
         "disabled_by_important_exception",
-        "skipped_due_to_exception_overlap",
-        "skipped_due_to_unbounded_block_with_exceptions",
-        "skipped_due_to_untranslatable_exception_overlap",
         "method_conditioned_rules_translated",
         "method_conditioned_rules_skipped_due_to_exception_overlap",
         "resource_type_conditioned_rules_seen",
@@ -943,45 +921,14 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
                 stats["disabled_by_exact_exception"] += 1
             return
 
-        blocking_scope = request_scope_predicates(options)
-        active_unsafe_index = (
-            important_unsafe_exception_index if important else unsafe_exception_index
-        )
-        if kind in {"method", "request_head"}:
-            # Identity exception rewrites handle every translatable exception
-            # before blockers. Only an untranslatable overlapping exception
-            # can require this blocker to be omitted.
-            if exception_may_overlap(source_pattern, blocking_scope, active_unsafe_index):
-                if kind == "method":
-                    stats["method_conditioned_rules_skipped_due_to_exception_overlap"] += 1
-                else:
-                    stats["request_head_rules_skipped_due_to_exception_overlap"] += 1
-                return
-            bucket = ("important_" if important else "") + kind
-            rules[bucket].add(value)
-            if kind == "method":
-                stats["method_conditioned_rules_translated"] += 1
-            else:
-                stats["resource_type_conditioned_rules_translated"] += 1
-                if any(option_key(option) == "method" for option in options):
-                    stats["method_and_type_conditioned_rules_translated"] += 1
-            return
-
-        unrestricted_scope = ((None, frozenset()), (None, frozenset()))
-        if exception_may_overlap(source_pattern, unrestricted_scope, active_unsafe_index):
-            stats["skipped_due_to_untranslatable_exception_overlap"] += 1
-            return
-
-        if kind == "domain":
-            expression = abp_to_regex(source_pattern, "match-case" in {
-                option_key(option) for option in options
-            })
-            if expression is None:
-                stats["unsupported"] += 1
-                return
-            rules[("important_" if important else "") + "domain"].add(expression)
-        else:
-            rules[("important_" if important else "") + "url"].add(value)
+        bucket = ("important_" if important else "") + kind
+        rules[bucket].add(value)
+        if kind == "method":
+            stats["method_conditioned_rules_translated"] += 1
+        elif kind == "request_head":
+            stats["resource_type_conditioned_rules_translated"] += 1
+            if any(option_key(option) == "method" for option in options):
+                stats["method_and_type_conditioned_rules_translated"] += 1
 
     with path.open("r", encoding="utf-8-sig", errors="replace") as stream:
         for raw in stream:
@@ -1011,8 +958,15 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
 
             if kind == "domain" and "|" in value:
                 for domain in value.split("|"):
+                    expression = abp_to_regex(
+                        f"||{domain}^",
+                        "match-case" in {option_key(option) for option in options},
+                    )
+                    if expression is None:
+                        stats["unsupported"] += 1
+                        continue
                     add_block(
-                        "domain", domain, important,
+                        "domain", expression, important,
                         f"||{domain}^", options, invalid_options
                     )
                 continue
