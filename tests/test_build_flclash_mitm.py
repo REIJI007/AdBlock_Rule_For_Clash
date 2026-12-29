@@ -196,8 +196,8 @@ class FilterParserTests(unittest.TestCase):
                 encoding="utf-8",
             )
             rules, report = parse_source(source)
-        self.assertTrue(any(r"kept\.example\.com" in item for item in rules["domain"]))
-        self.assertFalse(any(r"disabled\.example\.com" in item for item in rules["domain"]))
+        self.assertTrue("kept.example.com" in rules["domain"])
+        self.assertFalse("disabled.example.com" in rules["domain"])
         self.assertTrue(any(r"script\.example\.com" in item for item in rules["request_head"]))
         self.assertEqual(report["disabled_by_badfilter"], 2)
     def test_exact_exceptions_use_identity_rewrites_and_preserve_priority(self):
@@ -213,9 +213,9 @@ class FilterParserTests(unittest.TestCase):
                 encoding="utf-8",
             )
             rules, report = parse_source(source)
-        self.assertFalse(any(r"blocked\.example\.com" in item for item in rules["domain"]))
+        self.assertFalse("blocked.example.com" in rules["domain"])
         self.assertTrue(any(r"context\.example\.com" in item for item in rules["request_head"]))
-        self.assertFalse(any(r"important\.example\.com" in item for item in rules["important_domain"]))
+        self.assertFalse("important.example.com" in rules["important_domain"])
         self.assertGreaterEqual(len(rules["exception"]), 1)
         self.assertGreaterEqual(len(rules["important_exception"]), 1)
         self.assertEqual(report["disabled_by_exact_exception"], 1)
@@ -232,8 +232,8 @@ class FilterParserTests(unittest.TestCase):
                 encoding="utf-8",
             )
             rules, report = parse_source(source)
-        self.assertTrue(any(r"ads\.example\.com" in item for item in rules["domain"]))
-        self.assertTrue(any(r"ads\.other\.net" in item for item in rules["domain"]))
+        self.assertTrue("ads.example.com" in rules["domain"])
+        self.assertTrue("ads.other.net" in rules["domain"])
         self.assertTrue(any(r"example\.com" in item and "allowed" in item for item in rules["exception"]))
         self.assertTrue(any(r"unrelated\.example\.org" in item for item in rules["exception"]))
         self.assertEqual(report["exception_rewrites_unique"], 2)
@@ -246,7 +246,7 @@ class FilterParserTests(unittest.TestCase):
                 encoding="utf-8",
             )
             rules, report = parse_source(source)
-        self.assertTrue(any(r"ads\.example\.com" in item for item in rules["domain"]))
+        self.assertTrue("ads.example.com" in rules["domain"])
         self.assertTrue(any("generic-ad-regex" in item for item in rules["exception"]))
         self.assertEqual(report["exception_rules_compiled_as_identity_rewrites"], 1)
     def test_untranslatable_context_exception_is_ignored_without_dropping_blockers(self):
@@ -259,8 +259,8 @@ class FilterParserTests(unittest.TestCase):
                 encoding="utf-8",
             )
             rules, report = parse_source(source)
-        self.assertTrue(any(r"ads\.example\.com" in item for item in rules["domain"]))
-        self.assertTrue(any(r"ads\.other\.net" in item for item in rules["domain"]))
+        self.assertTrue("ads.example.com" in rules["domain"])
+        self.assertTrue("ads.other.net" in rules["domain"])
         self.assertEqual(report["exceptions_ignored_untranslatable"], 1)
     def test_method_filter_survives_when_exception_is_translated(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -402,8 +402,8 @@ class FilterParserTests(unittest.TestCase):
                 encoding="utf-8",
             )
             rules, report = parse_source(source)
-        self.assertTrue(any(r"ads\.example\.com" in item for item in rules["domain"]))
-        self.assertTrue(any(r"safe\.other\.net" in item for item in rules["domain"]))
+        self.assertTrue("ads.example.com" in rules["domain"])
+        self.assertTrue("safe.other.net" in rules["domain"])
         self.assertEqual(len(rules["exception"]), 100)
         self.assertLess(
             sum(len(rule) for bucket in rules.values() for rule in bucket),
@@ -418,7 +418,7 @@ class FilterParserTests(unittest.TestCase):
                 encoding="utf-8",
             )
             rules, report = parse_source(source)
-        self.assertTrue(any(r"ads\.example\.com" in item for item in rules["domain"]))
+        self.assertTrue("ads.example.com" in rules["domain"])
         self.assertTrue(any(r"example\.com" in item and "allow" in item for item in rules["exception"]))
         self.assertEqual(report["exception_rules_compiled_as_identity_rewrites"], 1)
     def test_normal_exception_does_not_override_an_important_block(self):
@@ -430,7 +430,7 @@ class FilterParserTests(unittest.TestCase):
                 encoding="utf-8",
             )
             rules, report = parse_source(source)
-        self.assertTrue(any(r"ads\.example\.com" in item for item in rules["important_domain"]))
+        self.assertTrue("ads.example.com" in rules["important_domain"])
         self.assertEqual(report.get("disabled_by_important_exception", 0), 0)
         self.assertEqual(len(rules["exception"]), 1)
     def test_document_exception_is_ignored_without_poisoning_supported_blocks(self):
@@ -444,9 +444,9 @@ class FilterParserTests(unittest.TestCase):
                 encoding="utf-8",
             )
             rules, report = parse_source(source)
-        self.assertTrue(any(r"ads\.example\.net" in item for item in rules["important_domain"]))
-        self.assertTrue(any(r"ads\.other\.net" in item for item in rules["domain"]))
-        self.assertTrue(any(r"publisher\.example\.com" in item for item in rules["domain"]))
+        self.assertTrue("ads.example.net" in rules["important_domain"])
+        self.assertTrue("ads.other.net" in rules["domain"])
+        self.assertTrue("publisher.example.com" in rules["domain"])
         self.assertEqual(report["document_exception_rules"], 1)
         self.assertEqual(report["document_exception_rules_ignored"], 1)
         self.assertEqual(report["exceptions_ignored_untranslatable"], 1)
@@ -458,7 +458,7 @@ class FilterParserTests(unittest.TestCase):
                 "exception": {r"(?i)^https?://allow\.example\.com(?:[/?#]|$)" + "\t" + ""},
                 "important_domain": set(),
                 "important_url": set(),
-                "domain": {r"(?i)^https?://(?:[^/?#]+\.)*ads\.example\.com(?:[^A-Za-z0-9_.%-]|$)"},
+                "domain": {"ads.example.com"},
                 "url": {r"(?i)ad{1,3}script"},
                 "important_method": set(),
                 "method": {r"(?i)^https?://ads\.example/" + "\t" + "POST"},
@@ -480,7 +480,7 @@ class FilterParserTests(unittest.TestCase):
         self.assertIn("[URL Rewrite]", content)
         self.assertNotIn("\n[Rule]\n", content)
         self.assertIn(
-            r'"(?i)^https?://(?:[^/?#]+\.)*ads\.example\.com(?:[^A-Za-z0-9_.%-]|$)" reject',
+            r'"(?i)^https?://(?:[^/?#]+\.)*(?:ads\.example\.com)(?:[^A-Za-z0-9_.%-]|$)" reject',
             content,
         )
         self.assertIn(
