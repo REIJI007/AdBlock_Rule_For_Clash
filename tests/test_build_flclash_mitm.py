@@ -251,12 +251,15 @@ class FilterParserTests(unittest.TestCase):
             source.write_text(
                 "||ads.example.net^$important\n"
                 "||ads.other.net^\n"
+                "||publisher.example.com^\n"
                 "@@||publisher.example.com^$document\n",
                 encoding="utf-8",
             )
             rules, report = parse_source(source)
         self.assertIn("DOMAIN-SUFFIX,ads.example.net", rules["important_domain"])
         self.assertIn("DOMAIN-SUFFIX,ads.other.net", rules["domain"])
+        # Do not weaken $document into a destination-host exception.
+        self.assertIn("DOMAIN-SUFFIX,publisher.example.com", rules["domain"])
         self.assertEqual(report["document_exception_rules"], 1)
         self.assertEqual(report["document_exception_rules_ignored"], 1)
         self.assertEqual(report["exceptions_ignored_untranslatable"], 1)
