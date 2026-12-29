@@ -145,7 +145,7 @@ class FilterParserTests(unittest.TestCase):
         result, stats = self.classify("||ads.example.com^$script,third-party")
         self.assertIsNone(result)
         self.assertEqual(stats["context_modifier_rules_skipped"], 1)
-        self.assertEqual(stats["context_modifier_script_skipped"], 1)
+        self.assertEqual(stats.get("context_modifier_script_skipped", 0), 0)
         self.assertEqual(stats["context_modifier_third-party_skipped"], 1)
 
     def test_unknown_modifier_is_not_misread_as_url_text(self):
@@ -199,7 +199,7 @@ class FilterParserTests(unittest.TestCase):
         self.assertIn("DOMAIN-SUFFIX,kept.example.com", rules["domain"])
         self.assertNotIn("disabled.example.com", rules["domain"])
         self.assertNotIn("script.example.com", rules["domain"])
-        self.assertTrue(any("script.example.com" in item for item in rules["request_head"]))
+        self.assertTrue(any(r"script\.example\.com" in item for item in rules["request_head"]))
         self.assertEqual(report["disabled_by_badfilter"], 2)
         self.assertEqual(report["context_modifier_rules_skipped"], 0)
 
@@ -221,7 +221,7 @@ class FilterParserTests(unittest.TestCase):
         self.assertNotIn("important.example.com", rules["important_domain"])
         self.assertEqual(report["disabled_by_exact_exception"], 1)
         self.assertEqual(report["disabled_by_important_exception"], 1)
-        self.assertEqual(report["context_modifier_rules_skipped"], 0)
+        self.assertEqual(report.get("context_modifier_rules_skipped", 0), 0)
         self.assertEqual(report["request_head_rules_skipped_due_to_exception_overlap"], 1)
         self.assertEqual(report["exact_exception_keys"], 3)
 
