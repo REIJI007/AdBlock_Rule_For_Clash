@@ -22,12 +22,12 @@ from tempfile import TemporaryDirectory
 SOURCES = {
     "full": (
         "https://raw.githubusercontent.com/REIJI007/Adblock-Rule-Collection/main/ADBLOCK_RULE_COLLECTION.txt",
-        "adblock_mitm_full.sgmodule",
+        "adblock_mitm_full.txt",
         "AdBlock Rule Collection Full",
     ),
     "lite": (
         "https://raw.githubusercontent.com/REIJI007/Adblock-Rule-Collection/main/ADBLOCK_RULE_COLLECTION_Lite.txt",
-        "adblock_mitm_lite.sgmodule",
+        "adblock_mitm_lite.txt",
         "AdBlock Rule Collection Lite",
     ),
 }
