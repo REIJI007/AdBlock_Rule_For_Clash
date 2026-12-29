@@ -691,10 +691,10 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
     # over-blocking where an ABP exception may apply.
     safe_entries: list[tuple[str | None, str]] = []
     important_safe_entries: list[tuple[str | None, str]] = []
-    unsafe_exception_hosts: list[str | None] = []
-    important_unsafe_exception_hosts: list[str | None] = []
-    all_exception_hosts: list[str | None] = []
-    important_all_exception_hosts: list[str | None] = []
+    unsafe_exception_entries: list[tuple] = []
+    important_unsafe_exception_entries: list[tuple] = []
+    all_exception_entries: list[tuple] = []
+    important_all_exception_entries: list[tuple] = []
     exception_keys: set[tuple[str, tuple[str, ...]]] = set()
     priority_exception_keys: set[tuple[str, tuple[str, ...]]] = set()
     exception_rules_with_condition = 0
@@ -705,21 +705,28 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
 
     for pattern, options in exceptions:
         host = literal_host_anchor(pattern) if options is not None else None
-        all_exception_hosts.append(host)
         if options is None:
-            important_all_exception_hosts.append(None)
-            unsafe_exception_hosts.append(None)
-            important_unsafe_exception_hosts.append(None)
+            unrestricted = (None, frozenset())
+            descriptor = (host, unrestricted, unrestricted)
+            all_exception_entries.append(descriptor)
+            important_all_exception_entries.append(descriptor)
+            unsafe_exception_entries.append(descriptor)
+            important_unsafe_exception_entries.append(descriptor)
             ignored_exception_count += 1
             continue
 
         option_names = {option_key(option) for option in options}
         is_document = "document" in option_names
         is_important = "important" in option_names
-        has_context = any(name not in SAFE_OPTIONS for name in option_names)
+        has_context = any(name not in SAFE_OPTIONS and name != "all" for name in option_names)
+        type_predicate, method_predicate = request_scope_predicates(
+            options, exception=True
+        )
+        descriptor = (host, type_predicate, method_predicate)
+        all_exception_entries.append(descriptor)
 
         if is_important:
-            important_all_exception_hosts.append(host)
+            important_all_exception_entries.append(descriptor)
         if is_document:
             document_exception_count += 1
         if is_important:
@@ -730,9 +737,9 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
         )
         if condition is None:
             ignored_exception_count += 1
-            unsafe_exception_hosts.append(host)
+            unsafe_exception_entries.append(descriptor)
             if is_important:
-                important_unsafe_exception_hosts.append(host)
+                important_unsafe_exception_entries.append(descriptor)
             if is_document:
                 document_exception_ignored_count += 1
             continue
@@ -742,7 +749,6 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
         if is_important:
             priority_exception_keys.add(key)
 
-        host = literal_host_anchor(pattern)
         safe_entries.append((host, condition))
         exception_rules_with_condition += 1
         if is_important:
@@ -750,13 +756,13 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
 
     safe_index = build_condition_host_index(safe_entries)
     important_safe_index = build_condition_host_index(important_safe_entries)
-    unsafe_exception_index = build_exception_host_index(unsafe_exception_hosts)
+    unsafe_exception_index = build_exception_host_index(unsafe_exception_entries)
     important_unsafe_exception_index = build_exception_host_index(
-        important_unsafe_exception_hosts
+        important_unsafe_exception_entries
     )
-    all_exception_index = build_exception_host_index(all_exception_hosts)
+    all_exception_index = build_exception_host_index(all_exception_entries)
     important_all_exception_index = build_exception_host_index(
-        important_all_exception_hosts
+        important_all_exception_entries
     )
 
     stats: Counter[str] = Counter()
@@ -787,6 +793,9 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
         "skipped_due_to_untranslatable_exception_overlap",
         "method_conditioned_rules_translated",
         "method_conditioned_rules_skipped_due_to_exception_overlap",
+        "resource_type_conditioned_rules_translated",
+        "method_and_type_conditioned_rules",
+        "request_head_rules_skipped_due_to_exception_overlap",
     ):
         stats.setdefault(counter_name, 0)
 
@@ -796,6 +805,7 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
         "domain": set(),
         "url": set(),
         "method": set(),
+        "request_head": set(),
     }
     metadata: dict[str, int | str] = {"generated": "", "declared_rules": 0}
 
@@ -821,26 +831,33 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
                 stats["disabled_by_exact_exception"] += 1
             return
 
-        # A blocker cannot safely survive an untranslatable exception that may
-        # overlap it. This avoids silently turning an ABP allow rule into an
-        # over-block. Important blockers only need to account for important
-        # exceptions, as in ABP precedence.
-        active_unsafe_index = (
-            important_unsafe_exception_index if important else unsafe_exception_index
-        )
-        if exception_may_overlap(source_pattern, active_unsafe_index):
-            stats["skipped_due_to_untranslatable_exception_overlap"] += 1
-            return
-
-        if kind == "method":
+        blocking_scope = request_scope_predicates(options)
+        if kind in {"method", "request_head"}:
+            # URL Rewrite rules cannot subtract an allow predicate from a different
+            # URL pattern. Keep them only when every active exception is provably
+            # disjoint by host, HTTP method or Fetch Metadata destination.
             active_all_index = (
                 important_all_exception_index if important else all_exception_index
             )
-            if exception_may_overlap(source_pattern, active_all_index):
-                stats["method_conditioned_rules_skipped_due_to_exception_overlap"] += 1
+            if exception_may_overlap(source_pattern, blocking_scope, active_all_index):
+                if kind == "method":
+                    stats["method_conditioned_rules_skipped_due_to_exception_overlap"] += 1
+                else:
+                    stats["request_head_rules_skipped_due_to_exception_overlap"] += 1
                 return
-            rules["method"].add(value)
-            stats["method_conditioned_rules_translated"] += 1
+            rules[kind].add(value)
+            if kind == "method":
+                stats["method_conditioned_rules_translated"] += 1
+            return
+
+        # Plain URL/domain blockers must be omitted when an untranslatable
+        # exception could apply; supported exceptions are subtracted below.
+        active_unsafe_index = (
+            important_unsafe_exception_index if important else unsafe_exception_index
+        )
+        unrestricted_scope = ((None, frozenset()), (None, frozenset()))
+        if exception_may_overlap(source_pattern, unrestricted_scope, active_unsafe_index):
+            stats["skipped_due_to_untranslatable_exception_overlap"] += 1
             return
 
         host = literal_host_anchor(source_pattern)
@@ -921,6 +938,7 @@ def parse_source(path: Path) -> tuple[dict[str, set[str]], dict[str, int | str]]
     stats["domain_unique"] = len(rules["domain"]) + len(rules["important_domain"])
     stats["url_regex_unique"] = len(rules["url"]) + len(rules["important_url"])
     stats["method_unique"] = len(rules["method"])
+    stats["request_head_unique"] = len(rules["request_head"])
     stats["strict_rule_count"] = supported
     return rules, {**metadata, **{key: int(value) for key, value in stats.items()}}
 
