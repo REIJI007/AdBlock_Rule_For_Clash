@@ -168,6 +168,63 @@ def request_scope_predicates(
     return type_predicate, method_predicate
 
 
+
+def exception_to_rewrite(
+    pattern: str,
+    options: list[str] | None,
+) -> tuple[str, str | None] | None:
+    """Compile an allow exception into an identity URL rewrite or refuse it.
+
+    Concord selects the first matching URL rewrite. Replacing the matched URL
+    substring with $0 is an identity operation, so an exception placed before
+    the matching blocker lets the request continue without changing its URL.
+    """
+    if options is None:
+        return None
+    option_names = {option_key(option) for option in options}
+    allowed = SAFE_OPTIONS | REQUEST_TYPE_OPTIONS | {"method", "all"}
+    if any(name not in allowed for name in option_names):
+        return None
+
+    type_options = [
+        option for option in options if option_key(option) in REQUEST_TYPE_OPTIONS
+    ]
+    method_options = [
+        option for option in options if option_key(option) == "method"
+    ]
+    type_predicate, method_predicate = request_scope_predicates(
+        options, exception=True
+    )
+    type_allow, _ = type_predicate
+    method_allow, _ = method_predicate
+
+    destinations = None
+    if type_options:
+        if type_allow is None or not type_allow:
+            return None
+        if any(resource_type not in FETCH_DEST_VALUES for resource_type in type_allow):
+            return None
+        destinations = frozenset(
+            destination
+            for resource_type in type_allow
+            for destination in FETCH_DEST_VALUES[resource_type]
+        )
+    if method_options and (method_allow is None or not method_allow):
+        return None
+
+    expression = abp_to_regex(pattern, "match-case" in option_names)
+    if expression is None:
+        return None
+    if not type_options and not method_options:
+        return expression, None
+
+    head = request_head_pattern(
+        method_allow if method_options else None,
+        destinations,
+    )
+    return (expression, head) if head else None
+
+
 def predicates_are_disjoint(
     left: tuple[frozenset[str] | None, frozenset[str]],
     right: tuple[frozenset[str] | None, frozenset[str]],
