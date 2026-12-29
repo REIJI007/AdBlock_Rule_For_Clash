@@ -101,12 +101,20 @@ def request_scope_predicates(
         type_options = []
         type_unknown = True
 
+    # Keep ABP resource-type identities for exception intersection even when
+    # this particular type cannot be identified by FlClash's HTTP metadata.
+    # Some legacy modifiers are aliases/subtypes of a broader ABP request type.
+    overlap_type_aliases = {
+        "object-subrequest": "object",
+        "mp4": "media",
+    }
     for option in type_options:
         key = option_key(option)
-        values = FETCH_DEST_VALUES.get(key)
-        if values is None:
+        if key not in REQUEST_TYPE_OPTIONS:
             type_unknown = True
             continue
+        identity = overlap_type_aliases.get(key, key)
+        values = {identity}
         if option.strip().startswith("~"):
             type_exclude.update(values)
         else:
@@ -661,9 +669,16 @@ def classify_rule(line: str, stats: Counter[str]) -> tuple[str, str, bool] | Non
             methods = "|".join(sorted(method_allow))
             return "method", expression + "\t" + methods, important
 
+        destinations = None
+        if type_options:
+            destinations = frozenset(
+                destination
+                for resource_type in type_allow
+                for destination in FETCH_DEST_VALUES[resource_type]
+            )
         head = request_head_pattern(
             method_allow if method_options else None,
-            type_allow if type_options else None,
+            destinations,
         )
         if method_options:
             stats["method_and_type_conditioned_rules"] += 1
