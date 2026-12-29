@@ -121,8 +121,8 @@ jobs:
         with:
           name: flclash-mitm-modules
           path: |
-            adblock_mitm_full.sgmodule
-            adblock_mitm_lite.sgmodule
+            adblock_mitm_full.txt
+            adblock_mitm_lite.txt
             build-report.json
           if-no-files-found: error
           compression-level: 0
@@ -134,7 +134,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- adblock_mitm_full.sgmodule adblock_mitm_lite.sgmodule
+          git add -- adblock_mitm_full.txt adblock_mitm_lite.txt
           if git diff --cached --quiet; then
             echo "Generated modules are unchanged."
             exit 0
