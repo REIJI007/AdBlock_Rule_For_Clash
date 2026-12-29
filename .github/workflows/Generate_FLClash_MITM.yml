@@ -100,26 +100,24 @@ jobs:
                   f"- Exact resource-type/method request-head rules: {data.get('request_head_unique', 0):,}",
                   f"- Resource-type-conditioned filters translated: {data.get('resource_type_conditioned_rules_translated', 0):,}",
                   f"- Method plus resource-type filters translated: {data.get('method_and_type_conditioned_rules_translated', 0):,}",
-                  f"- Request-head rules omitted due to overlapping exceptions: {data.get('request_head_rules_skipped_due_to_exception_overlap', 0):,}",
-                  f"- Exception filters read: {data.get('exceptions', 0):,}",
-                  f"- Document-level exceptions ignored: {data.get('document_exception_rules_ignored', 0):,}",
+                  f"- Total translated network blockers: {data.get('strict_rule_count', 0):,}",
+                  f"- Exception filters read: {data.get('exception_rules_unique', 0):,}",
+                  f"- Exceptions translated as identity rewrites: {data.get('exception_rewrites_unique', 0):,}",
                   f"- Untranslatable exceptions ignored: {data.get('exceptions_ignored_untranslatable', 0):,}",
-                  f"- Rules skipped for context modifiers: {data.get('context_modifier_rules_skipped', 0):,}",
-                  f"- Rules skipped due to untranslatable overlapping exceptions: {data.get('skipped_due_to_untranslatable_exception_overlap', 0):,}",
-                  f"- Method rules skipped due to overlapping exceptions: {data.get('method_conditioned_rules_skipped_due_to_exception_overlap', 0):,}",
+                  f"- Document-level exceptions ignored: {data.get('document_exception_rules_ignored', 0):,}",
+                  f"- Blocking rules skipped for unsupported modifiers: {data.get('context_modifier_rules_skipped', 0):,}",
                   f"- Unsupported method modifiers skipped: {data.get('unsupported_method_modifier', 0):,}",
-                  f"- Hostless blocking filters skipped due to large exception sets: {data.get('skipped_due_to_unbounded_block_with_exceptions', 0):,}",
-                  f"- Blocking filters skipped due to large overlapping exception sets: {data.get('skipped_due_to_exception_overlap', 0):,}",
                   f"- Unsupported patterns skipped: {data.get('unsupported', 0):,}",
                   f"- Output size: {data.get('output_bytes', 0):,} bytes",
                   f"- Source SHA-256: {data.get('source_sha256', 'n/a')}",
                   "",
               ]
           summary += [
-              "Only predicates the target can reproduce exactly are emitted. Supported resource "
-              "types use Sec-Fetch-Dest in Concord's decrypted request-head matcher, optionally "
-              "combined with HTTP method. Page initiator/party conditions, unsupported request "
-              "types, response-header filters and cosmetic rules are skipped rather than approximated."
+              "All generated network blockers are executed in the MITM [URL Rewrite] phase after "
+              "HTTPS decryption. Supported exceptions are first-match identity rewrites; exceptions "
+              "and blocking conditions that cannot be represented exactly are counted and ignored. "
+              "Page initiator/party conditions, response-header filters and cosmetic rules are not "
+              "approximated. Ignored exceptions can cause page-specific differences from upstream."
           ]
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as output:
               output.write("\n".join(summary) + "\n")
