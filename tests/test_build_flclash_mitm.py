@@ -341,9 +341,9 @@ class FilterParserTests(unittest.TestCase):
                 encoding="utf-8",
             )
             rules, report = parse_source(source)
-        self.assertEqual(len(rules["request_head"]), 1)
+        self.assertEqual(len(rules["request_head"]), 0)
         self.assertEqual(len(rules["exception"]), 1)
-        self.assertEqual(report["exceptions_ignored_untranslatable"], 0)
+        self.assertEqual(report["disabled_by_exact_exception"], 1)
     def test_document_exception_is_ignored_not_narrowed_to_document_fetch_dest(self):
         with tempfile.TemporaryDirectory() as temp:
             source = Path(temp) / "filters.txt"
