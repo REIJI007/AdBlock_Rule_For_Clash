@@ -1072,7 +1072,7 @@ def write_module(
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open("w", encoding="utf-8", newline="\n") as stream:
         stream.write(f"#!name={title}\n")
-        stream.write("#!desc=ABP filters for all-host HTTPS MITM on FlClash.\n")
+        stream.write("#!desc=ABP network filters executed after HTTPS MITM decryption in FlClash.\n")
         stream.write("#!author=REIJI007\n")
         stream.write("#!homepage=https://github.com/REIJI007/AdBlock_Rule_For_Clash\n")
         stream.write("#!category=AdBlock\n")
@@ -1082,62 +1082,106 @@ def write_module(
         stream.write(f"# Source generated: {source_metadata.get('generated', 'unknown')}\n")
         stream.write(f"# Source declared rule count: {source_metadata.get('declared_rules', 0)}\n")
         stream.write(f"# Source SHA256: {source_sha256}\n")
-        stream.write(f"# Translated unique domain rules: {report.get('domain_unique', 0)}\n")
-        stream.write(f"# Translated unique URL-REGEX rules: {report.get('url_regex_unique', 0)}\n")
-        stream.write(f"# Translated unique method-conditioned URL Rewrite rules: {report.get('method_unique', 0)}\n")
-        stream.write(f"# Translated unique request-head rules: {report.get('request_head_unique', 0)}\n")
+        stream.write(f"# Translated unique domain-only filters: {report.get('domain_unique', 0)}\n")
+        stream.write(f"# Translated unique URL filters: {report.get('url_regex_unique', 0)}\n")
+        stream.write(f"# Translated unique method-conditioned filters: {report.get('method_unique', 0)}\n")
+        stream.write(f"# Translated unique request-head filters: {report.get('request_head_unique', 0)}\n")
+        stream.write(f"# Translated exception identity rewrites: {report.get('exception_rewrites_unique', 0)}\n")
         stream.write(f"# Resource-type-conditioned filters translated: {report.get('resource_type_conditioned_rules_translated', 0)}\n")
         stream.write(f"# Method plus resource-type filters translated: {report.get('method_and_type_conditioned_rules_translated', 0)}\n")
         stream.write(
-            "# Conversion mode: exact supported subset. A filter with an overlapping "
-            "untranslatable exception is omitted rather than over-blocked.\n"
+            "# Every network blocker is emitted in [URL Rewrite], after MITM has decrypted "
+            "the HTTP request; no HTTPS path blocker relies on the routing [Rule] section.\n"
         )
         stream.write(
-            "# Page/initiator conditions, unsupported resource types, response-header predicates "
-            "and cosmetic filters are omitted rather than approximated.\n"
+            "# Translatable ABP exceptions are first-match identity rewrites placed before "
+            "the corresponding blocking phase. Unsupported exceptions that may overlap a "
+            "blocker cause that blocker to be omitted rather than over-blocked.\n"
         )
         stream.write(
-            "# Supported resource types are matched against Sec-Fetch-Dest in decrypted "
-            "HTTP request headers; missing metadata never becomes a generic block.\n"
+            "# Page/initiator conditions, unsupported resource types, response-header "
+            "predicates and cosmetic filters are omitted rather than approximated.\n"
         )
         stream.write(
-            f"# Strict translated unique rules: {report.get('strict_rule_count', report.get('supported_unique', 0))}\n"
+            "# Supported resource types use Sec-Fetch-Dest in decrypted request headers; "
+            "missing metadata does not become an unconditional block.\n"
         )
         stream.write(
-            "# MITM scope: ALL HTTPS HOSTS, inserted before existing host exclusions. Install and trust the FlClash CA; "
-            "review the security and compatibility implications before enabling.\n\n"
+            f"# Strict translated network blockers: {report.get('strict_rule_count', 0)}\n"
         )
-        stream.write("[Rule]\n")
-        for bucket in ("important_domain", "important_url", "domain", "url"):
-            for value in sorted(rules[bucket], key=str.casefold):
-                if not value.startswith((
-                    "DOMAIN-SUFFIX,", "URL-REGEX,", "AND,", "OR,", "NOT,"
-                )):
-                    raise RuntimeError(f"Unexpected compiled rule expression: {value[:120]!r}")
-                # Conditions are fully serialized by the compiler. URL-REGEX
-                # payloads are quoted, and logical rules retain their structure.
-                stream.write(f"{value},REJECT\n")
-        if rules.get("method") or rules.get("request_head"):
-            stream.write("\n[URL Rewrite]\n")
-            for value in sorted(rules.get("method", set()), key=str.casefold):
-                expression, method = value.rsplit("\t", 1)
-                methods = method.split("|")
-                if not methods or any(
-                    not re.fullmatch(r"[!#$%&'*+.^_\x60~0-9A-Za-z-]+", token)
-                    for token in methods
-                ):
-                    raise RuntimeError(f"Unexpected HTTP method token: {method!r}")
-                head_pattern = request_head_pattern(frozenset(methods), None)
+        stream.write(
+            "# MITM scope: ALL HTTPS HOSTS, inserted before existing host exclusions. "
+            "Install and trust the FlClash CA; review the security implications before enabling.\n\n"
+        )
+
+        stream.write("[URL Rewrite]\n")
+
+        def write_identity(encoded: str) -> None:
+            expression, head_pattern = encoded.split("\t", 1)
+            if head_pattern:
+                stream.write(
+                    f'{quote_module_field(expression)} '
+                    f'{quote_module_field(head_pattern)} url-and-header '
+                    f'{quote_module_field("$0")}\n'
+                )
+            else:
+                stream.write(
+                    f'{quote_module_field(expression)} {quote_module_field("$0")}\n'
+                )
+
+        def write_reject(expression: str, head_pattern: str | None = None) -> None:
+            if head_pattern:
                 stream.write(
                     f'{quote_module_field(expression)} '
                     f'{quote_module_field(head_pattern)} url-and-header reject\n'
                 )
-            for value in sorted(rules.get("request_head", set()), key=str.casefold):
-                expression, head_pattern = value.split("\t", 1)
-                stream.write(
-                    f'{quote_module_field(expression)} '
-                    f'{quote_module_field(head_pattern)} url-and-header reject\n'
-                )
+            else:
+                stream.write(f'{quote_module_field(expression)} reject\n')
+
+        # First-match precedence implements ABP's important-exception ordering.
+        for value in sorted(rules.get("important_exception", set()), key=str.casefold):
+            write_identity(value)
+
+        # Important blockers run before ordinary exceptions.
+        for bucket in ("important_domain", "important_url"):
+            for expression in sorted(rules.get(bucket, set()), key=str.casefold):
+                write_reject(expression)
+
+        for value in sorted(rules.get("important_method", set()), key=str.casefold):
+            expression, method = value.rsplit("\t", 1)
+            methods = method.split("|")
+            if not methods or any(
+                not re.fullmatch(r"[!#$%&'*+.^_\x60~0-9A-Za-z-]+", token)
+                for token in methods
+            ):
+                raise RuntimeError(f"Unexpected HTTP method token: {method!r}")
+            write_reject(expression, request_head_pattern(frozenset(methods), None))
+
+        for value in sorted(rules.get("important_request_head", set()), key=str.casefold):
+            expression, head_pattern = value.split("\t", 1)
+            write_reject(expression, head_pattern)
+
+        for value in sorted(rules.get("exception", set()), key=str.casefold):
+            write_identity(value)
+
+        for bucket in ("domain", "url"):
+            for expression in sorted(rules.get(bucket, set()), key=str.casefold):
+                write_reject(expression)
+
+        for value in sorted(rules.get("method", set()), key=str.casefold):
+            expression, method = value.rsplit("\t", 1)
+            methods = method.split("|")
+            if not methods or any(
+                not re.fullmatch(r"[!#$%&'*+.^_\x60~0-9A-Za-z-]+", token)
+                for token in methods
+            ):
+                raise RuntimeError(f"Unexpected HTTP method token: {method!r}")
+            write_reject(expression, request_head_pattern(frozenset(methods), None))
+
+        for value in sorted(rules.get("request_head", set()), key=str.casefold):
+            expression, head_pattern = value.split("\t", 1)
+            write_reject(expression, head_pattern)
+
         stream.write("\n[MITM]\n")
         stream.write("hostname = %INSERT% *\n")
 
@@ -1147,7 +1191,6 @@ def write_module(
     report["output_bytes"] = size
     report["mitm_hostname_scope"] = "all hosts (insert-first)"
     report["output_path"] = str(output)
-
 
 def download(url: str, destination: Path) -> str:
     request = urllib.request.Request(
