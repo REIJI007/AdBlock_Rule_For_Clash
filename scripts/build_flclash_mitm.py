@@ -792,6 +792,7 @@ def self_test() -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=Path("."))
+    parser.add_argument("--variant", choices=tuple(SOURCES), help="Build only the selected source variant.")
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args()
     if args.self_test:
@@ -801,7 +802,8 @@ def main() -> int:
     reports: dict[str, dict[str, int | str]] = {}
     with TemporaryDirectory(prefix="flclash-mitm-") as temporary:
         temporary_path = Path(temporary)
-        for variant, (url, filename, title) in SOURCES.items():
+        selected_sources = {args.variant: SOURCES[args.variant]} if args.variant else SOURCES
+        for variant, (url, filename, title) in selected_sources.items():
             source_path = temporary_path / f"{variant}.txt"
             source_sha = download(url, source_path)
             rules, report = parse_source(source_path)
